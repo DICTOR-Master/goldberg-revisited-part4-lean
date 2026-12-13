@@ -1,4 +1,4 @@
-import GoldbergRevisited.HeptaStatement
+import GoldbergRevisited.Statement
 import GoldbergRevisited.Basic
 import GoldbergRevisited.Hepta7I
 import GoldbergRevisited.Hepta7II

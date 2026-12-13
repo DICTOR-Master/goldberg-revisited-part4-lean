@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import GoldbergRevisited.HeptaStatement
+public import GoldbergRevisited.Statement
 public import GoldbergRevisited.Basic
 public import GoldbergRevisited.Hepta7I
 public import GoldbergRevisited.Hepta7II
