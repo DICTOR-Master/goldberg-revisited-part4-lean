@@ -34,7 +34,7 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part III: The Heptahedra (paper #135, Version 1, 13 December 2026; Theorem 1)"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part III: The Heptahedra (paper #135, Version 1, 14 December 2026; Theorem 1)"
     authors:
       - "DICTO"
     id: "doi:10.5281/zenodo.25150972"

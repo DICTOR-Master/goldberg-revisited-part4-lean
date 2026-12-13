@@ -1,7 +1,7 @@
 # Goldberg's Space-Filling Heptahedra in Lean
 
 A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's paper #135**, *Goldberg's Space-Fillers Revisited: Knowns
-and Unknowns. Part III: The Heptahedra* (Version 1, 13 December 2026,
+and Unknowns. Part III: The Heptahedra* (Version 1, 14 December 2026,
 DICTO DOI: [10.5281/zenodo.25150972](https://doi.org/10.5281/zenodo.25150972); all versions [10.5281/zenodo.25150971](https://doi.org/10.5281/zenodo.25150971)).
 
 **Known, new, and the question answered.** Michael Goldberg tabulated the known convex space-filling heptahedra in
