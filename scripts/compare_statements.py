@@ -2,10 +2,9 @@
 # word for word in Solution.lean, and that the definitions block of Challenge.lean (from `namespace GoldbergRevisited` to
 # `-- END DEFINITIONS`) is exactly the definitions block of GoldbergRevisited/Statement.lean (Parts I and II, then the
 # Part III copies in namespace Heptahedra), verbatim, in ONE module: Lean names auxiliary proof terms after the first
-# definition of a module that needs one and reuses them, so a block split across modules gives different constants (met
-# 13 Dec: the comparator rejected goldberg7XXXV). Definitions of the Parts I-II block must not be defined again elsewhere;
+# definition of a module that needs one and reuses them, so a block split across modules gives different constants. Definitions of the Parts I-II block must not be defined again elsewhere;
 # no other library file may open the namespace Heptahedra. The comparator (scripts/verify-comparator.sh) is the final judge.
-# Usage: python3 compare_statements3.py <Challenge.lean> <Solution.lean> <dir containing GoldbergRevisited/>
+# Usage: python3 compare_statements.py <Challenge.lean> <Solution.lean> <dir containing GoldbergRevisited/>
 import re, sys, os
 ch, so, root = sys.argv[1], sys.argv[2], sys.argv[3]
 norm = lambda t: ' '.join(t.split())

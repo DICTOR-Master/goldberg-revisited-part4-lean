@@ -3,33 +3,26 @@
 version: "v0.4"
 
 project:
-  name: "Goldberg's space-filling hexahedra: twenty-six entries, twenty-five from his 1977 table (one, 6-XX-0, reconstructed) and 6-XXI (1980), fill space, for all parameters in the stated ranges"
+  name: "Goldberg's space-filling heptahedra: every class of his 1978 table fills space, for all parameters in the stated ranges"
   description: >-
-    Michael Goldberg's table of the known convex space-filling hexahedra
-    (1977) has twenty-eight symbols, most of them families with free
-    parameters, and he added 6-XXI in 1980. Twenty-six entries (single tiles
-    and parameterized families), 6-XXI among them, are rebuilt exactly from his constructions (6-XX-0, for which his text gives
-    no construction, is a reconstruction and is marked as such; at unit stretch it is 6-XX itself; 6-XX-1 and
-    6-XX-2 cannot be rebuilt from the text and are not included; the
-    twenty-eighth symbol, 6-XX-0-s, is the same piece as 6-XX: of the
-    twenty-eight, twenty-five are rebuilt, 6-XX-0-s is 6-XX, and 6-XX-1 and
-    6-XX-2 are not included). For each
-    of the twenty-six, and for every value of its parameters in the stated
-    ranges, the hexahedron, defined as the convex hull of its corners, fills
-    Euclidean 3-space in a strict sense: it is a compact convex body with
-    non-empty interior, and countably many isometric copies cover space,
-    have pairwise disjoint interiors and are locally finite. Routes: exact
-    tiling certificates evaluated in the kernel for one rational member,
-    carried to every member by linear maps that commute with the linear
-    parts of the motions; truncated prisms over any polygon and
-    parallelepipeds; a lattice covering argument with real symbolic data
-    for prisms over centrally symmetric hexagons; a volume route for pieces
-    cut from a space-filler through a symmetry axis (symmetric copies in
-    the sectors of the cutting planes, with enough volume); and a half
-    lemma for pieces cut off by a plane that an involutive symmetry of the
-    parent reverses. The definitions and library of DICTO's Part I entry
-    (paper #129, the pentahedra) are carried over unchanged. This
-    formalises Theorem 1 of DICTO's paper #134.
+    Michael Goldberg's table of the known convex space-filling heptahedra
+    (1978) has fifty-six symbols in thirty-five classes, 7-I to 7-XXXV, most
+    of them infinite families. Every one is rebuilt exactly (7-X-0, 7-XV and
+    7-XV-0, for which his text gives no construction, are reconstructions,
+    marked as such) and, for every member of every family in the stated
+    ranges, the heptahedron fills Euclidean 3-space in a strict sense: it is a
+    compact convex body with non-empty interior, and countably many isometric
+    copies cover space, have pairwise disjoint interiors and are locally
+    finite. The pentagonal prisms 7-II to 7-IX are proved as right prisms
+    (7-I right or inclined; inclined 7-II leaning along or across the glide
+    axis of its tiling). Routes: the tiling certificates, prism, covering,
+    volume and half routes of Parts I and II; for the prisms over the
+    pentagons of types 2 and 6 to 9, whose tilings are not tile-transitive
+    and in two cases not edge-to-edge, a covering argument from local charts
+    at the corners and sides of finitely many pentagons; James's tiling of his
+    pentagon made exact in one parameter over the whole family. The
+    definitions and library of DICTO's Part I and Part II entries are carried
+    over unchanged. This formalises Theorem 1 of DICTO's paper #135.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -41,69 +34,55 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part II: The Hexahedra (paper #134, Version 1, 9 December 2026; Theorem 1)"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part III: The Heptahedra (paper #135, Version 1, 13 December 2026; Theorem 1)"
     authors:
       - "DICTO"
-    id: "doi:10.5281/zenodo.24992921"
+    id: "doi:10.5281/zenodo.25150972"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.24992921"
+    location: "https://doi.org/10.5281/zenodo.25150972"
     relationship: "formalizes"
     note: >-
-      Theorem 1 (all twenty-six rebuilt entries, for the ranges and routes
-      of its Table 2) is formalised. Not
-      formalised: that directly congruent copies suffice (Proposition 6,
-      exact certificates for one member of each family); the members reached
-      only by the mirror arguments of Section 3; Goldberg's fractions and
-      edge counts, the check of his table and text (Theorem 2), the
-      sixteen-faced solid as printed (Proposition 4), the parts of the
-      sixteen-faced cell (Proposition 3, except the congruence
-      goldberg6XIII_eq used in the proof) and the TRD hexahedron (Corollary
-      5), which rest on exact computation; the Dehn invariants.
+      Theorem 1 (every class of Goldberg's 1978 table, for the ranges of its
+      constructions; the pentagonal prisms as right prisms, 7-I and 7-II also
+      inclined as stated) is formalised. Not formalised: the check of his
+      table and text (Section 5, Table 2), the column proposition for
+      inclined prisms in general (Section 4.8, proved by hand), the inclined
+      survey, the exact shape counts of the halves at every slope, the Dehn
+      invariants.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
-  - title: "On the space-filling hexahedra"
+  - title: "On the space-filling heptahedra"
     authors:
       - "M. Goldberg"
-    id: "doi:10.1007/BF00181585"
+    id: "doi:10.1007/BF00181630"
     type: "paper"
-    location: "Geom. Dedicata 6 (1977) 99-108"
+    location: "Geom. Dedicata 7 (1978) 175-184"
     relationship: "formalizes"
     note: >-
-      Goldberg's table of the space-filling hexahedra (pp. 100-103) and his
-      constructions (sections 3-10), from which he concludes that each piece
+      Goldberg's table of the space-filling heptahedra (pp. 176-180) and his
+      constructions (sections 4-5), from which he concludes that each piece
       fills space. These constructions supply the pieces of the Lean entry
-      (each defined as the convex hull of the corners of his construction)
-      and the route of each proof. Theorem 1 of #134 is his claim for the
-      rebuilt entries, stated for all parameters in the ranges of Table 2 and proved.
-      6-XX-0 is not his construction (his text gives none); 6-XX-1 and
-      6-XX-2 are not included. His fractions and edge counts are not
-      formalised.
+      and the route of each proof, except 7-X-0, 7-XV and 7-XV-0 (our
+      reconstructions) and the pentagonal prisms, for which the plane tilings
+      are built here. His Federico numbers and edge counts are not formalised.
     author_endorsement: "n/a"
-  - title: "Several new space-filling polyhedra"
+  - title: "On the dodecahedral space-fillers"
     authors:
       - "M. Goldberg"
-    id: "doi:10.1007/BF00150781"
+    id: "doi:10.1007/BF01447413"
     type: "paper"
-    location: "Geom. Dedicata 5 (1976) 517-523"
-    relationship: "formalizes"
-    note: >-
-      The clam (6-XVI, two Sommerville tetrahedra No. 4 joined at a face),
-      its halves (6-XVII) and the diamond-seven, whose half is 6-XX, first
-      appear here; the constructions of the Lean entry for these pieces are
-      his.
+    location: "Geom. Dedicata 10 (1981) 79-89"
+    relationship: "background"
+    note: "The cell whose quarters are 7-XVIII and 7-XVIII-0, as read in Section 5 of #135."
     author_endorsement: "n/a"
-  - title: "Some overlooked convex polyhedral space-fillers"
+  - title: "On paving the plane"
     authors:
-      - "M. Goldberg"
-    id: "doi:10.1007/BF00181180"
+      - "R. B. Kershner"
+    id: "doi:10.1080/00029890.1968.11971075"
     type: "paper"
-    location: "Geom. Dedicata 9 (1980) 375-379"
-    relationship: "formalizes"
-    note: >-
-      6-XXI, the frustums of rhombic pyramids: his seven-cube cluster
-      stretched along its 3-fold axis and divided by three half-planes
-      through edges. Formalised for every stretch lam > 0; the certificate repeats
-      the cluster by a lattice in place of his layers of bow-tie tiles.
+    location: "Amer. Math. Monthly 75 (1968) 839-844"
+    relationship: "background"
+    note: "The pentagon types 1 to 8 on which 7-I to 7-VIII are based (types 1 to 5 go back to Reinhardt)."
     author_endorsement: "n/a"
   - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part I: The Pentahedra (paper #129)"
     authors:
@@ -114,55 +93,40 @@ sources:
     relationship: "background"
     note: >-
       Part I: the definition of filling space, the certificate and transfer
-      framework, truncated triangular prisms, the split lemma and 5-XII, used
-      here unchanged (Lean entry goldberg-revisited-lean, registered on
-      Palomar as PALOMAR-2026-12-06-000062).
+      framework, used here unchanged (Lean entry goldberg-revisited-lean,
+      registered on Palomar as PALOMAR-2026-12-06-000062).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
-  - title: "Space-filling tetrahedra in Euclidean space"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part II: The Hexahedra (paper #134)"
     authors:
-      - "D. M. Y. Sommerville"
-    id: "doi:10.1017/S001309150007783X"
+      - "DICTO"
+    id: "doi:10.5281/zenodo.24992921"
     type: "paper"
-    location: "Proc. Edinburgh Math. Soc. 41 (1922/23) 49-57"
+    location: "https://doi.org/10.5281/zenodo.24992921"
     relationship: "background"
-    note: "Tetrahedra No. 1, 2 and 4, from which 6-XVI, 6-XVII and 6-XX are built (cited through Goldberg)."
+    note: "Part II: the hexahedra and their library (prism, covering, volume and half routes), used here unchanged."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
 
 related_formalizations:
   - id: "PALOMAR-2026-12-06-000062"
     relationship: "other"
     note: >-
       DICTO's Part I entry (goldberg-revisited-lean, Goldberg's pentahedra,
-      paper #129), registered on Palomar. This entry extends it: its
-      definitions (convex hull of corners, the strict space-filling
-      predicate, motions, tilings) and its library (the prism, covering,
-      volume and half routes, the circulant transfer) are carried over
-      unchanged, and 5-XII of Part I is used as the parent of 6-XV.
+      paper #129), registered on Palomar. This entry extends it with the
+      Part II and Part III definitions and library, carried in the same
+      definitions block.
 
 status:
   scope: >-
-    Formalised: FillsSpace for each of the twenty-six rebuilt hexahedra for
-    every value of its parameters in the stated ranges
-    (goldberg6I_fillsSpace, goldberg6II1_fillsSpace, goldberg6II0_fillsSpace,
-    goldberg6III1_fillsSpace, goldberg6III0_fillsSpace,
-    goldberg6IV1_fillsSpace, goldberg6IV0_fillsSpace, goldberg6V1_fillsSpace,
-    goldberg6V0_fillsSpace, goldberg6VI_fillsSpace, goldberg6VII_fillsSpace,
-    goldberg6VIII_fillsSpace, goldberg6IX_fillsSpace, goldberg6X_fillsSpace,
-    goldberg6XI_fillsSpace, goldberg6XII_fillsSpace,
-    goldberg6XIII_fillsSpace, goldberg6XIV_fillsSpace,
-    goldberg6XV_fillsSpace, goldberg6XVI_fillsSpace,
-    goldberg6XVII_fillsSpace, goldberg6XVIII_fillsSpace,
-    goldberg6XIX_fillsSpace, goldberg6XX_fillsSpace,
-    goldberg6XX0_fillsSpace, goldberg6XXI_fillsSpace; namespace
-    GoldbergRevisited.Hexahedra). Not formalised: tilings by directly
-    congruent copies only; the members reached only by mirror arguments
-    (6-VIII with a < -1, 6-XI with m < 0, 6-XVII with t < 0) and the cuts
-    k >= X/m of 6-III; also, not discussed in the paper: 6-III-1 with k < 0
-    (mirror images), the 6-X cuts in the other arcs between mirror planes
-    (mirror images) and the 6-XV cuts meeting the line of CF below C
-    (zeta < 2a), which also halve 5-XII into hexahedra; 6-XX-1 and 6-XX-2; Goldberg's fractions and edge
-    counts; the corrections of his table and text; Dehn invariants; whether
-    the list of space-filling hexahedra is complete (open).
+    Formalised: FillsSpace for every class of Goldberg's 1978 table of
+    heptahedra, for every value of its parameters in the stated ranges
+    (goldberg7I_fillsSpace, goldberg7Is_fillsSpace, goldberg7II_fillsSpace, goldberg7IIs_fillsSpace, goldberg7IIi_along, goldberg7IIi_across, goldberg7III_fillsSpace, t3C_fillsSpace, goldberg7IIIs_fillsSpace, goldberg7IV_fillsSpace, t4C_fillsSpace, goldberg7IVs_fillsSpace, goldberg7V_fillsSpace, goldberg7VI_fillsSpace, goldberg7VII_fillsSpace, goldberg7VIII_fillsSpace, goldberg7IX_fillsSpace, goldberg7IXs_fillsSpace, goldberg7X_fillsSpace, goldberg7X0_fillsSpace, goldberg7XI_fillsSpace, goldberg7XII_fillsSpace, goldberg7XIII_fillsSpace, goldberg7XIII0_fillsSpace, goldberg7XIV_fillsSpace, goldberg7XIV0_fillsSpace, goldberg7XV_fillsSpace, goldberg7XVI_fillsSpace, goldberg7XVII_fillsSpace, goldberg7XVIII_fillsSpace, goldberg7XVIII0_fillsSpace, goldberg7XIX_fillsSpace, goldberg7XX_fillsSpace, goldberg7XXI_fillsSpace, goldberg7XXII_fillsSpace, goldberg7XXII0_fillsSpace, goldberg7XXIII_fillsSpace, goldberg7XXIV_fillsSpace, goldberg7XXV_fillsSpace, goldberg7XXVI_fillsSpace, goldberg7XXVII_fillsSpace, goldberg7XXVII1_fillsSpace, goldberg7XXVIII_fillsSpace, goldberg7XXVIII1_fillsSpace, goldberg7XXIX_fillsSpace, goldberg7XXIX1_fillsSpace, goldberg7XXX_fillsSpace, goldberg7XXXI_fillsSpace, goldberg7XXXII_fillsSpace, goldberg7XXXIII_fillsSpace, goldberg7XXXIV_fillsSpace, goldberg7XXXIV1_fillsSpace, goldberg7XXXIV2_fillsSpace, goldberg7XXXV_fillsSpace; namespace GoldbergRevisited.Heptahedra). The pentagonal prisms
+    7-II to 7-IX as right prisms; 7-I right or inclined; inclined 7-II
+    leaning along or across its glide axis. Not formalised: the other
+    inclined prisms (open); the check of Goldberg's table and text; Dehn
+    invariants; whether the list of space-filling heptahedra is complete
+    (open).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -175,17 +139,17 @@ automation:
       tool_setup: >-
         A Claude Code agent wrote the Lean statements and proofs in a terminal
         session, compiling with Lake against Mathlib v4.35.0-rc2 on a Linux
-        workstation; tiling certificates generated by Python scripts from the
-        study data and checked in Lean by decide +kernel; plain Mathlib
-        tactics otherwise.
+        workstation; tiling certificates and chart data generated by Python
+        scripts from the study data and checked in Lean by decide +kernel;
+        plain Mathlib tactics otherwise.
       cost:
-        wall_time: "about two days (8-9 December 2026)"
+        wall_time: "about three days (11-13 December 2026)"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
         DICTO set the project, the strict definition of filling space and the
         aim of proving every family for every member; the agent followed
-        Goldberg's constructions entry by entry, with milestone builds and
+        Goldberg's constructions class by class, with milestone builds and
         negative controls.
   spend_usd: "subscription-based"
   notes: >-
@@ -196,99 +160,304 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) Each entry is given by explicit corners in free parameters, as a
-    parameterized realization of its family: the coordinates are one choice of
-    realization, and different parameter values can give similar pieces (for
-    example (p, q, s) and (2p, 2q, s) in 6-II-0; 6-XX-0 at unit stretch is 6-XX); the ranges are those of Table 2
-    of the paper (Goldberg's open ranges where he gives them; 6-III-1 also
-    at k = 0, 6-XI also at m = 0, where it is congruent to 6-IX), and the 11-edge members
-    6-II-0, 6-III-0, 6-IV-0 and 6-V-0 are stated as their own entries. (2)
-    6-VIII is stated for a > 0 only: the members with a < -1 are mirror
-    images of stated members (coordinate exchanges are symmetries of the
-    rhombohedron), argued in the paper and not stated in Lean; likewise
-    6-XI with m < 0 and 6-XVII with t < 0. The range -1/2 < a < 1 of 6-X is
-    the arc of cut positions between two mirror planes. (3) 6-XX-0 is our
-    reconstruction (6-XX scaled by lam > 0 along its right-angle edge; lam = 1
-    is 6-XX), not Goldberg's construction. The entries are not claimed
-    pairwise distinct: besides the cases above, 6-XIII and 6-XIV are mirror
-    images of members of 6-VII and 6-VIII, and 6-IV-1 with alpha = beta = 0,
-    t = 2 is 6-V-1 with alpha = beta = 0, t = 1. (4) 6-XV is placed in the equilateral-prism
-    frame of Part I's 5-XII; members not stated are listed in status.scope.
-    (5) FillsSpace allows any isometries,
-    reflections included, and several Lean tilings use them (6-XIII is the
-    mirror image of a 6-VII piece); the paper's direct-copy statement
-    (Proposition 6) is not formalised.
+    (1) Each class is given by explicit corners (or cutting planes) in free
+    parameters, as a parameterized realization of its family; different
+    parameter values can give similar pieces. (2) The prisms over types 2
+    and 6 to 9 are stated in the normal forms of Section 4 of the paper,
+    under the convexity of the pentagon (shown satisfiable at a stated
+    member); types 3 and 4 are carried to every position and size by
+    rotation-dilation (t3C_fillsSpace, t4C_fillsSpace). (3) 7-X-0, 7-XV and
+    7-XV-0 are our reconstructions; 7-XVIII and 7-XVIII-0 follow our reading
+    of the cell of Goldberg 1981. (4) A theorem may cover a class and its -0
+    form (7-II-s, 7-III-s, 7-IX-s, 7-XII, 7-XV, 7-XX). (5) FillsSpace allows
+    any isometries, reflections included.
 
 review:
   status: "self-assessed"
   reviewers:
     - "none"
   notes: >-
-    The statement file was compared with #134 (correspondence table in
-    README.md). Negative controls in the library (proved in the build): a corner of 6-VI moved outside the cube
-    fails the separation check; the conjugate of a quarter-turn by
-    diag(1, 2, 1) is not an isometry; the prism lemmas with heights out of
-    order; the cube [0, 1/2]^3 under Z^3 does not cover space; the hexagon
-    lattice inequality with a wrong sign; the 6-XII sector inequality and the
-    bisecting-plane inequality at points outside; outside the repository, on the release
-    commit: two altered copies of the entry are rejected by the comparator
-    (the 6-XI hypothesis m < 1 changed to m < 2; a corner of goldberg6VI
-    moved), and six Lean files that must fail do fail. The paper has not had human peer review.
+    The statement file was compared with #135 (correspondence table in
+    README.md). Outside the repository, on the release commit: a copy of the
+    entry with the 7-I hypothesis |s| <= 1/2 changed to |s| <= 1 is rejected
+    by the comparator ("theorem statement do not match"). The paper has not
+    had human peer review.
 
 alignment:
-  namespace: "GoldbergRevisited.Hexahedra"
+  namespace: "GoldbergRevisited.Heptahedra"
   statements:
-    - source: "#134 Theorem 1, 6-I"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6I_fillsSpace"
+    - source: "#135 Theorem 1, 7-I"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7I_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "Every prism over a convex quadrilateral."
-    - source: "#134 Theorem 1, 6-II-1 and 6-II-0"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6II1_fillsSpace"
+      note: "7-I, right or inclined prism over every type-1 pentagon."
+    - source: "#135 Theorem 1, 7-I-s"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7Is_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6II0_fillsSpace."
-    - source: "#134 Theorem 1, 6-III-1 and 6-III-0"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6III1_fillsSpace"
+      note: "7-I-s (half of a symmetric type-1 prism through its 2-fold axis)."
+    - source: "#135 Theorem 1, 7-II"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7II_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6III0_fillsSpace."
-    - source: "#134 Theorem 1, 6-IV-1, 6-IV-0, 6-V-1, 6-V-0"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6IV1_fillsSpace"
+      note: "7-II, right prisms over type-2 pentagons in the normal form of Section 4."
+    - source: "#135 Theorem 1, 7-II-s"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IIs_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6IV0_fillsSpace, goldberg6V1_fillsSpace, goldberg6V0_fillsSpace."
-    - source: "#134 Theorem 1, 6-VI, 6-IX, 6-XI, 6-XII"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6XI_fillsSpace"
+      note: "7-II-s, and 7-II-s-0 at the slopes through two corners."
+    - source: "#135 Theorem 1, inclined 7-II"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IIi_along"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6VI_fillsSpace, goldberg6IX_fillsSpace, goldberg6XII_fillsSpace."
-    - source: "#134 Theorem 1, 6-VII, 6-VIII, 6-X"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6VII_fillsSpace"
+      note: "inclined 7-II, lateral edges leaning along the glide axis."
+    - source: "#135 Theorem 1, inclined 7-II"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IIi_across"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6VIII_fillsSpace, goldberg6X_fillsSpace. 6-VII: for every nondegenerate trigonal rhombohedron (r ≠ s, r + 2s ≠ 0), its specified one-sixth piece fills space."
-    - source: "#134 Theorem 1, 6-XIII, 6-XIV"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6XIII_fillsSpace"
+      note: "inclined 7-II, lateral edges leaning across the glide axis."
+    - source: "#135 Theorem 1, 7-III in normal position"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7III_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6XIV_fillsSpace."
-    - source: "#134 Theorem 1, 6-XV, 6-XVIII, 6-XIX"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6XV_fillsSpace"
+      note: "7-III in normal position."
+    - source: "#135 Theorem 1, 7-III in every position and size"
+      lean: "GoldbergRevisited.Heptahedra.t3C_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6XVIII_fillsSpace, goldberg6XIX_fillsSpace."
-    - source: "#134 Theorem 1, 6-XVI, 6-XVII, 6-XX, 6-XX-0"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6XVI_fillsSpace"
+      note: "7-III in every position and size (rotation-dilation)."
+    - source: "#135 Theorem 1, 7-III-s"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IIIs_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "With goldberg6XVII_fillsSpace, goldberg6XX_fillsSpace, goldberg6XX0_fillsSpace (our reconstruction)."
-    - source: "#134 Theorem 1, 6-XXI (1980)"
-      lean: "GoldbergRevisited.Hexahedra.goldberg6XXI_fillsSpace"
+      note: "7-III-s, and 7-III-s-0 at m = ±2h/3, ±h."
+    - source: "#135 Theorem 1, 7-IV in normal position"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IV_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "Every stretch lam > 0 along the 3-fold axis."
+      note: "7-IV in normal position."
+    - source: "#135 Theorem 1, 7-IV in every position and size"
+      lean: "GoldbergRevisited.Heptahedra.t4C_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-IV in every position and size (rotation-dilation)."
+    - source: "#135 Theorem 1, 7-IV-s"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IVs_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-IV-s."
+    - source: "#135 Theorem 1, 7-V"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7V_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-V."
+    - source: "#135 Theorem 1, 7-VI"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7VI_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-VI (normal form, Section 4)."
+    - source: "#135 Theorem 1, 7-VII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7VII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-VII (normal form, Section 4)."
+    - source: "#135 Theorem 1, 7-VIII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7VIII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-VIII (normal form, Section 4)."
+    - source: "#135 Theorem 1, 7-IX"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IX_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-IX, prisms over James's pentagon, w = tan(D/4) over the whole family."
+    - source: "#135 Theorem 1, 7-IX-s"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IXs_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-IX-s, and 7-IX-s-0 at m = ±H/2, ±H."
+    - source: "#135 Theorem 1, 7-X"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7X_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-X."
+    - source: "#135 Theorem 1, 7-X-0"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7X0_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-X-0 (our reconstruction)."
+    - source: "#135 Theorem 1, 7-XI"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XI_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XI."
+    - source: "#135 Theorem 1, 7-XII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XII (0 < t < b) and 7-XII-0 (t = b)."
+    - source: "#135 Theorem 1, 7-XIII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XIII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XIII."
+    - source: "#135 Theorem 1, 7-XIII-0"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XIII0_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XIII-0."
+    - source: "#135 Theorem 1, 7-XIV"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XIV_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XIV."
+    - source: "#135 Theorem 1, 7-XIV-0"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XIV0_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XIV-0."
+    - source: "#135 Theorem 1, 7-XV"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XV_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XV (L > 0) and 7-XV-0 (L = 0), our reconstructions."
+    - source: "#135 Theorem 1, 7-XVI"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XVI_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XVI."
+    - source: "#135 Theorem 1, 7-XVII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XVII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XVII."
+    - source: "#135 Theorem 1, 7-XVIII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XVIII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XVIII (quarter of the 1981 cell, as read in Section 5)."
+    - source: "#135 Theorem 1, 7-XVIII-0"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XVIII0_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XVIII-0."
+    - source: "#135 Theorem 1, 7-XIX"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XIX_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XIX."
+    - source: "#135 Theorem 1, 7-XX"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XX_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XX (L > 0) and 7-XX-0 (L = 0)."
+    - source: "#135 Theorem 1, 7-XXI"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXI_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXI."
+    - source: "#135 Theorem 1, 7-XXII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXII."
+    - source: "#135 Theorem 1, 7-XXII-0"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXII0_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXII-0."
+    - source: "#135 Theorem 1, 7-XXIII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXIII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXIII."
+    - source: "#135 Theorem 1, 7-XXIV"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXIV_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXIV."
+    - source: "#135 Theorem 1, 7-XXV"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXV_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXV."
+    - source: "#135 Theorem 1, 7-XXVI"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXVI_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXVI."
+    - source: "#135 Theorem 1, 7-XXVII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXVII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXVII."
+    - source: "#135 Theorem 1, 7-XXVII-1"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXVII1_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXVII-1."
+    - source: "#135 Theorem 1, 7-XXVIII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXVIII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXVIII."
+    - source: "#135 Theorem 1, 7-XXVIII-1"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXVIII1_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXVIII-1."
+    - source: "#135 Theorem 1, 7-XXIX"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXIX_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXIX."
+    - source: "#135 Theorem 1, 7-XXIX-1"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXIX1_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXIX-1."
+    - source: "#135 Theorem 1, 7-XXX"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXX_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXX."
+    - source: "#135 Theorem 1, 7-XXXI"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXXI_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXXI."
+    - source: "#135 Theorem 1, 7-XXXII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXXII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXXII."
+    - source: "#135 Theorem 1, 7-XXXIII"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXXIII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXXIII."
+    - source: "#135 Theorem 1, 7-XXXIV"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXXIV_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXXIV."
+    - source: "#135 Theorem 1, 7-XXXIV-1"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXXIV1_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXXIV-1."
+    - source: "#135 Theorem 1, 7-XXXIV-2"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXXIV2_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXXIV-2."
+    - source: "#135 Theorem 1, 7-XXXV"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7XXXV_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-XXXV."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
-  credits as listed under sources: Goldberg (1976, 1977, 1980); Sommerville.
+  credits as listed under sources: Goldberg (1978, 1981); Kershner;
+  Reinhardt; James.
