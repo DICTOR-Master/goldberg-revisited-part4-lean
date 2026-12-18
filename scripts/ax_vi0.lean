@@ -1,0 +1,2 @@
+import GoldbergRevisited.P4Fused
+#print axioms GoldbergRevisited.goldberg8VI0_fillsSpace
