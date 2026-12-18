@@ -1,0 +1,3 @@
+import GoldbergRevisited.P4Trap12V
+#print axioms GoldbergRevisited.trap12V_fillsSpace
+#print axioms GoldbergRevisited.goldberg8XX_fillsSpace
