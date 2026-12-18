@@ -1,0 +1,3 @@
+import GoldbergRevisited.P4Cell12Asym
+#print axioms GoldbergRevisited.c12a_fillsSpace
+#print axioms GoldbergRevisited.goldberg8IXa_fillsSpace
