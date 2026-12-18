@@ -1,0 +1,2 @@
+import GoldbergRevisited.P4Cell13Third
+#print axioms GoldbergRevisited.goldberg8XIV_fillsSpace
