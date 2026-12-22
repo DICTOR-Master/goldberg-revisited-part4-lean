@@ -20,11 +20,19 @@ section `automation`.
 
 ## The result
 
-51 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
+74 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
 
 - `goldberg8I_fillsSpace`: 8-I: the right prism over a hexagon of the first family (Reinhardt type 1), not centrally symmetric; one member.
 - `goldberg8II_fillsSpace`: 8-II: the right prism over a hexagon of the second family only; one member.
 - `goldberg8III_fillsSpace`: 8-III: the right prism over a hexagon of the third family (angles 120 degrees at B, D, F), in the triangular frame; one member.
+- `goldberg8I1_fillsSpace`: 8-I-1 (Goldberg's Fig. 1): the segment of the column over the regular hexagon between the cutting planes P_0 and P_1; one member (t = 1, rise 2).
+- `goldberg8I2_fillsSpace`: 8-I-2: the segment between P_0 and P_2; one member (t = 1, rise 4).
+- `goldberg8I1fam_fillsSpace`: 8-I-1 for every rise 2c > 0 and every tilt ct with 0 <= t < 2 (the critical tilt); the tiling certificate is linear in t.
+- `goldberg8I2fam_fillsSpace`: 8-I-2 for every rise 4c > 0 and every tilt ct with 0 <= t < 8/3.
+- `goldberg8XXII_fillsSpace`: 8-XXII: the join of two 7-XXVIII pinwheel pieces of different heights; one member.
+- `goldberg8XXIII_fillsSpace`: 8-XXIII: the join of two 7-XXIX pinwheel pieces of different heights; one member.
+- `goldberg8XXII1_fillsSpace`: 8-XXII-1: 8-XXII with a prism over the quadrilateral inserted; one member.
+- `goldberg8XXIII1_fillsSpace`: 8-XXIII-1: 8-XXIII with a prism over the quadrilateral inserted; one member.
 - `goldberg8IIs_fillsSpace`: 8-II-s and 8-II-s-0: the halves of a symmetric member of 8-II by every plane through its 2-fold axis (normal (-a1 t, a0 t, r)), every t, r not both zero.
 - `goldberg8IIIs_fillsSpace`: 8-III-s and 8-III-s-0: the halves of 8-III by every plane through its 2-fold axis.
 - `goldberg8IV_fillsSpace`: 8-IV: every half by a central plane of every right or inclined prism over a centrally symmetric hexagon with a mirror line.
@@ -73,8 +81,23 @@ section `automation`.
 - `goldberg8XXXIV_fillsSpace`: 8-XXXIV, as rebuilt (one member: the construction has no free parameter in the paper).
 - `goldberg8XXXV_fillsSpace`: 8-XXXV, as rebuilt (one member: the construction has no free parameter in the paper).
 - `goldberg7XXXVI_fillsSpace`: 7-XXXVI, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8I_faces`: 8-I: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8II_faces`: 8-II: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8III_faces`: 8-III: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8I1_faces`: 8-I-1: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8I2_faces`: 8-I: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8VI_faces`: 8-VI: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8VI0_faces`: 8-VI-0: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8XXI_faces`: 8-XXI: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8XXI1_faces`: 8-XXI-1: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8XXII_faces`: 8-XXII: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8XXIII_faces`: 8-XXIII: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8XXII1_faces`: 8-XXII-1: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8XXIII1_faces`: 8-XXIII-1: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8V_faces`: 8-V for every stretch lam > 0: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
+- `goldberg8VI0_image_faces`: 8-VI-0 for every invertible linear image: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
 
-Not formalised: the inclined prisms over the three hexagon families (as in Part III); the parameter families of 8-VI, 8-VI-0, 8-VIII, 8-IX with unequal caps, 8-XIV, 8-XX, 8-XXI and 8-XXI-1 beyond the linear images stated (their tilings rest on near-pair certificates checked at one member); 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the Federico numbers, edge counts and face-vertex formulas (exact Python checks, not Lean); whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
+Not formalised: the inclined prisms over the three hexagon families (as in Part III); the parameter families of 8-VI, 8-VI-0, 8-VIII, 8-IX with unequal caps, 8-XIV, 8-XX, 8-XXI, 8-XXI-1 and 13-III beyond the linear images stated, and of 8-XXII, 8-XXIII and their -1 forms (one member each); 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces given as cuts of a parent (no lemma here for the corners of a convex hull cut by a plane); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
 
 ## Checking
 

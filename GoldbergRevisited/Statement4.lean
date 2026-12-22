@@ -141,6 +141,39 @@ def p8IIsPrism : Set Space := convexHull ℝ {!₂[(-39/50), (24/25), (-1)], !�
 
 def p8IIIPrism : Set Space := convexHull ℝ {!₂[(-1), (3/2), (-1)], !₂[(-1), (3/2), 1], !₂[0, 0, (-1)], !₂[0, 0, 1], !₂[0, 2, (-1)], !₂[0, 2, 1], !₂[(3/2), (-1/2), (-1)], !₂[(3/2), (-1/2), 1], !₂[(3/2), 1, (-1)], !₂[(3/2), 1, 1], !₂[2, 0, (-1)], !₂[2, 0, 1]}
 
+def p8I1Prism : Set Space := convexHull ℝ {!₂[(-1), 0, (-1)], !₂[(-1), 0, (3/2)], !₂[(-1), 1, (-1/2)], !₂[(-1), 1, (5/2)], !₂[0, (-1), (-1/2)], !₂[0, (-1), 1], !₂[0, 1, (1/2)], !₂[0, 1, 3], !₂[1, (-1), (1/2)], !₂[1, (-1), (3/2)], !₂[1, 0, 1], !₂[1, 0, (5/2)]}
+
+def p8I2Prism : Set Space := convexHull ℝ {!₂[(-1), 0, (-1)], !₂[(-1), 0, (9/2)], !₂[(-1), 1, (-1/2)], !₂[(-1), 1, 5], !₂[0, (-1), (-1/2)], !₂[0, (-1), (7/2)], !₂[0, 1, (1/2)], !₂[0, 1, (9/2)], !₂[1, (-1), (1/2)], !₂[1, (-1), 3], !₂[1, 0, 1], !₂[1, 0, (7/2)]}
+
+def p8XXIIPrism : Set Space := convexHull ℝ {!₂[0, 0, (-1/2)], !₂[0, 0, 1], !₂[(1/4), (3/4), 0], !₂[(3/4), (1/4), (-1)], !₂[(3/4), (1/4), 2], !₂[1, (-1/4), 0], !₂[1, 0, (-1/2)], !₂[1, 0, 1]}
+
+def p8XXIIIPrism : Set Space := convexHull ℝ {!₂[(-1/2), (3/4), 0], !₂[0, 0, (-1/2)], !₂[0, 0, 1], !₂[(1/2), (1/4), (-1)], !₂[(1/2), (1/4), 2], !₂[(3/4), (-1/4), 0], !₂[1, 0, (-1/2)], !₂[1, 0, 1]}
+
+def p8XXIIiPrism : Set Space := convexHull ℝ {!₂[0, 0, (-1/2)], !₂[0, 0, (4/3)], !₂[(1/4), (3/4), 0], !₂[(1/4), (3/4), (1/3)], !₂[(3/4), (1/4), (-1)], !₂[(3/4), (1/4), (7/3)], !₂[1, (-1/4), 0], !₂[1, (-1/4), (1/3)], !₂[1, 0, (-1/2)], !₂[1, 0, (4/3)]}
+
+def p8XXIIIiPrism : Set Space := convexHull ℝ {!₂[(-1/2), (3/4), 0], !₂[(-1/2), (3/4), (1/3)], !₂[0, 0, (-1/2)], !₂[0, 0, (4/3)], !₂[(1/2), (1/4), (-1)], !₂[(1/2), (1/4), (7/3)], !₂[(3/4), (-1/4), 0], !₂[(3/4), (-1/4), (1/3)], !₂[1, 0, (-1/2)], !₂[1, 0, (4/3)]}
+
+/-- **face data**: `P` is the convex hull of `nv` distinct corners `V i`; the `nf` planes `⟪(N j).1, z⟫ = (N j).2` have every corner
+on the side `≤`; `I i j` says exactly which corners lie on which plane; each plane carries three corners that are not on a line (a
+face), each corner lies on at least three planes (a vertex), and distinct planes carry distinct corner sets. An edge is a pair of
+planes sharing two corners: there are `ne`, and `nv - ne + nf = 2`. `fs` lists `(k, number of faces with k corners)` and `vs`
+lists `(k, number of corners on k faces)`, each complete; read from the largest `k` down, these are Goldberg's face-vertex formula. -/
+def FaceData (P : Set Space) (nv nf ne : ℕ) (fs vs : List (ℕ × ℕ)) : Prop :=
+  ∃ (V : Fin nv → Space) (N : Fin nf → Space × ℝ) (I : Fin nv → Fin nf → Bool),
+    P = convexHull ℝ (Set.range V) ∧ Function.Injective V ∧
+    (∀ i j, inner ℝ (N j).1 (V i) ≤ (N j).2) ∧
+    (∀ i j, inner ℝ (N j).1 (V i) = (N j).2 ↔ I i j = true) ∧
+    (∀ j, (N j).1 ≠ 0) ∧
+    (∀ j, ∃ a b c, I a j = true ∧ I b j = true ∧ I c j = true ∧ LinearIndependent ℝ ![V b - V a, V c - V a]) ∧
+    (∀ i, 3 ≤ (Finset.univ.filter fun j => I i j = true).card) ∧
+    (∀ j k, j ≠ k → ∃ i, I i j ≠ I i k) ∧
+    (Finset.univ.filter fun p : Fin nf × Fin nf =>
+      p.1 < p.2 ∧ 2 ≤ (Finset.univ.filter fun i => I i p.1 = true ∧ I i p.2 = true).card).card = ne ∧
+    nv + nf = ne + 2 ∧
+    (∀ q ∈ fs, (Finset.univ.filter fun j => (Finset.univ.filter fun i => I i j = true).card = q.1).card = q.2) ∧
+    (∀ q ∈ vs, (Finset.univ.filter fun i => (Finset.univ.filter fun j => I i j = true).card = q.1).card = q.2) ∧
+    (fs.map Prod.snd).sum = nf ∧ (vs.map Prod.snd).sum = nv
+
 /-- `diag(a, a, c)` -/
 def diagMap (a c : ℝ) : Space → Space := fun z => !₂[a * z 0, a * z 1, c * z 2]
 
@@ -165,6 +198,38 @@ def goldberg8II : Set Space :=
 /-- **8-III (one member): the right prism over a symmetric hexagon of the third family** -/
 def goldberg8III : Set Space :=
   hexMap '' p8IIIPrism
+
+/-- **8-I-1 (one member): the segment of the column over the regular hexagon between planes P_0 and P_1 of Goldberg's Fig. 1** -/
+def goldberg8I1 : Set Space :=
+  hexMap '' p8I1Prism
+
+/-- **8-I-2 (one member): the segment between P_0 and P_2** -/
+def goldberg8I2 : Set Space :=
+  hexMap '' p8I2Prism
+
+/-- **8-I-1 for every rise 2c and tilt ct: the column over the regular hexagon of unit circumradius between z = c t u_0 . (x, y) and z = 2 c + c t u_1 . (x, y), u_k turning by 60 degrees** -/
+def goldberg8I1fam (c t : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 0, c * t], !₂[(1/2), √3 / 2, c * ((1/2) * t)], !₂[(-1/2), √3 / 2, c * ((-1/2) * t)], !₂[(-1), 0, c * ((-1) * t)], !₂[(-1/2), -(√3 / 2), c * ((-1/2) * t)], !₂[(1/2), -(√3 / 2), c * ((1/2) * t)], !₂[1, 0, c * (2 + (1/2) * t)], !₂[(1/2), √3 / 2, c * (2 + t)], !₂[(-1/2), √3 / 2, c * (2 + (1/2) * t)], !₂[(-1), 0, c * (2 + (-1/2) * t)], !₂[(-1/2), -(√3 / 2), c * (2 + (-1) * t)], !₂[(1/2), -(√3 / 2), c * (2 + (-1/2) * t)]}
+
+/-- **8-I-2 for every rise 4c and tilt ct: the segment between z = c t u_0 . (x, y) and z = 4 c + c t u_2 . (x, y)** -/
+def goldberg8I2fam (c t : ℝ) : Set Space :=
+  convexHull ℝ {!₂[1, 0, c * t], !₂[(1/2), √3 / 2, c * ((1/2) * t)], !₂[(-1/2), √3 / 2, c * ((-1/2) * t)], !₂[(-1), 0, c * ((-1) * t)], !₂[(-1/2), -(√3 / 2), c * ((-1/2) * t)], !₂[(1/2), -(√3 / 2), c * ((1/2) * t)], !₂[1, 0, c * (4 + (-1/2) * t)], !₂[(1/2), √3 / 2, c * (4 + (1/2) * t)], !₂[(-1/2), √3 / 2, c * (4 + t)], !₂[(-1), 0, c * (4 + (1/2) * t)], !₂[(-1/2), -(√3 / 2), c * (4 + (-1/2) * t)], !₂[(1/2), -(√3 / 2), c * (4 + (-1) * t)]}
+
+/-- **8-XXII (one member): the join of two 7-XXVIII pieces of different heights** -/
+def goldberg8XXII : Set Space :=
+  hexMap '' p8XXIIPrism
+
+/-- **8-XXIII (one member): the join of two 7-XXIX pieces of different heights** -/
+def goldberg8XXIII : Set Space :=
+  hexMap '' p8XXIIIPrism
+
+/-- **8-XXII-1 (one member): 8-XXII with a prism over the quadrilateral inserted** -/
+def goldberg8XXII1 : Set Space :=
+  hexMap '' p8XXIIiPrism
+
+/-- **8-XXIII-1 (one member): 8-XXIII with a prism over the quadrilateral inserted** -/
+def goldberg8XXIII1 : Set Space :=
+  hexMap '' p8XXIIIiPrism
 
 /-- **8-II-s and 8-II-s-0: halves of a symmetric member of 8-II by planes through its 2-fold axis** -/
 def goldberg8IIs (t r : ℝ) : Set Space :=

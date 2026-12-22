@@ -3,6 +3,8 @@ module
 public import Mathlib
 public import GoldbergRevisited.Statement4
 public import GoldbergRevisited.P4Entry
+public import GoldbergRevisited.P4FaceData
+public import GoldbergRevisited.P4ColFamily
 
 @[expose] public section
 
@@ -30,6 +32,42 @@ theorem goldberg8II_fillsSpace : FillsSpace goldberg8II := by
 theorem goldberg8III_fillsSpace : FillsSpace goldberg8III := by
   have h := _root_.GoldbergRevisited.goldberg8III_fillsSpace
   rw [_root_.GoldbergRevisited.goldberg8III, hexF_image] at h
+  exact h
+
+theorem goldberg8I1_fillsSpace : FillsSpace goldberg8I1 := by
+  have h := _root_.GoldbergRevisited.goldberg8I1_fillsSpace
+  rw [_root_.GoldbergRevisited.goldberg8I1, hexF_image] at h
+  exact h
+
+theorem goldberg8I2_fillsSpace : FillsSpace goldberg8I2 := by
+  have h := _root_.GoldbergRevisited.goldberg8I2_fillsSpace
+  rw [_root_.GoldbergRevisited.goldberg8I2, hexF_image] at h
+  exact h
+
+theorem goldberg8I1fam_fillsSpace (c t : ℝ) (hc : 0 < c) (ht0 : 0 ≤ t) (ht1 : t < 2) : FillsSpace (goldberg8I1fam c t) := by
+  exact _root_.GoldbergRevisited.goldberg8I1fam_fillsSpace c t hc ht0 ht1
+
+theorem goldberg8I2fam_fillsSpace (c t : ℝ) (hc : 0 < c) (ht0 : 0 ≤ t) (ht1 : t < 8 / 3) : FillsSpace (goldberg8I2fam c t) := by
+  exact _root_.GoldbergRevisited.goldberg8I2fam_fillsSpace c t hc ht0 ht1
+
+theorem goldberg8XXII_fillsSpace : FillsSpace goldberg8XXII := by
+  have h := _root_.GoldbergRevisited.goldberg8XXII_fillsSpace
+  rw [_root_.GoldbergRevisited.goldberg8XXII, hexF_image] at h
+  exact h
+
+theorem goldberg8XXIII_fillsSpace : FillsSpace goldberg8XXIII := by
+  have h := _root_.GoldbergRevisited.goldberg8XXIII_fillsSpace
+  rw [_root_.GoldbergRevisited.goldberg8XXIII, hexF_image] at h
+  exact h
+
+theorem goldberg8XXII1_fillsSpace : FillsSpace goldberg8XXII1 := by
+  have h := _root_.GoldbergRevisited.goldberg8XXII1_fillsSpace
+  rw [_root_.GoldbergRevisited.goldberg8XXII1, hexF_image] at h
+  exact h
+
+theorem goldberg8XXIII1_fillsSpace : FillsSpace goldberg8XXIII1 := by
+  have h := _root_.GoldbergRevisited.goldberg8XXIII1_fillsSpace
+  rw [_root_.GoldbergRevisited.goldberg8XXIII1, hexF_image] at h
   exact h
 
 theorem goldberg8IIs_fillsSpace (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0)) : FillsSpace (goldberg8IIs t r) := by
@@ -201,6 +239,74 @@ theorem goldberg8XXXV_fillsSpace : FillsSpace goldberg8XXXV := by
 
 theorem goldberg7XXXVI_fillsSpace : FillsSpace goldberg7XXXVI := by
   exact _root_.GoldbergRevisited.goldberg7XXXVI_fillsSpace
+
+theorem goldberg8I_faces : FaceData goldberg8I 12 8 18 [(6, 2), (5, 0), (4, 6), (3, 0)] [(3, 12)] := by
+  exact _root_.GoldbergRevisited.fd_p8IPrism
+
+theorem goldberg8II_faces : FaceData goldberg8II 12 8 18 [(6, 2), (5, 0), (4, 6), (3, 0)] [(3, 12)] := by
+  exact _root_.GoldbergRevisited.fd_p8IIPrism
+
+theorem goldberg8III_faces : FaceData goldberg8III 12 8 18 [(6, 2), (5, 0), (4, 6), (3, 0)] [(3, 12)] := by
+  have h := faceData_image (_root_.GoldbergRevisited.fd_p8IIIPrism) hexF.toContinuousLinearEquiv
+  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h
+  rw [hexF_image] at h
+  exact h
+
+theorem goldberg8I1_faces : FaceData goldberg8I1 12 8 18 [(6, 2), (5, 0), (4, 6), (3, 0)] [(3, 12)] := by
+  have h := faceData_image (_root_.GoldbergRevisited.fd_p8I1Prism) hexF.toContinuousLinearEquiv
+  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h
+  rw [hexF_image] at h
+  exact h
+
+theorem goldberg8I2_faces : FaceData goldberg8I2 12 8 18 [(6, 2), (5, 0), (4, 6), (3, 0)] [(3, 12)] := by
+  have h := faceData_image (_root_.GoldbergRevisited.fd_p8I2Prism) hexF.toContinuousLinearEquiv
+  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h
+  rw [hexF_image] at h
+  exact h
+
+theorem goldberg8VI_faces : FaceData goldberg8VI 12 8 18 [(5, 4), (4, 4), (3, 0)] [(3, 12)] := by
+  exact _root_.GoldbergRevisited.fd_gable
+
+theorem goldberg8VI0_faces : FaceData goldberg8VI0 8 8 14 [(4, 4), (3, 4)] [(4, 4), (3, 4)] := by
+  exact _root_.GoldbergRevisited.fd_fused
+
+theorem goldberg8XXI_faces : FaceData goldberg8XXI 8 8 14 [(5, 1), (4, 2), (3, 5)] [(4, 4), (3, 4)] := by
+  exact _root_.GoldbergRevisited.fd_join21
+
+theorem goldberg8XXI1_faces : FaceData goldberg8XXI1 10 8 16 [(6, 1), (5, 0), (4, 5), (3, 2)] [(4, 2), (3, 8)] := by
+  exact _root_.GoldbergRevisited.fd_join21i
+
+theorem goldberg8XXII_faces : FaceData goldberg8XXII 8 8 14 [(5, 1), (4, 2), (3, 5)] [(4, 4), (3, 4)] := by
+  have h := faceData_image (_root_.GoldbergRevisited.fd_p8XXIIPrism) hexF.toContinuousLinearEquiv
+  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h
+  rw [hexF_image] at h
+  exact h
+
+theorem goldberg8XXIII_faces : FaceData goldberg8XXIII 8 8 14 [(5, 1), (4, 2), (3, 5)] [(4, 4), (3, 4)] := by
+  have h := faceData_image (_root_.GoldbergRevisited.fd_p8XXIIIPrism) hexF.toContinuousLinearEquiv
+  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h
+  rw [hexF_image] at h
+  exact h
+
+theorem goldberg8XXII1_faces : FaceData goldberg8XXII1 10 8 16 [(6, 1), (5, 0), (4, 5), (3, 2)] [(4, 2), (3, 8)] := by
+  have h := faceData_image (_root_.GoldbergRevisited.fd_p8XXIIiPrism) hexF.toContinuousLinearEquiv
+  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h
+  rw [hexF_image] at h
+  exact h
+
+theorem goldberg8XXIII1_faces : FaceData goldberg8XXIII1 10 8 16 [(6, 1), (5, 0), (4, 5), (3, 2)] [(4, 2), (3, 8)] := by
+  have h := faceData_image (_root_.GoldbergRevisited.fd_p8XXIIIiPrism) hexF.toContinuousLinearEquiv
+  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h
+  rw [hexF_image] at h
+  exact h
+
+theorem goldberg8V_faces (lam : ℝ) (hl : 0 < lam) : FaceData (goldberg8V lam) 6 8 12 [(3, 8)] [(4, 6), (3, 0)] := by
+  have h := faceData_image (_root_.GoldbergRevisited.fd_bipyramid) (pcMap lam hl)
+  rw [pcMap_image] at h
+  exact h
+
+theorem goldberg8VI0_image_faces (A : Space ≃L[ℝ] Space) : FaceData (A '' goldberg8VI0) 8 8 14 [(4, 4), (3, 4)] [(4, 4), (3, 4)] := by
+  exact faceData_image (_root_.GoldbergRevisited.fd_fused) A
 
 end Octahedra
 
