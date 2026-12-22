@@ -85,18 +85,25 @@ jobs:
       - name: Check Lean source requirements before builds
         run: python3 scripts/check-lean-sources.py
       - name: Give the Lean build memory headroom
-        # The heaviest modules (Penta5VII, Penta5VI0) need about 13 GB each to build; with the runner's memory alone the
-        # runner can be starved and lose contact, so extra swap and memory overcommit give the build headroom.
+        # The heaviest modules (Penta5VII, Penta5VI0, and the Part III modules Hepta7VI to Hepta7IX) need about 13 GB each;
+        # built side by side they starve the runner, which then loses contact. Swap goes on the larger disk when there is one.
         run: |
           sudo sysctl -w vm.overcommit_memory=1
-          sudo fallocate -l 16G /leanbuild.swap
-          sudo chmod 600 /leanbuild.swap
-          sudo mkswap /leanbuild.swap
-          sudo swapon /leanbuild.swap
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 45 ]; then SW=/mnt/leanbuild.swap; SZ=40G; else SW=/leanbuild.swap; SZ=24G; fi
+          sudo fallocate -l $SZ $SW
+          sudo chmod 600 $SW
+          sudo mkswap $SW
+          sudo swapon $SW
           free -g
+          df -h / /mnt || true
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
-          build: true
+          build: false
+      - name: Build the library one module at a time
+        # lake build takes no -j flag; building module by module (in file order) keeps at most one heavy module in memory.
+        run: |
+          for f in GoldbergRevisited/*.lean; do m=$(echo "${f%.lean}" | tr / .); echo "== $m"; lake build "$m"; done
+          lake build
 
   docs:
     name: Build API documentation
@@ -116,10 +123,11 @@ jobs:
         # memory)" when Lake started its many source-link processes; extra swap and memory overcommit let those start.
         run: |
           sudo sysctl -w vm.overcommit_memory=1
-          sudo fallocate -l 16G /docbuild.swap
-          sudo chmod 600 /docbuild.swap
-          sudo mkswap /docbuild.swap
-          sudo swapon /docbuild.swap
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 45 ]; then SW=/mnt/docbuild.swap; SZ=40G; else SW=/docbuild.swap; SZ=24G; fi
+          sudo fallocate -l $SZ $SW
+          sudo chmod 600 $SW
+          sudo mkswap $SW
+          sudo swapon $SW
           free -g
       - name: Build doc-gen4 output
         working-directory: docbuild
@@ -159,17 +167,20 @@ jobs:
         # memory overcommit keep the runner from being starved.
         run: |
           sudo sysctl -w vm.overcommit_memory=1
-          sudo fallocate -l 16G /comparator.swap
-          sudo chmod 600 /comparator.swap
-          sudo mkswap /comparator.swap
-          sudo swapon /comparator.swap
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 45 ]; then SW=/mnt/comparator.swap; SZ=40G; else SW=/comparator.swap; SZ=24G; fi
+          sudo fallocate -l $SZ $SW
+          sudo chmod 600 $SW
+          sudo mkswap $SW
+          sudo swapon $SW
           free -g
-      - name: Build the two heaviest modules one at a time
-        # Penta5VII and Penta5VI0 need about 13 GB each; built side by side inside the comparator they starve the runner.
-        # Built here one after the other (then the rest), the comparator finds them already built.
+          df -h / /mnt || true
+      - name: Build the library one module at a time
+        # The heaviest modules need about 13 GB each; built side by side inside the comparator they starve the runner.
+        # Built here one after the other (in file order), the comparator finds them already built.
         run: |
-          lake build GoldbergRevisited.Penta5VII
-          lake build GoldbergRevisited.Penta5VI0
+          for f in GoldbergRevisited/*.lean; do m=$(echo "${f%.lean}" | tr / .); echo "== $m"; lake build "$m"; done
           lake build
       - name: Run the toolchain's lake comparator
+        env:
+          CON_RON_JOBS: "1"
         run: ./scripts/verify-comparator.sh
