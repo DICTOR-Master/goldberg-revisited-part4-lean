@@ -82,7 +82,16 @@ Not formalised: the inclined prisms over the three hexagon families (as in Part 
 Solution.lean .` checks that the statements and definitions agree word for word; `scripts/verify-comparator.sh` runs
 the comparator. Axioms: only `propext`, `Classical.choice`, `Quot.sound`.
 
+The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the
+paper has not had human peer review.
+
+Submission, when the author decides: <https://submit.palomar-registry.org/>.
+
 ## Credits
 
 Goldberg (1974, 1978, 1979, 1981) for the pieces and constructions; Reinhardt and Kershner for the hexagon families;
 Stein and Federico as cited in the paper. Mathlib and the Lean FRO toolchain.
+
+## Licence
+
+Apache-2.0 (code). The paper is CC BY-SA 4.0.
