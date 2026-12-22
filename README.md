@@ -1,124 +1,88 @@
-# Goldberg's Space-Filling Heptahedra in Lean
+# Goldberg's Space-Filling Octahedra in Lean
 
-A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's paper #135**, *Goldberg's Space-Fillers Revisited: Knowns
-and Unknowns. Part III: The Heptahedra* (Version 1, 14 December 2026,
-DICTO DOI: [10.5281/zenodo.25150972](https://doi.org/10.5281/zenodo.25150972); all versions [10.5281/zenodo.25150971](https://doi.org/10.5281/zenodo.25150971)).
+A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's Part IV paper**, *Goldberg's Space-Fillers Revisited: Knowns
+and Unknowns. Part IV: The Octahedra* (draft, 23 December 2026), for the forty-nine rebuilt symbols.
 
-**Known, new, and the question answered.** Michael Goldberg tabulated the known convex space-filling heptahedra in
-*On the space-filling heptahedra* (Geom. Dedicata 7 (1978) 175–184): fifty-six symbols in thirty-five classes, 7-I to
-7-XXXV, most of them infinite families, with constructions in the text for all but the pentagonal prisms 7-I to 7-IX,
-which he bases on the plane-filling pentagons of Kershner and of James. New: a machine-checked proof that **every member
-of every one of the fifty-six families fills space** (the pentagonal prisms 7-II to 7-IX as right prisms; 7-I right or
-inclined; inclined 7-II leaning along or across the glide axis of its tiling), under the strict definition of filling
-space of Parts I and II (compact convex body with non-empty interior, countably many isometric copies, cover, pairwise
-disjoint interiors, locally finite). The prisms over the pentagons of types 2 and 6 to 9, whose tilings are not
-tile-transitive and in two cases not edge-to-edge, are proved by a covering argument from local charts; James's tiling of
-his pentagon (7-IX) is made exact in one parameter over the whole family. We found no earlier machine-checked proof that
-Goldberg's heptahedra fill space (sources in the paper, Section 7). Question answered: does every heptahedron of
-Goldberg's table fill space, for every member of its family? Yes, with the prisms as stated above.
+**Known, new, and the question answered.** Michael Goldberg tabulated the known convex space-filling octahedra in *On
+the space-filling octahedra* (Geom. Dedicata 10 (1981) 323–335): fifty-one symbols, 8-I to 8-XXXVI with their variants,
+each a prism over a plane-filling hexagon (Reinhardt, Kershner) or a slice, half, third, quarter or sixth of a solid that
+fills space. New: a machine-checked proof that **every rebuilt symbol fills space**, under the strict definition of
+Parts I to III (compact convex body with non-empty interior, countably many isometric copies, cover, pairwise disjoint
+interiors, locally finite). Question answered: does every octahedron of Goldberg's table that can be rebuilt fill
+space? Yes, for the forty-nine rebuilt symbols, as stated; 8-XXX and 8-XXXVI are open (not found).
 
-This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
-paper #129, registered on Palomar as PALOMAR-2026-12-06-000062) and the Part II library (paper #134): their definitions
-and library are carried over unchanged, and the Part III definitions follow them in the same definitions block.
+This entry extends DICTO's Part I to Part III entries: their definitions and library are carried over unchanged; the
+Part I and II definitions open the definitions block of `Challenge.lean`, the Part IV definitions follow in the
+namespace `GoldbergRevisited.Octahedra` (copied word for word in `GoldbergRevisited/Statement4.lean`).
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`,
 section `automation`.
 
 ## The result
 
-`Challenge.lean` states 54 theorems in the namespace `GoldbergRevisited.Heptahedra`; `Solution.lean` proves them. Each
-heptahedron is defined as the convex hull of the corners of its construction (or the part of a parent solid cut off by
-planes), in free parameters, and `FillsSpace P` is Part I's predicate, unchanged:
-`∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g`.
+51 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
 
-## Correspondence with the paper
+- `goldberg8I_fillsSpace`: 8-I: the right prism over a hexagon of the first family (Reinhardt type 1), not centrally symmetric; one member.
+- `goldberg8II_fillsSpace`: 8-II: the right prism over a hexagon of the second family only; one member.
+- `goldberg8III_fillsSpace`: 8-III: the right prism over a hexagon of the third family (angles 120 degrees at B, D, F), in the triangular frame; one member.
+- `goldberg8IIs_fillsSpace`: 8-II-s and 8-II-s-0: the halves of a symmetric member of 8-II by every plane through its 2-fold axis (normal (-a1 t, a0 t, r)), every t, r not both zero.
+- `goldberg8IIIs_fillsSpace`: 8-III-s and 8-III-s-0: the halves of 8-III by every plane through its 2-fold axis.
+- `goldberg8IV_fillsSpace`: 8-IV: every half by a central plane of every right or inclined prism over a centrally symmetric hexagon with a mirror line.
+- `goldberg8V_fillsSpace`: 8-V: the square bipyramid stretched by every lam > 0 along its 3-fold axis.
+- `goldberg8XXIX_fillsSpace`: 8-XXIX: every central half of every 8-V.
+- `goldberg8VI_fillsSpace`: 8-VI: the gabled rhombohedron, one member.
+- `goldberg8VI_image`: 8-VI: every image under s I + k u u^T, u = (1, 1, -1) (the stretch along the 3-fold axis), s s (s + 3k) != 0.
+- `goldberg8VI0_fillsSpace`: 8-VI-0: the fused prisms, one member.
+- `goldberg8VI0_image`: 8-VI-0: every image under an invertible linear map (the tiling is a lattice tiling by translations).
+- `goldberg8VII1_fillsSpace`: 8-VII-1: every half of the capped cube through its axis.
+- `goldberg8VII2_fillsSpace`: 8-VII-2: every half of the capped double cube through its axis.
+- `goldberg8VII3_fillsSpace`: 8-VII-3: every half of the capped half-cube through its axis.
+- `goldberg8VIII_fillsSpace`: 8-VIII: half of the double bee-cell by its mirror x = y, one member.
+- `goldberg8VIII_image`: 8-VIII: every image under an invertible linear map commuting with the mirror x <-> y.
+- `goldberg8IX_fillsSpace`: 8-IX: half of 12-II through four edges, every a, b, u, w > 0, L >= 0 (equal caps).
+- `goldberg8IXa_fillsSpace`: 8-IX from 12-II with unequal caps, one member.
+- `goldberg8IXa_image`: 8-IX with unequal caps: every image under a times a 2x2 map of the (y, z)-plane, a (ps - qr) != 0.
+- `goldberg8X_fillsSpace`: 8-X, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XI_fillsSpace`: 8-XI, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XII_fillsSpace`: 8-XII, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XIII_fillsSpace`: 8-XIII, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg13III_fillsSpace`: 13-III (the parent of 8-XIV), one member in the triangular frame.
+- `goldberg13III_image`: 13-III: every image under diag(a, a, c), a, c != 0.
+- `goldberg8XIV_fillsSpace`: 8-XIV: a third of 13-III, one member.
+- `goldberg8XIV_image`: 8-XIV: every image under diag(a, a, c).
+- `goldberg8XV_fillsSpace`: 8-XV, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XVI_fillsSpace`: 8-XVI, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XVII_fillsSpace`: 8-XVII, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XVIII_fillsSpace`: 8-XVIII, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XIX_fillsSpace`: 8-XIX, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XX_fillsSpace`: 8-XX, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XX_image`: 8-XX: every image under diag(a, a, c).
+- `goldberg8XXI_fillsSpace`: 8-XXI, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XXI_image`: 8-XXI: every image under diag(a, a, c).
+- `goldberg8XXI1_fillsSpace`: 8-XXI-1, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XXI1_image`: 8-XXI-1: every image under diag(a, a, c).
+- `goldberg8XXIV_fillsSpace`: 8-XXIV: every slice 0 < h <= H of 7-XXVII, 0 <= f <= 1/2.
+- `goldberg8XXV_fillsSpace`: 8-XXV: every slice of 7-XXVIII.
+- `goldberg8XXVI_fillsSpace`: 8-XXVI: every slice of 7-XXIX.
+- `goldberg8XXVII_fillsSpace`: 8-XXVII, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XXVII0_fillsSpace`: 8-XXVII-0: every hexagonal cut of 7-XXIX.
+- `goldberg8XXVIII_fillsSpace`: 8-XXVIII: every half of the symmetric pentagonal prism of every height through its 2-fold axis.
+- `goldberg8XXXI_fillsSpace`: 8-XXXI, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XXXII_fillsSpace`: 8-XXXII, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XXXIII_fillsSpace`: 8-XXXIII, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XXXIV_fillsSpace`: 8-XXXIV, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8XXXV_fillsSpace`: 8-XXXV, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg7XXXVI_fillsSpace`: 7-XXXVI, as rebuilt (one member: the construction has no free parameter in the paper).
 
-| Lean theorem (`GoldbergRevisited.Heptahedra.`) | Goldberg symbol(s) |
-|---|---|
-| `goldberg7I_fillsSpace` | 7-I, right or inclined prism over every type-1 pentagon |
-| `goldberg7Is_fillsSpace` | 7-I-s (half of a symmetric type-1 prism through its 2-fold axis) |
-| `goldberg7II_fillsSpace` | 7-II, right prisms over type-2 pentagons in the normal form of Section 4 |
-| `goldberg7IIs_fillsSpace` | 7-II-s, and 7-II-s-0 at the slopes through two corners |
-| `goldberg7IIi_along` | inclined 7-II, lateral edges leaning along the glide axis |
-| `goldberg7IIi_across` | inclined 7-II, lateral edges leaning across the glide axis |
-| `goldberg7III_fillsSpace` | 7-III in normal position |
-| `t3C_fillsSpace` | 7-III in every position and size (rotation-dilation) |
-| `goldberg7IIIs_fillsSpace` | 7-III-s, and 7-III-s-0 at m = ±2h/3, ±h |
-| `goldberg7IV_fillsSpace` | 7-IV in normal position |
-| `t4C_fillsSpace` | 7-IV in every position and size (rotation-dilation) |
-| `goldberg7IVs_fillsSpace` | 7-IV-s |
-| `goldberg7V_fillsSpace` | 7-V |
-| `goldberg7VI_fillsSpace` | 7-VI (normal form, Section 4) |
-| `goldberg7VII_fillsSpace` | 7-VII (normal form, Section 4) |
-| `goldberg7VIII_fillsSpace` | 7-VIII (normal form, Section 4) |
-| `goldberg7IX_fillsSpace` | 7-IX, prisms over James's pentagon, w = tan(D/4) over the whole family |
-| `goldberg7IXs_fillsSpace` | 7-IX-s, and 7-IX-s-0 at m = ±H/2, ±H |
-| `goldberg7X_fillsSpace` | 7-X |
-| `goldberg7X0_fillsSpace` | 7-X-0 (our reconstruction) |
-| `goldberg7XI_fillsSpace` | 7-XI |
-| `goldberg7XII_fillsSpace` | 7-XII (0 < t < b) and 7-XII-0 (t = b) |
-| `goldberg7XIII_fillsSpace` | 7-XIII |
-| `goldberg7XIII0_fillsSpace` | 7-XIII-0 |
-| `goldberg7XIV_fillsSpace` | 7-XIV |
-| `goldberg7XIV0_fillsSpace` | 7-XIV-0 |
-| `goldberg7XV_fillsSpace` | 7-XV (L > 0) and 7-XV-0 (L = 0), our reconstructions |
-| `goldberg7XVI_fillsSpace` | 7-XVI |
-| `goldberg7XVII_fillsSpace` | 7-XVII |
-| `goldberg7XVIII_fillsSpace` | 7-XVIII (quarter of the 1981 cell, as read in Section 5) |
-| `goldberg7XVIII0_fillsSpace` | 7-XVIII-0 |
-| `goldberg7XIX_fillsSpace` | 7-XIX |
-| `goldberg7XX_fillsSpace` | 7-XX (L > 0) and 7-XX-0 (L = 0) |
-| `goldberg7XXI_fillsSpace` | 7-XXI |
-| `goldberg7XXII_fillsSpace` | 7-XXII |
-| `goldberg7XXII0_fillsSpace` | 7-XXII-0 |
-| `goldberg7XXIII_fillsSpace` | 7-XXIII |
-| `goldberg7XXIV_fillsSpace` | 7-XXIV |
-| `goldberg7XXV_fillsSpace` | 7-XXV |
-| `goldberg7XXVI_fillsSpace` | 7-XXVI |
-| `goldberg7XXVII_fillsSpace` | 7-XXVII |
-| `goldberg7XXVII1_fillsSpace` | 7-XXVII-1 |
-| `goldberg7XXVIII_fillsSpace` | 7-XXVIII |
-| `goldberg7XXVIII1_fillsSpace` | 7-XXVIII-1 |
-| `goldberg7XXIX_fillsSpace` | 7-XXIX |
-| `goldberg7XXIX1_fillsSpace` | 7-XXIX-1 |
-| `goldberg7XXX_fillsSpace` | 7-XXX |
-| `goldberg7XXXI_fillsSpace` | 7-XXXI |
-| `goldberg7XXXII_fillsSpace` | 7-XXXII |
-| `goldberg7XXXIII_fillsSpace` | 7-XXXIII |
-| `goldberg7XXXIV_fillsSpace` | 7-XXXIV |
-| `goldberg7XXXIV1_fillsSpace` | 7-XXXIV-1 |
-| `goldberg7XXXIV2_fillsSpace` | 7-XXXIV-2 |
-| `goldberg7XXXV_fillsSpace` | 7-XXXV |
-
-The four extra theorems (`t3C_fillsSpace`, `t4C_fillsSpace`, `goldberg7IIi_along`, `goldberg7IIi_across`) carry 7-III and
-7-IV to every position and size, and prove the two inclined 7-II cases. The paper's Table 1 lists the construction and the
-library module of every class; its Table 2 compares Goldberg's printed Federico numbers and edge counts with the exact pieces.
-
-## Scope
-
-Not formalised: the inclined prisms 7-III to 7-IX and the other leans of 7-II (left open in the paper, Section 4.8);
-whether Goldberg's list is complete (open); the check of his table and text (Section 5 of the paper, by exact computation);
-Dehn invariants. 7-X-0, 7-XV and 7-XV-0 are our reconstructions (the text gives no construction); 7-XVIII and 7-XVIII-0
-follow our reading of the cell of Goldberg's 1981 paper. FillsSpace allows any isometries, reflections included.
+Not formalised: the inclined prisms over the three hexagon families (as in Part III); the parameter families of 8-VI, 8-VI-0, 8-VIII, 8-IX with unequal caps, 8-XIV, 8-XX, 8-XXI and 8-XXI-1 beyond the linear images stated (their tilings rest on near-pair certificates checked at one member); 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the Federico numbers, edge counts and face-vertex formulas (exact Python checks, not Lean); whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
 
 ## Checking
 
-Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`.
+`lake build` builds the library, `Challenge` and `Solution`; `python3 scripts/compare_statements.py Challenge.lean
+Solution.lean .` checks that the statements and definitions agree word for word; `scripts/verify-comparator.sh` runs
+the comparator. Axioms: only `propext`, `Classical.choice`, `Quot.sound`.
 
-```
-lake exe cache get
-lake build
-bash scripts/verify-comparator.sh
-```
+## Credits
 
-The definitions block of `Challenge.lean` is a verbatim copy of `GoldbergRevisited/Statement.lean` (Parts I and II,
-then the Part III definitions in namespace `Heptahedra`), in one module; `scripts/compare_statements.py` checks it. Axioms: `propext`, `Classical.choice`,
-`Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 54 theorems; the comparator rejects a copy of the
-entry with one hypothesis changed.
-
-The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the
-paper has not had human peer review.
-
-## Licence
-
-Apache-2.0 (code). The paper is CC BY-SA 4.0.
+Goldberg (1974, 1978, 1979, 1981) for the pieces and constructions; Reinhardt and Kershner for the hexagon families;
+Stein and Federico as cited in the paper. Mathlib and the Lean FRO toolchain.
