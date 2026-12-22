@@ -1,3 +1,0 @@
-import GoldbergRevisited.P4Bee
-#print axioms GoldbergRevisited.bee_fillsSpace
-#print axioms GoldbergRevisited.goldberg8VIII_fillsSpace

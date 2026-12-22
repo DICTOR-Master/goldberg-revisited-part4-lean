@@ -1,4 +1,0 @@
-import GoldbergRevisited.P4Cell16
-#print axioms GoldbergRevisited.cell16_fillsSpace
-#print axioms GoldbergRevisited.goldberg8XXXIII_fillsSpace
-#print axioms GoldbergRevisited.goldberg8XXXIV_fillsSpace

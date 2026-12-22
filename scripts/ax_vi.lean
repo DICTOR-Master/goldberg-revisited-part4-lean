@@ -1,2 +1,0 @@
-import GoldbergRevisited.P4Gable
-#print axioms GoldbergRevisited.goldberg8VI_fillsSpace

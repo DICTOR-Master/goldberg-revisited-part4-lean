@@ -1,4 +1,0 @@
-import GoldbergRevisited.P4Join21
-import GoldbergRevisited.P4Join21i
-#print axioms GoldbergRevisited.goldberg8XXI_fillsSpace
-#print axioms GoldbergRevisited.goldberg8XXI1_fillsSpace
