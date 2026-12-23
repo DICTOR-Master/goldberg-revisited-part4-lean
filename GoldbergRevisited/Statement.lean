@@ -637,15 +637,14 @@ def diagMap (a c : ℝ) : Space → Space := fun z => !₂[a * z 0, a * z 1, c *
 /-- `x ↦ a x` times the map `[[p, q], [r, s]]` of the `(y, z)`-plane -/
 def yzMap (a p q r s : ℝ) : Space → Space := fun z => !₂[a * z 0, p * z 1 + q * z 2, r * z 1 + s * z 2]
 
-/-- `s I + k u uᵀ`, `u = (1, 1, -1)` -/
-def axisMap (s k : ℝ) : Space → Space := fun z =>
-  !₂[(s + k) * z 0 + k * z 1 - k * z 2, k * z 0 + (s + k) * z 1 - k * z 2, -k * z 0 - k * z 1 + (s + k) * z 2]
-
 /-- the mirror `x ↔ y` -/
 def swapXY : Space → Space := fun z => !₂[z 1, z 0, z 2]
 
 /-- 8-VI-0 for every member: the two-strip piece with ridge offsets `p`, `q` and lower depth `s` -/
 def fusedFam (p q s : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[0, 1, 0], !₂[1, 1, 0], !₂[p, 0, 1], !₂[p, 1, 1], !₂[0, q, ((-1) * s)], !₂[1, q, ((-1) * s)]}
+
+/-- 8-VI for every member, in coordinates of the lattice of the cell: the unit cube with a gable of ridge height `e1` on top (ridge along the second axis) and a gable of ridge height `e2` below (ridge along the first axis) -/
+def gableFam (e1 e2 : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[0, 1, 0], !₂[1, 1, 0], !₂[0, 0, 1], !₂[1, 0, 1], !₂[0, 1, 1], !₂[1, 1, 1], !₂[1 / 2, 0, 1 + e1], !₂[1 / 2, 1, 1 + e1], !₂[0, 1 / 2, -e2], !₂[1, 1 / 2, -e2]}
 
 /-- the double bee-cell with cap ratio `r` in the triangular frame (`hexMap` places it in space) -/
 def beeFam (r : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 1], !₂[0, 0, (-1)], !₂[1, 0, r], !₂[1, 0, ((-1) * r)], !₂[(-1), 1, r], !₂[(-1), 1, ((-1) * r)], !₂[0, (-1), r], !₂[0, (-1), ((-1) * r)], !₂[0, 1, ((1/2) + (1/2) * r)], !₂[0, 1, ((-1/2) + (-1/2) * r)], !₂[(-1), 0, ((1/2) + (1/2) * r)], !₂[(-1), 0, ((-1/2) + (-1/2) * r)], !₂[1, (-1), ((1/2) + (1/2) * r)], !₂[1, (-1), ((-1/2) + (-1/2) * r)]}
@@ -731,7 +730,7 @@ def goldberg8V (lam : ℝ) : Set Space :=
 def goldberg8XXIX (lam : ℝ) (n : Space) : Set Space :=
   goldberg8V lam ∩ {z | inner ℝ n z ≤ 0}
 
-/-- **8-VI: the gabled rhombohedron** -/
+/-- **8-VI: the gabled rhombohedron (one member, for the face data; every member: `gableFam`)** -/
 def goldberg8VI : Set Space :=
   gable
 

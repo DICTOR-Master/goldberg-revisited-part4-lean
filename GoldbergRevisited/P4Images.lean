@@ -7,7 +7,8 @@ public import GoldbergRevisited.P4Trap12V
 public import GoldbergRevisited.P4Join21
 public import GoldbergRevisited.P4Join21i
 public import GoldbergRevisited.P4Cell12Asym
-public import GoldbergRevisited.P4Gable
+public import GoldbergRevisited.P4SqHoneycomb
+public import GoldbergRevisited.Hepta7XXXIV  -- lane import (scripts/chain_all.py)
 public import GoldbergRevisited.HeptaStretch
 public import GoldbergRevisited.Hepta7XXXII
 public import GoldbergRevisited.P4Cell13  -- lane import (scripts/chain_all.py)
@@ -15,9 +16,9 @@ public import GoldbergRevisited.P4Cell13  -- lane import (scripts/chain_all.py)
 @[expose] public section
 
 /-!
-# Part IV: the one-member tilings carried by linear maps (families of 8-VI, 8-VI-0, 8-VIII, 8-IX, 8-XIV, 8-XX, 8-XXI, 8-XXI-1)
+# Part IV: the one-member tilings carried by linear maps (families of 8-VI-0, 8-VIII, 8-IX, 8-XIV, 8-XX, 8-XXI, 8-XXI-1)
 
-Eight of Part IV's octahedra were proved for one member of their construction, by a tiling with isometries `x ↦ M x + t` and a
+Seven of Part IV's octahedra were proved for one member of their construction, by a tiling with isometries `x ↦ M x + t` and a
 lattice. A linear map `A` that commutes with every linear part `M` carries such a tiling to a tiling of `A '' P`
 (`fillsSpace_image_of_conj`, with `isTiling_conj` of Part III): the motion `x ↦ M x + A t`, the lattice `A b`. An affine image has
 the same faces, edges and face-vertex formula, so every image is a member of the same symbol. The maps that commute with the
@@ -29,8 +30,6 @@ motions, case by case (the largest such families):
   `(y, z)`-plane (five parameters).
 * 8-XX, 8-XXI, 8-XXI-1 and 8-XIV (motions with quarter- or third-turns about the z-axis): `diag(a, a, c)`: scale and the stretch
   along the axis (two parameters); 8-XIV through the cover of 13-III in the triangular frame.
-* 8-VI (the gabled rhombohedron, motions with a 3-fold axis along `(1, 1, -1)`): `s I + k u uᵀ`, `u = (1, 1, -1)`: scale and the
-  stretch along the 3-fold axis (two parameters).
 -/
 
 namespace GoldbergRevisited
@@ -90,22 +89,6 @@ theorem gE_apply {a p q r s : ℝ} (h : a * (p * s - q * r) ≠ 0) (z : Space) :
     gE h z = !₂[a * z 0, p * z 1 + q * z 2, r * z 1 + s * z 2] := by
   show gF a p q r s z = _
   ext i; fin_cases i <;> simp [gF, colMap] <;> ring
-
-/-- `s I + k u uᵀ`, `u = (1, 1, -1)`: scale and stretch along the 3-fold axis of the gabled rhombohedron -/
-noncomputable def uF (s k : ℝ) : Space →ₗ[ℝ] Space := colMap !₂[s + k, k, -k] !₂[k, s + k, -k] !₂[-k, -k, s + k]
-
-theorem uF_det {s k : ℝ} (h : s * s * (s + 3 * k) ≠ 0) : LinearMap.det (uF s k) ≠ 0 := by
-  rw [uF, det_colMap]
-  have e : rdet !₂[s + k, k, -k] !₂[k, s + k, -k] !₂[-k, -k, s + k] = s * s * (s + 3 * k) := by first | (simp [rdet]; ring) | simp [rdet] | (simp [rdet]; tauto)
-  rw [e]; exact h
-
-noncomputable def uE {s k : ℝ} (h : s * s * (s + 3 * k) ≠ 0) : Space ≃L[ℝ] Space :=
-  (LinearMap.equivOfDetNeZero (uF s k) (uF_det h)).toContinuousLinearEquiv
-
-theorem uE_apply {s k : ℝ} (h : s * s * (s + 3 * k) ≠ 0) (z : Space) :
-    uE h z = !₂[(s + k) * z 0 + k * z 1 - k * z 2, k * z 0 + (s + k) * z 1 - k * z 2, -k * z 0 - k * z 1 + (s + k) * z 2] := by
-  show uF s k z = _
-  ext i; fin_cases i <;> simp [uF, colMap] <;> ring
 
 /-! ## 8-VI-0 and 8-VIII: every (commuting) linear image -/
 
@@ -235,21 +218,5 @@ theorem goldberg8XIV_image {a c : ℝ} (ha : a ≠ 0) (hc : c ≠ 0) : FillsSpac
     t13_sub t13_cover t13_disj
   rw [goldberg8XIV, Set.image_image]
   exact h
-
-/-! ## 8-VI: scale and stretch along the 3-fold axis -/
-
-/-- **8-VI: every image under `s I + k u uᵀ` (`u = (1, 1, -1)`) fills space** -/
-theorem goldberg8VI_image {s k : ℝ} (h : s * s * (s + 3 * k) ≠ 0) : FillsSpace (uE h '' goldberg8VI) := by
-  refine fillsSpace_image_of_conj gbFam ![isoR gbM0 gbM0_ortho (uE h (gbG0 0)), isoR gbM1 gbM1_ortho (uE h (gbG1 0)),
-    isoR gbM2 gbM2_ortho (uE h (gbG2 0)), isoR gbM3 gbM3_ortho (uE h (gbG3 0)), isoR gbM4 gbM4_ortho (uE h (gbG4 0)),
-    isoR gbM5 gbM5_ortho (uE h (gbG5 0))] gbB (uE h) gable_isTiling ?_
-  intro j z
-  fin_cases j
-  · exact isoR_conj _ gbM0 gbM0_ortho _ z (fun w => by ext i; fin_cases i <;> simp [matL_apply, gbM0, uE_apply] <;> ring)
-  · exact isoR_conj _ gbM1 gbM1_ortho _ z (fun w => by ext i; fin_cases i <;> simp [matL_apply, gbM1, uE_apply] <;> ring)
-  · exact isoR_conj _ gbM2 gbM2_ortho _ z (fun w => by ext i; fin_cases i <;> simp [matL_apply, gbM2, uE_apply] <;> ring)
-  · exact isoR_conj _ gbM3 gbM3_ortho _ z (fun w => by ext i; fin_cases i <;> simp [matL_apply, gbM3, uE_apply] <;> ring)
-  · exact isoR_conj _ gbM4 gbM4_ortho _ z (fun w => by ext i; fin_cases i <;> simp [matL_apply, gbM4, uE_apply] <;> ring)
-  · exact isoR_conj _ gbM5 gbM5_ortho _ z (fun w => by ext i; fin_cases i <;> simp [matL_apply, gbM5, uE_apply] <;> ring)
 
 end GoldbergRevisited

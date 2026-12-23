@@ -13,8 +13,8 @@ is countable; the copies `g i '' P` cover space; they have pairwise disjoint int
 convex space-filling octahedra, 8-I to 8-XXXVI. Each piece is the convex hull of its corners, or the part of a parent solid
 cut off by planes, rebuilt from Goldberg's constructions and from the parents he defines in his other papers (definitions in
 the namespace `GoldbergRevisited.Octahedra` below). Families are stated for every member where the proof covers every member
-(8-IV, 8-V, 8-VII, 8-IX, 8-XXIV to 8-XXVII-0, 8-XXVIII, 8-XXIX, and the halves 8-II-s, 8-III-s through the 2-fold axis); one
-member elsewhere, with the linear images that keep the tiling (`_image`: 8-VI, 8-VI-0, 8-VIII, 8-IX with unequal caps, 8-XIV,
+(8-IV, 8-V, 8-VI, 8-VII, 8-IX, 8-XXIV to 8-XXVII-0, 8-XXVIII, 8-XXIX, and the halves 8-II-s, 8-III-s through the 2-fold axis); one
+member elsewhere, with the linear images that keep the tiling (`_image`: 8-VI-0, 8-VIII, 8-IX with unequal caps, 8-XIV,
 8-XX, 8-XXI, 8-XXI-1, 13-III). The parent 13-III, the prism 8-III and their parts are given in the triangular frame
 `hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The definitions block begins with the Part I and Part II definitions,
 unchanged, because the statements use `Space`, `FillsSpace` and helpers from them.
@@ -479,15 +479,14 @@ def diagMap (a c : ℝ) : Space → Space := fun z => !₂[a * z 0, a * z 1, c *
 /-- `x ↦ a x` times the map `[[p, q], [r, s]]` of the `(y, z)`-plane -/
 def yzMap (a p q r s : ℝ) : Space → Space := fun z => !₂[a * z 0, p * z 1 + q * z 2, r * z 1 + s * z 2]
 
-/-- `s I + k u uᵀ`, `u = (1, 1, -1)` -/
-def axisMap (s k : ℝ) : Space → Space := fun z =>
-  !₂[(s + k) * z 0 + k * z 1 - k * z 2, k * z 0 + (s + k) * z 1 - k * z 2, -k * z 0 - k * z 1 + (s + k) * z 2]
-
 /-- the mirror `x ↔ y` -/
 def swapXY : Space → Space := fun z => !₂[z 1, z 0, z 2]
 
 /-- 8-VI-0 for every member: the two-strip piece with ridge offsets `p`, `q` and lower depth `s` -/
 def fusedFam (p q s : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[0, 1, 0], !₂[1, 1, 0], !₂[p, 0, 1], !₂[p, 1, 1], !₂[0, q, ((-1) * s)], !₂[1, q, ((-1) * s)]}
+
+/-- 8-VI for every member, in coordinates of the lattice of the cell: the unit cube with a gable of ridge height `e1` on top (ridge along the second axis) and a gable of ridge height `e2` below (ridge along the first axis) -/
+def gableFam (e1 e2 : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[0, 1, 0], !₂[1, 1, 0], !₂[0, 0, 1], !₂[1, 0, 1], !₂[0, 1, 1], !₂[1, 1, 1], !₂[1 / 2, 0, 1 + e1], !₂[1 / 2, 1, 1 + e1], !₂[0, 1 / 2, -e2], !₂[1, 1 / 2, -e2]}
 
 /-- the double bee-cell with cap ratio `r` in the triangular frame (`hexMap` places it in space) -/
 def beeFam (r : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 1], !₂[0, 0, (-1)], !₂[1, 0, r], !₂[1, 0, ((-1) * r)], !₂[(-1), 1, r], !₂[(-1), 1, ((-1) * r)], !₂[0, (-1), r], !₂[0, (-1), ((-1) * r)], !₂[0, 1, ((1/2) + (1/2) * r)], !₂[0, 1, ((-1/2) + (-1/2) * r)], !₂[(-1), 0, ((1/2) + (1/2) * r)], !₂[(-1), 0, ((-1/2) + (-1/2) * r)], !₂[1, (-1), ((1/2) + (1/2) * r)], !₂[1, (-1), ((-1/2) + (-1/2) * r)]}
@@ -573,7 +572,7 @@ def goldberg8V (lam : ℝ) : Set Space :=
 def goldberg8XXIX (lam : ℝ) (n : Space) : Set Space :=
   goldberg8V lam ∩ {z | inner ℝ n z ≤ 0}
 
-/-- **8-VI: the gabled rhombohedron** -/
+/-- **8-VI: the gabled rhombohedron (one member, for the face data; every member: `gableFam`)** -/
 def goldberg8VI : Set Space :=
   gable
 
@@ -765,12 +764,6 @@ theorem goldberg8V_fillsSpace (lam : ℝ) (hl : 0 < lam) : FillsSpace (goldberg8
 theorem goldberg8XXIX_fillsSpace (lam : ℝ) (hl : 0 < lam) {n : Space} (hn : n ≠ 0) : FillsSpace (goldberg8XXIX lam n) := by
   sorry
 
-theorem goldberg8VI_fillsSpace : FillsSpace goldberg8VI := by
-  sorry
-
-theorem goldberg8VI_image {s k : ℝ} (h : s * s * (s + 3 * k) ≠ 0) : FillsSpace (axisMap s k '' goldberg8VI) := by
-  sorry
-
 theorem goldberg8VI0_fillsSpace : FillsSpace goldberg8VI0 := by
   sorry
 
@@ -892,6 +885,9 @@ theorem goldberg8XXXV_fillsSpace : FillsSpace goldberg8XXXV := by
   sorry
 
 theorem goldberg7XXXVI_fillsSpace : FillsSpace goldberg7XXXVI := by
+  sorry
+
+theorem goldberg8VIfam_image (e1 e2 : ℝ) (he1 : 0 < e1) (he2 : 0 < e2) (A : Space ≃L[ℝ] Space) : FillsSpace (A '' gableFam e1 e2) := by
   sorry
 
 theorem goldberg8VI0fam_image (p q s : ℝ) (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) (hq1 : q < 1) (hs : 0 < s) (A : Space ≃L[ℝ] Space) : FillsSpace (A '' fusedFam p q s) := by

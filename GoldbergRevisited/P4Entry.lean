@@ -12,7 +12,6 @@ public import GoldbergRevisited.P4Cell16
 public import GoldbergRevisited.P4Cell16Twelfths
 public import GoldbergRevisited.P4Frame
 public import GoldbergRevisited.P4Fused
-public import GoldbergRevisited.P4Gable
 public import GoldbergRevisited.P4HexHalves
 public import GoldbergRevisited.P4HexPrisms
 public import GoldbergRevisited.P4Images

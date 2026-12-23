@@ -7,6 +7,7 @@ public import GoldbergRevisited.P4FaceData
 public import GoldbergRevisited.P4ColFamily
 public import GoldbergRevisited.P4BeeFam
 public import GoldbergRevisited.P4FusedFam
+public import GoldbergRevisited.P4GableFam
 public import GoldbergRevisited.P4Join21Fam
 public import GoldbergRevisited.P4Join21iFam
 public import GoldbergRevisited.P4Cell12aFam
@@ -19,8 +20,8 @@ public import GoldbergRevisited.P4Cell13Fam
 # Goldberg Revisited, Part IV: Goldberg's space-filling octahedra fill space (proofs)
 
 Each theorem of `Challenge.lean`, stated word for word, proved from the library (`GoldbergRevisited/P4*.lean`). The pieces
-of `Challenge.lean` are the library's pieces, unfolded; the frame `hexF`, the stretch `pcMap` and the maps `dE`, `gE`, `uE`
-of the library are the functions `hexMap`, `stretch111`, `diagMap`, `yzMap`, `axisMap` of the statements
+of `Challenge.lean` are the library's pieces, unfolded; the frame `hexF`, the stretch `pcMap` and the maps `dE`, `gE`
+of the library are the functions `hexMap`, `stretch111`, `diagMap`, `yzMap` of the statements
 (`GoldbergRevisited/P4Entry.lean`).
 -/
 
@@ -97,14 +98,6 @@ theorem goldberg8XXIX_fillsSpace (lam : ℝ) (hl : 0 < lam) {n : Space} (hn : n 
   have h := _root_.GoldbergRevisited.goldberg8XXIX_fillsSpace lam hl hn
   rw [_root_.GoldbergRevisited.goldberg8XXIX, _root_.GoldbergRevisited.goldberg8V, pcMap_image] at h
   exact h
-
-theorem goldberg8VI_fillsSpace : FillsSpace goldberg8VI := by
-  exact _root_.GoldbergRevisited.goldberg8VI_fillsSpace
-
-theorem goldberg8VI_image {s k : ℝ} (h : s * s * (s + 3 * k) ≠ 0) : FillsSpace (axisMap s k '' goldberg8VI) := by
-  have h' := _root_.GoldbergRevisited.goldberg8VI_image h
-  rw [show (⇑(uE h) : Space → Space) = axisMap s k from funext fun z => uE_apply h z] at h'
-  exact h'
 
 theorem goldberg8VI0_fillsSpace : FillsSpace goldberg8VI0 := by
   exact _root_.GoldbergRevisited.goldberg8VI0_fillsSpace
@@ -246,6 +239,9 @@ theorem goldberg8XXXV_fillsSpace : FillsSpace goldberg8XXXV := by
 
 theorem goldberg7XXXVI_fillsSpace : FillsSpace goldberg7XXXVI := by
   exact _root_.GoldbergRevisited.goldberg7XXXVI_fillsSpace
+
+theorem goldberg8VIfam_image (e1 e2 : ℝ) (he1 : 0 < e1) (he2 : 0 < e2) (A : Space ≃L[ℝ] Space) : FillsSpace (A '' gableFam e1 e2) := by
+  exact _root_.GoldbergRevisited.goldberg8VIfam_image e1 e2 he1 he2 A
 
 theorem goldberg8VI0fam_image (p q s : ℝ) (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) (hq1 : q < 1) (hs : 0 < s) (A : Space ≃L[ℝ] Space) : FillsSpace (A '' fusedFam p q s) := by
   have h := _root_.GoldbergRevisited.fusf_image p q s hp0 hp1 hq0 hq1 hs A

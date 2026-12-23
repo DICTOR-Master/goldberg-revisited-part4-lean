@@ -7,6 +7,7 @@ public import GoldbergRevisited.P4FaceData
 public import GoldbergRevisited.P4ColFamily
 public import GoldbergRevisited.P4BeeFam
 public import GoldbergRevisited.P4FusedFam
+public import GoldbergRevisited.P4GableFam
 public import GoldbergRevisited.P4Join21Fam
 public import GoldbergRevisited.P4Join21iFam
 public import GoldbergRevisited.P4Cell12aFam
@@ -19,8 +20,8 @@ public import GoldbergRevisited.P4Cell13Fam
 # Goldberg Revisited, Part IV: Goldberg's space-filling octahedra fill space (proofs)
 
 Each theorem of `Challenge.lean`, stated word for word, proved from the library (`GoldbergRevisited/P4*.lean`). The pieces
-of `Challenge.lean` are the library's pieces, unfolded; the frame `hexF`, the stretch `pcMap` and the maps `dE`, `gE`, `uE`
-of the library are the functions `hexMap`, `stretch111`, `diagMap`, `yzMap`, `axisMap` of the statements
+of `Challenge.lean` are the library's pieces, unfolded; the frame `hexF`, the stretch `pcMap` and the maps `dE`, `gE`
+of the library are the functions `hexMap`, `stretch111`, `diagMap`, `yzMap` of the statements
 (`GoldbergRevisited/P4Entry.lean`).
 -/
 

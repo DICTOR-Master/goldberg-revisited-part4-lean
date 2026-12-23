@@ -8,7 +8,7 @@ LIGHT = int(sys.argv[1]) if len(sys.argv) > 1 else 4
 lib = 'GoldbergRevisited'; TAG = '-- lane import (scripts/chain_all.py)'; OLD = '-- lane import (scripts/chain_parts.py)'
 HEAVY = ['Hepta7XXI', 'Penta5VII', 'Hepta7XXXIV', 'Hepta7IX', 'Hepta7XXIII', 'Penta5VI0', 'Hepta7XXXII', 'Hepta7III', 'Hepta7XXX',
          'Penta5V', 'Hepta7XXII', 'Hepta7XXIX',
-         'P4Gable', 'P4HexPrisms', 'P4Join21', 'P4Join21i', 'P4Trap12V', 'P4Tod', 'P4CJ8I', 'P4CJ8XXIIa', 'P4CJ8XXII', 'P4CJ8XXIIia',
+         'P4HexPrisms', 'P4Join21', 'P4Join21i', 'P4Trap12V', 'P4Tod', 'P4CJ8I', 'P4CJ8XXIIa', 'P4CJ8XXII', 'P4CJ8XXIIia',
          'P4CJ8XXIIi', 'P4CJ8XXIIIa', 'P4CJ8XXIII', 'P4CJ8XXIIIia', 'P4CJ8XXIIIi',
          'P4BeeFam', 'P4FusedFam', 'P4Join21Fam', 'P4Join21iFam', 'P4Cell12aFam', 'P4Trap12VFam', 'P4Cell13Fam']
 mods = sorted(f[:-5] for f in os.listdir(lib) if f.endswith('.lean'))
