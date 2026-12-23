@@ -1,6 +1,6 @@
 module
 
-public import GoldbergRevisited.P4HexPrisms
+public import GoldbergRevisited.P4CJ8XXII
 
 @[expose] public section
 
