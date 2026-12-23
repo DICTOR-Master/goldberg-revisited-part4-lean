@@ -20,7 +20,7 @@ section `automation`.
 
 ## The result
 
-74 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
+82 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
 
 - `goldberg8I_fillsSpace`: 8-I: the right prism over a hexagon of the first family (Reinhardt type 1), not centrally symmetric; one member.
 - `goldberg8II_fillsSpace`: 8-II: the right prism over a hexagon of the second family only; one member.
@@ -81,6 +81,14 @@ section `automation`.
 - `goldberg8XXXIV_fillsSpace`: 8-XXXIV, as rebuilt (one member: the construction has no free parameter in the paper).
 - `goldberg8XXXV_fillsSpace`: 8-XXXV, as rebuilt (one member: the construction has no free parameter in the paper).
 - `goldberg7XXXVI_fillsSpace`: 7-XXXVI, as rebuilt (one member: the construction has no free parameter in the paper).
+- `goldberg8VI0fam_image`: 8-VI-0 for every member (ridge offsets 0 < p, q < 1, depth s > 0) and every invertible linear image.
+- `goldberg8VIIIfam_fillsSpace`: 8-VIII for every cap ratio 0 < r < 1: half of the double bee-cell, in the triangular frame.
+- `goldberg8IXfam_image`: 8-IX for every member of 12-II with unequal caps (slopes p1, q1, p2, q2 > 0), every image under x -> a x times a map of the (y, z)-plane.
+- `goldberg13IIIfam_image`: 13-III for every layer height h > 1, every image under diag(a, a, c).
+- `goldberg8XIVfam_image`: 8-XIV (a third of 13-III) for every layer height h > 1, every image under diag(a, a, c).
+- `goldberg8XXfam_image`: 8-XX for every member of 12-V (plan 1 < c < 2, height L > 0), every image under diag(a, a, k).
+- `goldberg8XXIfam_image`: 8-XXI for every pinwheel parameter 0 < f < 1/2 and heights H1, H2 > 0, every image under diag(a, a, k).
+- `goldberg8XXI1fam_image`: 8-XXI-1 for every f, H1, H2 and inserted prism height d > 0, every image under diag(a, a, k).
 - `goldberg8I_faces`: 8-I: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
 - `goldberg8II_faces`: 8-II: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
 - `goldberg8III_faces`: 8-III: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
@@ -97,7 +105,7 @@ section `automation`.
 - `goldberg8V_faces`: 8-V for every stretch lam > 0: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
 - `goldberg8VI0_image_faces`: 8-VI-0 for every invertible linear image: corners, face planes and every incidence; eight faces, the number of edges (pairs of faces sharing two corners), Euler, and Goldberg's face-vertex formula.
 
-Not formalised: the inclined prisms over the three hexagon families (as in Part III); the parameter families of 8-VI, 8-VI-0, 8-VIII, 8-IX with unequal caps, 8-XIV, 8-XX, 8-XXI, 8-XXI-1 and 13-III beyond the linear images stated, and of 8-XXII, 8-XXIII and their -1 forms (one member each); 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces given as cuts of a parent (no lemma here for the corners of a convex hull cut by a plane); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
+Not formalised: the inclined prisms over the three hexagon families (as in Part III); 8-VI for every pair of ridge heights (proved for one member and its images; the number of copies meeting one piece grows without bound with the ridge heights, so no finite certificate covers every member), and the parameter families of 8-XXII, 8-XXIII and their -1 forms (one member each); 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces given as cuts of a parent (no lemma here for the corners of a convex hull cut by a plane); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
 
 ## Checking
 

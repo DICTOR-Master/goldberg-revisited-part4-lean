@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.P4HexPrisms
 public import GoldbergRevisited.Transfer
-public import GoldbergRevisited.P4Bipyramid  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P4Cell12Asym  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.Statement
+public import GoldbergRevisited.P4Slice3  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

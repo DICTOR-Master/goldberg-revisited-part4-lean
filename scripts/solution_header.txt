@@ -5,6 +5,13 @@ public import GoldbergRevisited.Statement4
 public import GoldbergRevisited.P4Entry
 public import GoldbergRevisited.P4FaceData
 public import GoldbergRevisited.P4ColFamily
+public import GoldbergRevisited.P4BeeFam
+public import GoldbergRevisited.P4FusedFam
+public import GoldbergRevisited.P4Join21Fam
+public import GoldbergRevisited.P4Join21iFam
+public import GoldbergRevisited.P4Cell12aFam
+public import GoldbergRevisited.P4Trap12VFam
+public import GoldbergRevisited.P4Cell13Fam
 
 @[expose] public section
 

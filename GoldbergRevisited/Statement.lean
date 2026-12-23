@@ -644,6 +644,29 @@ def axisMap (s k : ℝ) : Space → Space := fun z =>
 /-- the mirror `x ↔ y` -/
 def swapXY : Space → Space := fun z => !₂[z 1, z 0, z 2]
 
+/-- 8-VI-0 for every member: the two-strip piece with ridge offsets `p`, `q` and lower depth `s` -/
+def fusedFam (p q s : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[0, 1, 0], !₂[1, 1, 0], !₂[p, 0, 1], !₂[p, 1, 1], !₂[0, q, ((-1) * s)], !₂[1, q, ((-1) * s)]}
+
+/-- the double bee-cell with cap ratio `r` in the triangular frame (`hexMap` places it in space) -/
+def beeFam (r : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 1], !₂[0, 0, (-1)], !₂[1, 0, r], !₂[1, 0, ((-1) * r)], !₂[(-1), 1, r], !₂[(-1), 1, ((-1) * r)], !₂[0, (-1), r], !₂[0, (-1), ((-1) * r)], !₂[0, 1, ((1/2) + (1/2) * r)], !₂[0, 1, ((-1/2) + (-1/2) * r)], !₂[(-1), 0, ((1/2) + (1/2) * r)], !₂[(-1), 0, ((-1/2) + (-1/2) * r)], !₂[1, (-1), ((1/2) + (1/2) * r)], !₂[1, (-1), ((-1/2) + (-1/2) * r)]}
+
+def beeHalf : Set Space := {z | 0 ≤ inner ℝ (!₂[0, (-1), 0] : Space) z}
+
+/-- 12-II over `[-1, 1]²` with bottom slopes `p1`, `q1` and top slopes `p2`, `q2` (vertical edges of length 1) -/
+def cell12aFam (p1 q1 p2 q2 : ℝ) : Set Space := convexHull ℝ {!₂[(-1), (-1), 1], !₂[(-1), (-1), 0], !₂[(-1), 0, (1 + q2)], !₂[(-1), 0, ((-1) * q1)], !₂[(-1), 1, 1], !₂[(-1), 1, 0], !₂[0, (-1), (1 + p2)], !₂[0, (-1), ((-1) * p1)], !₂[0, 0, (1 + q2 + p2)], !₂[0, 0, ((-1) * q1 + (-1) * p1)], !₂[0, 1, (1 + p2)], !₂[0, 1, ((-1) * p1)], !₂[1, (-1), 1], !₂[1, (-1), 0], !₂[1, 0, (1 + q2)], !₂[1, 0, ((-1) * q1)], !₂[1, 1, 1], !₂[1, 1, 0]}
+
+/-- 12-V over the trapezoid `(±c, 1), (±(2 - c), -1)`, top and bottom of slope 1, vertical edges of length `L` -/
+def trap12VFam (c L : ℝ) : Set Space := convexHull ℝ {!₂[c, 1, ((1/2) * L)], !₂[c, 1, ((-1/2) * L)], !₂[((-1) * c), 1, ((1/2) * L)], !₂[((-1) * c), 1, ((-1/2) * L)], !₂[(2 + (-1) * c), (-1), ((1/2) * L)], !₂[(2 + (-1) * c), (-1), ((-1/2) * L)], !₂[((-2) + c), (-1), ((1/2) * L)], !₂[((-2) + c), (-1), ((-1/2) * L)], !₂[0, 1, ((1/2) * L + c * c)], !₂[0, 1, ((-1/2) * L + (-1) * c * c)], !₂[0, (-1), (4 + (1/2) * L + (-4) * c + c * c)], !₂[0, (-1), ((-4) + (-1/2) * L + 4 * c + (-1) * c * c)], !₂[1, 0, (2 + (1/2) * L + (-2) * c + c * c)], !₂[1, 0, ((-2) + (-1/2) * L + 2 * c + (-1) * c * c)], !₂[(-1), 0, (2 + (1/2) * L + (-2) * c + c * c)], !₂[(-1), 0, ((-2) + (-1/2) * L + 2 * c + (-1) * c * c)], !₂[0, ((-1) + c), (4 + (1/2) * L + (-4) * c + 2 * c * c)], !₂[0, ((-1) + c), ((-4) + (-1/2) * L + 4 * c + (-2) * c * c)]}
+
+/-- 8-XXI: Part III's 7-XXVII piece (pinwheel parameter `f`, height `2 H1`) joined to the mirrored piece of height `2 H2` -/
+def join21Fam (f H1 H2 : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) * f), ((-1) * f), 0], !₂[f, (1 + (-1) * f), 0], !₂[0, 0, ((-1) * H1)], !₂[1, 0, ((-1) * H1)], !₂[(1 + (-1) * f), f, ((-2) * H1)], !₂[0, 0, H2], !₂[1, 0, H2], !₂[(1 + (-1) * f), f, (2 * H2)]}
+
+/-- 8-XXI-1: the same with a prism of height `d` over the quad between -/
+def join21iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) * f), ((-1) * f), 0], !₂[f, (1 + (-1) * f), 0], !₂[0, 0, ((-1) * H1)], !₂[1, 0, ((-1) * H1)], !₂[(1 + (-1) * f), f, ((-2) * H1)], !₂[(1 + (-1) * f), ((-1) * f), d], !₂[f, (1 + (-1) * f), d], !₂[0, 0, (d + H2)], !₂[1, 0, (d + H2)], !₂[(1 + (-1) * f), f, (d + 2 * H2)]}
+
+/-- 13-III with layer height `h` in the triangular frame (`hexMap` places it in space) -/
+def cell13Fam (h : ℝ) : Set Space := convexHull ℝ {!₂[(-1), 1, (1/2)], !₂[(-1), 1, ((-1/2) + h)], !₂[(-2/3), (1/3), 0], !₂[(-2/3), (1/3), h], !₂[(-1/3), (-1/3), 0], !₂[(-1/3), (-1/3), h], !₂[(-1/3), (2/3), 0], !₂[(-1/3), (2/3), h], !₂[0, (-1), (1/2)], !₂[0, (-1), ((-1/2) + h)], !₂[0, 0, ((1/2) + h)], !₂[(1/3), (-2/3), 0], !₂[(1/3), (-2/3), h], !₂[(1/3), (1/3), 0], !₂[(1/3), (1/3), h], !₂[(2/3), (-1/3), 0], !₂[(2/3), (-1/3), h], !₂[1, 0, (1/2)], !₂[1, 0, ((-1/2) + h)]}
+
 /-- **8-I (one member): the right prism over a hexagon of the first family, not centrally symmetric** -/
 def goldberg8I : Set Space :=
   p8IPrism

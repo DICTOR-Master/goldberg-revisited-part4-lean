@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.P4Cell16
 public import GoldbergRevisited.Hepta7XXII
-public import GoldbergRevisited.P4ColFamily  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P4Bipyramid  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

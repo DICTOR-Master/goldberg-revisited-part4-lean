@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.Hepta7XXXIV
 public import GoldbergRevisited.HeptaHalf
-public import GoldbergRevisited.P4Frame  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.P4Fused  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

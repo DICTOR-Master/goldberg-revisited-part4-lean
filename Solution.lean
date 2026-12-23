@@ -5,6 +5,13 @@ public import GoldbergRevisited.Statement4
 public import GoldbergRevisited.P4Entry
 public import GoldbergRevisited.P4FaceData
 public import GoldbergRevisited.P4ColFamily
+public import GoldbergRevisited.P4BeeFam
+public import GoldbergRevisited.P4FusedFam
+public import GoldbergRevisited.P4Join21Fam
+public import GoldbergRevisited.P4Join21iFam
+public import GoldbergRevisited.P4Cell12aFam
+public import GoldbergRevisited.P4Trap12VFam
+public import GoldbergRevisited.P4Cell13Fam
 
 @[expose] public section
 
@@ -239,6 +246,48 @@ theorem goldberg8XXXV_fillsSpace : FillsSpace goldberg8XXXV := by
 
 theorem goldberg7XXXVI_fillsSpace : FillsSpace goldberg7XXXVI := by
   exact _root_.GoldbergRevisited.goldberg7XXXVI_fillsSpace
+
+theorem goldberg8VI0fam_image (p q s : ℝ) (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) (hq1 : q < 1) (hs : 0 < s) (A : Space ≃L[ℝ] Space) : FillsSpace (A '' fusedFam p q s) := by
+  have h := _root_.GoldbergRevisited.fusf_image p q s hp0 hp1 hq0 hq1 hs A
+  rw [show ((LinearEquiv.refl ℝ Space : Space ≃ₗ[ℝ] Space) : Space → Space) = id from rfl, Set.image_id] at h
+  exact h
+
+theorem goldberg8VIIIfam_fillsSpace (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1) : FillsSpace (hexMap '' (beeFam r ∩ beeHalf)) := by
+  have h := _root_.GoldbergRevisited.beefHalf_fillsSpace r hr0 hr1
+  rw [hexF_image] at h
+  exact h
+
+theorem goldberg8IXfam_image (p1 q1 p2 q2 : ℝ) (h1 : 0 < p1) (h2 : 0 < q1) (h3 : 0 < p2) (h4 : 0 < q2) {a p q r s : ℝ} (h : a * (p * s - q * r) ≠ 0) : FillsSpace (yzMap a p q r s '' (cell12aFam p1 q1 p2 q2 ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0})) := by
+  have h' := _root_.GoldbergRevisited.c12fHalf_image p1 q1 p2 q2 h1 h2 h3 h4 h
+  rw [show (⇑(gE h) : Space → Space) = yzMap a p q r s from funext fun z => gE_apply h z] at h'
+  exact h'
+
+theorem goldberg13IIIfam_image (h : ℝ) (hh : 1 < h) {a c : ℝ} (ha : a ≠ 0) (hc : c ≠ 0) : FillsSpace (diagMap a c '' (hexMap '' cell13Fam h)) := by
+  have h' := _root_.GoldbergRevisited.c13f_image h hh ha hc
+  rw [hexF_image, dE_fun] at h'
+  exact h'
+
+theorem goldberg8XIVfam_image (h : ℝ) (hh : 1 < h) {a c : ℝ} (ha : a ≠ 0) (hc : c ≠ 0) : FillsSpace (diagMap a c '' (hexMap '' (cell13Fam h ∩ t13cone))) := by
+  have h' := _root_.GoldbergRevisited.c13fThird_image h hh ha hc
+  rw [hexF_image, dE_fun] at h'
+  exact h'
+
+theorem goldberg8XXfam_image (c L : ℝ) (hc1 : 1 < c) (hc2 : c < 2) (hL : 0 < L) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0) : FillsSpace (diagMap a k '' (trap12VFam c L ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0})) := by
+  have h := _root_.GoldbergRevisited.trfHalf_image c L hc1 hc2 hL ha hk
+  rw [dE_fun] at h
+  exact h
+
+theorem goldberg8XXIfam_image (f H1 H2 : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hH1 : 0 < H1) (hH2 : 0 < H2) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0) : FillsSpace (diagMap a k '' join21Fam f H1 H2) := by
+  have h := _root_.GoldbergRevisited.jnf_image f H1 H2 hf0 hf1 hH1 hH2 ha hk
+  rw [show ((LinearEquiv.refl ℝ Space : Space ≃ₗ[ℝ] Space) : Space → Space) = id from rfl, Set.image_id] at h
+  rw [dE_fun] at h
+  exact h
+
+theorem goldberg8XXI1fam_image (f H1 H2 d : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hH1 : 0 < H1) (hH2 : 0 < H2) (hd : 0 < d) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0) : FillsSpace (diagMap a k '' join21iFam f H1 H2 d) := by
+  have h := _root_.GoldbergRevisited.jnif_image f H1 H2 d hf0 hf1 hH1 hH2 hd ha hk
+  rw [show ((LinearEquiv.refl ℝ Space : Space ≃ₗ[ℝ] Space) : Space → Space) = id from rfl, Set.image_id] at h
+  rw [dE_fun] at h
+  exact h
 
 theorem goldberg8I_faces : FaceData goldberg8I 12 8 18 [(6, 2), (5, 0), (4, 6), (3, 0)] [(3, 12)] := by
   exact _root_.GoldbergRevisited.fd_p8IPrism

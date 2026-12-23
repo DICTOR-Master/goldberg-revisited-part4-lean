@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.P4SqHoneycomb
-public import GoldbergRevisited.P4CJ8XXIIIi  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.Hepta7XXXIV  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
