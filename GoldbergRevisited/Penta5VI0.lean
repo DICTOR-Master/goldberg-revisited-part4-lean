@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.FamilyIV
+public import GoldbergRevisited.P4Tod  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.Transfer
+public import GoldbergRevisited.FamilyTRD  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

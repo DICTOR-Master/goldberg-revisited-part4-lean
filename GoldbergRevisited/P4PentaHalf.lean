@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.Hepta7IIs
+public import GoldbergRevisited.P4Fused  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

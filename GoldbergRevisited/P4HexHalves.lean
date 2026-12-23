@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HeptaHex
 public import GoldbergRevisited.P4Bipyramid
+public import GoldbergRevisited.P4Cell16  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

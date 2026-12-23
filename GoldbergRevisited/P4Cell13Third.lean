@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.P4Cell13
 public import GoldbergRevisited.Hepta7XXII
+public import GoldbergRevisited.P4Bee  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

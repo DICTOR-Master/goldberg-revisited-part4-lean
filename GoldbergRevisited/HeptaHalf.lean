@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaPrism
 public import GoldbergRevisited.Split
+public import GoldbergRevisited.PlaneChart  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.PrismLift
+public import GoldbergRevisited.Hepta7I  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

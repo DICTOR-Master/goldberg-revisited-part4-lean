@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.HexaHouse
+public import GoldbergRevisited.PentaCuts  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

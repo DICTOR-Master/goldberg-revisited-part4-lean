@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.FamilyII
+public import GoldbergRevisited.Tiling  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

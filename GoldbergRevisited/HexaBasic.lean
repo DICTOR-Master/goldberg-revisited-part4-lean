@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.Transfer
 public import GoldbergRevisited.CubePyramid
+public import GoldbergRevisited.FamilyIII  -- lane import (scripts/chain_all.py)
 
 
 @[expose] public section

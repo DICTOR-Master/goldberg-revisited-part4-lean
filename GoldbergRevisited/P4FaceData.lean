@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.Statement4
 public import GoldbergRevisited.P4Frame
+public import GoldbergRevisited.P4Slice27  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

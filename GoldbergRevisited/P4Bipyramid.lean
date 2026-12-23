@@ -3,6 +3,7 @@ module
 public import GoldbergRevisited.HexaWedge
 public import GoldbergRevisited.Hepta7XXXII
 public import GoldbergRevisited.HeptaHalf
+public import GoldbergRevisited.P4Cell12  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

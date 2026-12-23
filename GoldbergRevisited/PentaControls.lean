@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.PentaColumns
+public import GoldbergRevisited.P4TruncOct  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

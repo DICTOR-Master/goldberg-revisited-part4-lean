@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.PentaCuts
+public import GoldbergRevisited.HexaPrism  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

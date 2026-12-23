@@ -5,6 +5,7 @@ public import GoldbergRevisited.P4CJ8XXII
 public import GoldbergRevisited.P4CJ8XXIIi
 public import GoldbergRevisited.P4CJ8XXIII
 public import GoldbergRevisited.P4CJ8XXIIIi
+public import GoldbergRevisited.P4CapHalves  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

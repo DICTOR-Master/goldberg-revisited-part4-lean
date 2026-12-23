@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.HexaLattice
+public import GoldbergRevisited.HexaPrisms  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

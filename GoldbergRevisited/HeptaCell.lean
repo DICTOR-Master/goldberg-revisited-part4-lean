@@ -3,6 +3,7 @@ module
 public import GoldbergRevisited.HeptaHex
 public import GoldbergRevisited.PentaCuts
 public import GoldbergRevisited.Volume
+public import GoldbergRevisited.PentaChart  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.FamilyIV
+public import GoldbergRevisited.Penta5VI0  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

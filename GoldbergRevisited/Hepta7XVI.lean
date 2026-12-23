@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.HeptaHalf
+public import GoldbergRevisited.Hepta7XIV  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

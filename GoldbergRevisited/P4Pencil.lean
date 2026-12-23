@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.Hepta7XXXII
 public import GoldbergRevisited.P4CapHalves
+public import GoldbergRevisited.P4ColJoins  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

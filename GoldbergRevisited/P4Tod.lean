@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.P4RD
+public import GoldbergRevisited.P4Trap12V  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

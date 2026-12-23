@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.PentaChart
+public import GoldbergRevisited.PrismLift  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

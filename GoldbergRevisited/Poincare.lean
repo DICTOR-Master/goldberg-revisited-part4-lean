@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Homotopy.Lifting
+public import GoldbergRevisited.Statement4  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

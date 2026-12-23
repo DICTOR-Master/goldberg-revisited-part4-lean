@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.TruncPrism
 public import GoldbergRevisited.HexaBasic
+public import GoldbergRevisited.FamilyIV  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

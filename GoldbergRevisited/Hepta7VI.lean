@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.Hepta7II
 public import GoldbergRevisited.PentaCover
+public import GoldbergRevisited.PentaStrip  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

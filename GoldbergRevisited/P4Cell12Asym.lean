@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.P4SqHoneycomb
+public import GoldbergRevisited.P4Cell13  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

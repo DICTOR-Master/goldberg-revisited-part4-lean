@@ -4,6 +4,7 @@ public import GoldbergRevisited.HexaPrism
 public import GoldbergRevisited.PentaCuts
 public import GoldbergRevisited.PentaPrisms
 public import GoldbergRevisited.Statement
+public import GoldbergRevisited.HexaLattice  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.Tiling
+public import GoldbergRevisited.Basic  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

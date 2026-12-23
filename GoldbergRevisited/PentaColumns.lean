@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.PentaPrisms
+public import GoldbergRevisited.HexaCertXVI  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

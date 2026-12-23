@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaClam
 public import GoldbergRevisited.PentaColumns
+public import GoldbergRevisited.HexaWedge  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

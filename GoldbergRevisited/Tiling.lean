@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.Cert
+public import GoldbergRevisited.Statement  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

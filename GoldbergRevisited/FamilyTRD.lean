@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.FamilyIII
+public import GoldbergRevisited.CubePyramid  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

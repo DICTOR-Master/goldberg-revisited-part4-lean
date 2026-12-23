@@ -3,6 +3,7 @@ module
 public import GoldbergRevisited.HexaBasic
 public import GoldbergRevisited.HeptaHalf
 public import GoldbergRevisited.HeptaHex
+public import GoldbergRevisited.Hepta7XXX  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

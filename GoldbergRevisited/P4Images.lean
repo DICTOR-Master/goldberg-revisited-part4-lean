@@ -10,6 +10,7 @@ public import GoldbergRevisited.P4Cell12Asym
 public import GoldbergRevisited.P4Gable
 public import GoldbergRevisited.HeptaStretch
 public import GoldbergRevisited.Hepta7XXXII
+public import GoldbergRevisited.P4Cell16Twelfths  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
