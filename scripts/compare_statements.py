@@ -21,17 +21,19 @@ for n, t in tc.items():
         bad += 1; print('THEOREM DIFFERS OR MISSING:', n)
 lib = os.path.join(root, 'GoldbergRevisited')
 stmt = open(os.path.join(lib, 'Statement.lean')).read()
-sblock = stmt[stmt.index('namespace GoldbergRevisited'):stmt.index('namespace Heptahedra')].rstrip()
-s4 = open(os.path.join(lib, 'Statement4.lean')).read()
-oblock = s4[s4.index('namespace Octahedra'):s4.index('end Octahedra') + len('end Octahedra')]
+# Part IV: the Octahedra block follows the Parts I-II block inside Statement.lean, in the order of
+# Challenge.lean, so that Lean's auxiliary proof constants get the same names on both sides (the comparator matches them by name)
+full = stmt[stmt.index('namespace GoldbergRevisited'):stmt.index('namespace Heptahedra')].rstrip()
+sblock = full[:full.index('namespace Octahedra')].rstrip()
+oblock = full[full.index('namespace Octahedra'):full.index('end Octahedra') + len('end Octahedra')]
 if re.search(r':= by|\bmatch\b|\bfun\s*\|', oblock):
-    bad += 1; print('Statement4.lean: a definition contains a proof or a match')
+    bad += 1; print('Statement.lean: an Octahedra definition contains a proof or a match')
 cblock = C[C.index('namespace GoldbergRevisited'):C.index('-- END DEFINITIONS') + len('-- END DEFINITIONS')]
-if cblock != sblock + '\n\n' + oblock + '\n\n-- END DEFINITIONS':
-    bad += 1; print('DEFINITIONS BLOCK OF Challenge.lean IS NOT Statement.lean (Parts I-II) + Statement4.lean (Octahedra), verbatim')
+if cblock != full + '\n\n-- END DEFINITIONS':
+    bad += 1; print('DEFINITIONS BLOCK OF Challenge.lean IS NOT the stretch of Statement.lean before namespace Heptahedra, verbatim')
 d1 = defs(sblock)
 for f in sorted(os.listdir(lib)):
-    if not f.endswith('.lean') or f in ('Statement.lean', 'Statement4.lean'):
+    if not f.endswith('.lean') or f in ('Statement.lean',):
         continue
     src = open(os.path.join(lib, f)).read()
     if re.search(r'^namespace (GoldbergRevisited\.)?Octahedra\b', src, re.M):
