@@ -334,6 +334,8 @@ T = [  # (name, binders, conclusion, proof)
 import sys as _sys; _sys.path.insert(0, 'scripts')
 import cutfaces_entry as _ce
 T.append(('goldbergCut_faces', '') + _ce.entry())
+import famfaces_entry as _fe
+T.append(('goldbergFam_faces', '') + _fe.entry())
 octa = 'namespace Octahedra\n\nopen Set\n\n' + '\n\n'.join(D) + '\n\nend Octahedra\n'
 HDR = open('scripts/challenge_header.txt').read()
 defs_block = partI + '\n' + octa + '\n-- END DEFINITIONS\n'

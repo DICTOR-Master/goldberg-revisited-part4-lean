@@ -69,7 +69,8 @@ NOTE = {
  'goldberg8XXV_fillsSpace': "8-XXV: every slice of 7-XXVIII.",
  'goldberg8XXVI_fillsSpace': "8-XXVI: every slice of 7-XXIX.",
  'goldberg8XXVII0_fillsSpace': "8-XXVII-0: every hexagonal cut of 7-XXIX.",
- 'goldbergCut_faces': "the twenty pieces given as cuts of a cell (8-VIII, 8-IX, 8-X to 8-XX, 8-XXVII, 8-XXXI to 8-XXXV, and 7-XXXVI, the seven-faced third of the quarter of 16-I): for each, the corner list is proved equal to the cut, one plane at a time, with `convexHull_inter_halfSpace` (a convex hull cut by a half-space is the hull of the kept corners and the crossing points) and one convex-combination certificate for each pair of corners on opposite sides of the plane; then the corners, face planes and every incidence, the number of faces, the number of edges, Euler, and Goldberg's face-vertex formula. 8-XIII is cut in rational coordinates and moved by diag(sqrt 2, sqrt 2, 1); 8-XIV is cut in the triangular frame.",
+ 'goldbergFam_faces': "the families whose kinds of face do not change with the parameters, for every member and every invertible linear image of it: the prism over every strictly convex hexagon (so 8-I, 8-II and 8-III, right or inclined: twelve corners, eight faces, eighteen edges); 8-I in the form `hexGableFam`; 8-I-1 and 8-I-2 for every rise and tilt; 8-VI (four pentagons and four quadrilaterals for all ridge heights); 8-VI-0; 8-VIII, 8-IX (equal caps with L > 0, and unequal caps), 8-XIV and 8-XX, each a cell cut by a fixed plane, the corner list proved equal to the cut for every member; 8-XXI to 8-XXIII and their -1 forms. Corners, face planes and the slack of each corner at each plane are polynomials in the parameters: on a face the slack is zero as an identity, off it positive by the hypotheses; the counts and Goldberg's face-vertex formula then follow from the incidence table. The pieces in the triangular frame (8-I-1, 8-I-2 apart) are stated there; `hexMap` is one of the linear maps.",
+ 'goldbergCut_faces': "the twenty pieces given as cuts of a cell (8-VIII, 8-IX with unequal caps, 8-X to 8-XX (one member each), 8-XXVII, 8-XXXI to 8-XXXV, and 7-XXXVI, the seven-faced third of the quarter of 16-I): for each, the corner list is proved equal to the cut, one plane at a time, with `convexHull_inter_halfSpace` (a convex hull cut by a half-space is the hull of the kept corners and the crossing points) and one convex-combination certificate for each pair of corners on opposite sides of the plane; then the corners, face planes and every incidence, the number of faces, the number of edges, Euler, and Goldberg's face-vertex formula. 8-XIII is cut in rational coordinates and moved by diag(sqrt 2, sqrt 2, 1); 8-XIV is cut in the triangular frame.",
  'goldberg8XXVIII_fillsSpace': "8-XXVIII: every half of the symmetric pentagonal prism of every height through its 2-fold axis.",
 }
 def note(n):
@@ -89,6 +90,8 @@ def srcof(n):
     lab = note(n).split(':')[0].split(',')[0]
     if ' for every' in lab: lab = lab.split(' for every')[0] + ' for every member'
     if 'unequal caps' in note(n).split(':')[0] and 'fam' in n: lab = '8-IX with unequal caps for every member'
+    if n == 'goldbergCut_faces': return 'Part IV Theorem 1 (edges and face-vertex formula), the twenty pieces given as cuts of a cell'
+    if n == 'goldbergFam_faces': return 'Part IV Theorem 1 (edges and face-vertex formula), for every member of the families whose kinds of face do not change (beyond the paper, which checks stated members)'
     if n.endswith('_faces'): return 'Part IV Theorem 1 (edges and face-vertex formula), ' + lab.split(' for every')[0]
     return 'Part IV Theorem 1, ' + lab
 names = ', '.join(short)
@@ -96,9 +99,11 @@ NOT = ("the inclined prisms over the third hexagon family (only the maps diag(a,
        "by a third, so a shear of the tiling of a right prism turns its motions into maps that are not isometries, and the section across "
        "the lateral edges is in general not a hexagon of the same family: no tiling is known to us), and over the second family when the "
        "prism leans neither along nor across the glide axis (the same holds for its glide reflections); the halves of inclined prisms "
-       "other than 8-IV; 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the faces of the symbols whose constructions have free "
-       "parameters, other than 8-V (their corner lists and the kinds of their faces change with the parameters; the one-member pieces "
-       "have their faces in `goldbergCut_faces` and the `_faces` theorems); the Federico numbers (symmetry and spanning trees of the edge graph: "
+       "other than 8-IV; 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces cut by a free plane "
+       "(8-I-s, 8-II-s, 8-III-s and their -0 forms, 8-IV, 8-VII-1 to 8-VII-3, 8-XXIV to 8-XXVI, 8-XXVII-0, 8-XXVIII, 8-XXIX): the corner "
+       "list and the kinds of the faces change with the plane, so such a family has no one face-vertex formula; the paper's numbers for "
+       "them are exact computations at the stated members (Section 4), not Lean (every other symbol has its faces in "
+       "`goldbergFam_faces`, `goldbergCut_faces` or a `_faces` theorem); the Federico numbers (symmetry and spanning trees of the edge graph: "
        "exact Python checks, not Lean); that the normal forms are complete (every hexagon of the first family is an affine image of the "
        "gabled square; every hexagon of the second family is congruent to a `hex2Pts` and every one of the third similar to a `hex3Pts`; "
        "the positions a line of symmetry can take): short arguments by hand, given with the theorems, not Lean statements; whether "
@@ -291,7 +296,7 @@ assert len(fam) + len(img) + len(one) + len(faces) == len(short) == len(set(shor
 c += f'- Theorem 1, the symbols whose constructions have free parameters fill space for every member in the hypotheses :: construction :: {", ".join(fam)} :: each theorem is quantified over all parameters of its construction (goldberg8IIs_fillsSpace and goldberg8IIIs_fillsSpace over every plane through the 2-fold axis of one symmetric prism; goldberg8IIsfam_fillsSpace and goldberg8IIIsfam_image over every symmetric member as well)\n'
 c += f'- Theorem 1, every other rebuilt symbol fills space (one member each, as rebuilt) :: construction :: {", ".join(one)} :: the paper rebuilds these as single solids; the statement is the rebuilt solid itself (for 8-I, 8-II, 8-III, 8-VI-0, 8-VIII, 8-XX to 8-XXIII and their -1 forms, 13-III and 8-XIV the one member is kept beside the theorem for every member)\n'
 c += f'- Section 4, the linear images that keep the tiling of a one-member symbol fill space :: construction :: {", ".join(img)} :: quantified over every invertible map of the stated form\n'
-c += f'- Section 4, faces, edges, Euler\'s relation and Goldberg\'s face-vertex formula of the fourteen pieces given by their corners and the twenty pieces given as cuts of a cell :: structure :: {", ".join(faces)} :: FaceData states the hull, the face planes, every incidence, the edge count as pairs of planes sharing two corners, and the two lists; one member each except 8-V (every lam > 0) and 8-VI-0 (every invertible linear image); goldbergCut_faces is one statement over the list of the twenty cut pieces, each with its own numbers\n\n'
+c += f'- Section 4, faces, edges, Euler\'s relation and Goldberg\'s face-vertex formula of the fourteen pieces given by their corners and the twenty pieces given as cuts of a cell, and of every member of the seventeen families whose kinds of face do not change :: structure :: {", ".join(faces)} :: FaceData states the hull, the face planes, every incidence, the edge count as pairs of planes sharing two corners, and the two lists; one member each except 8-V (every lam > 0) and 8-VI-0 (every invertible linear image); goldbergCut_faces is one statement over the list of the twenty cut pieces, each with its own numbers; goldbergFam_faces is one conjunction, each part quantified over all parameters in its hypotheses and over every invertible linear map\n\n'
 c += 'Not formalised (one list, the same in README and formalization.yaml): ' + NOT + '\n'
 open('CLAIMS.md', 'w').write(c)
 r = f'''# Goldberg's Space-Filling Octahedra in Lean

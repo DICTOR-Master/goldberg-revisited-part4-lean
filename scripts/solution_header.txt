@@ -34,6 +34,12 @@ public import GoldbergRevisited.P4CutFTOc
 public import GoldbergRevisited.P4CutFTOd
 public import GoldbergRevisited.P4CutFS16h
 public import GoldbergRevisited.P4CutFS16q
+public import GoldbergRevisited.P4FamFaces
+public import GoldbergRevisited.P4FamCutBee
+public import GoldbergRevisited.P4FamCutC12a
+public import GoldbergRevisited.P4FamCutC12
+public import GoldbergRevisited.P4FamCutTrap
+public import GoldbergRevisited.P4FamCutC13
 
 @[expose] public section
 

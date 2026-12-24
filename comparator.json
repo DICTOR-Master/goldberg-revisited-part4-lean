@@ -96,7 +96,8 @@
     "GoldbergRevisited.Octahedra.goldberg8XXIII1_faces",
     "GoldbergRevisited.Octahedra.goldberg8V_faces",
     "GoldbergRevisited.Octahedra.goldberg8VI0_image_faces",
-    "GoldbergRevisited.Octahedra.goldbergCut_faces"
+    "GoldbergRevisited.Octahedra.goldbergCut_faces",
+    "GoldbergRevisited.Octahedra.goldbergFam_faces"
   ],
   "definition_names": [],
   "permitted_axioms": [
