@@ -9,6 +9,7 @@ HEAVY = re.search(r'^HEAVY = (\[.*?\])\n', open('scripts/chain_all.py').read(), 
 HEAVY = eval(HEAVY)
 TAIL = [f'P4Join{k}Fam{p}' for k, n in (('22', 4), ('22i', 4), ('23', 4), ('23i', 5)) for p in [f'P{i}' for i in range(1, n + 1)] + ['']]
 TAIL += ['P4HexGableFam', 'P4HexChart', 'P4Hex2Fam', 'P4Hex3Fam', 'P4HexGableHalf', 'P4HexHalfFam', 'P4Hex2Incl', 'P4CutHull']
+TAIL += ['P4CutCert'] + ['P4CutF' + m for m in ['Tod', 'Pencil', 'Bee', 'C12a', 'Trap', 'Sq', 'Sq2', 'C13', 'TOa', 'TOb', 'TOc', 'TOd', 'S16h', 'S16q']]
 mods = sorted(f[:-5] for f in os.listdir(lib) if f.endswith('.lean'))
 src = {m: open(os.path.join(lib, m + '.lean')).read() for m in mods}
 for m in TAIL: src[m] = re.sub(r'\npublic import [^\n]+  ' + re.escape(TAG), '', src[m])

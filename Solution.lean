@@ -20,6 +20,20 @@ public import GoldbergRevisited.P4Join22Fam
 public import GoldbergRevisited.P4Join22iFam
 public import GoldbergRevisited.P4Join23Fam
 public import GoldbergRevisited.P4Join23iFam
+public import GoldbergRevisited.P4CutFTod
+public import GoldbergRevisited.P4CutFPencil
+public import GoldbergRevisited.P4CutFBee
+public import GoldbergRevisited.P4CutFC12a
+public import GoldbergRevisited.P4CutFTrap
+public import GoldbergRevisited.P4CutFSq
+public import GoldbergRevisited.P4CutFSq2
+public import GoldbergRevisited.P4CutFC13
+public import GoldbergRevisited.P4CutFTOa
+public import GoldbergRevisited.P4CutFTOb
+public import GoldbergRevisited.P4CutFTOc
+public import GoldbergRevisited.P4CutFTOd
+public import GoldbergRevisited.P4CutFS16h
+public import GoldbergRevisited.P4CutFS16q
 
 @[expose] public section
 
@@ -420,6 +434,12 @@ theorem goldberg8V_faces (lam : ℝ) (hl : 0 < lam) : FaceData (goldberg8V lam) 
 
 theorem goldberg8VI0_image_faces (A : Space ≃L[ℝ] Space) : FaceData (A '' goldberg8VI0) 8 8 14 [(4, 4), (3, 4)] [(4, 4), (3, 4)] := by
   exact faceData_image (_root_.GoldbergRevisited.fd_fused) A
+
+theorem goldbergCut_faces : ∀ q ∈ ([(goldberg8VIII, 10, 8, 16, [(6, 1), (5, 0), (4, 5), (3, 2)], [(4, 2), (3, 8)]), (goldberg8IXa, 12, 8, 18, [(6, 2), (5, 0), (4, 6), (3, 0)], [(3, 12)]), (goldberg8X, 10, 8, 16, [(6, 1), (5, 0), (4, 5), (3, 2)], [(5, 1), (4, 0), (3, 9)]), (goldberg8XI, 9, 8, 15, [(5, 1), (4, 4), (3, 3)], [(5, 1), (4, 1), (3, 7)]), (goldberg8XII, 8, 8, 14, [(4, 4), (3, 4)], [(4, 4), (3, 4)]), (goldberg8XIII, 9, 8, 15, [(5, 1), (4, 4), (3, 3)], [(4, 3), (3, 6)]), (goldberg8XIV, 10, 8, 16, [(6, 1), (5, 0), (4, 5), (3, 2)], [(4, 2), (3, 8)]), (goldberg8XV, 11, 8, 17, [(6, 1), (5, 2), (4, 3), (3, 2)], [(4, 1), (3, 10)]), (goldberg8XVI, 10, 8, 16, [(6, 1), (5, 2), (4, 1), (3, 4)], [(4, 2), (3, 8)]), (goldberg8XVII, 12, 8, 18, [(6, 1), (5, 4), (4, 1), (3, 2)], [(3, 12)]), (goldberg8XVIII, 10, 8, 16, [(6, 1), (5, 2), (4, 1), (3, 4)], [(4, 2), (3, 8)]), (goldberg8XIX, 12, 8, 18, [(5, 4), (4, 4), (3, 0)], [(3, 12)]), (goldberg8XX, 12, 8, 18, [(6, 2), (5, 0), (4, 6), (3, 0)], [(3, 12)]), (goldberg8XXVII, 11, 8, 17, [(5, 3), (4, 4), (3, 1)], [(4, 1), (3, 10)]), (goldberg8XXXI, 10, 8, 16, [(5, 1), (4, 6), (3, 1)], [(4, 2), (3, 8)]), (goldberg8XXXII, 9, 8, 15, [(5, 1), (4, 4), (3, 3)], [(4, 3), (3, 6)]), (goldberg8XXXIII, 9, 8, 15, [(5, 2), (4, 2), (3, 4)], [(4, 3), (3, 6)]), (goldberg8XXXIV, 8, 8, 14, [(5, 1), (4, 2), (3, 5)], [(4, 4), (3, 4)]), (goldberg8XXXV, 7, 8, 13, [(4, 2), (3, 6)], [(4, 5), (3, 2)]), (goldberg7XXXVI, 8, 7, 13, [(4, 5), (3, 2)], [(4, 2), (3, 6)])] : List (Set Space × ℕ × ℕ × ℕ × List (ℕ × ℕ) × List (ℕ × ℕ))), FaceData q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2.1 q.2.2.2.2.2 := by
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  exacts [_root_.GoldbergRevisited.fd_goldberg8VIII, _root_.GoldbergRevisited.fd_goldberg8IXa, _root_.GoldbergRevisited.fd_goldberg8X, _root_.GoldbergRevisited.fd_goldberg8XI, _root_.GoldbergRevisited.fd_goldberg8XII, _root_.GoldbergRevisited.fd_goldberg8XIII, _root_.GoldbergRevisited.fd_goldberg8XIV, _root_.GoldbergRevisited.fd_goldberg8XV, _root_.GoldbergRevisited.fd_goldberg8XVI, _root_.GoldbergRevisited.fd_goldberg8XVII, _root_.GoldbergRevisited.fd_goldberg8XVIII, _root_.GoldbergRevisited.fd_goldberg8XIX, _root_.GoldbergRevisited.fd_goldberg8XX, _root_.GoldbergRevisited.fd_goldberg8XXVII, _root_.GoldbergRevisited.fd_goldberg8XXXI, _root_.GoldbergRevisited.fd_goldberg8XXXII, _root_.GoldbergRevisited.fd_goldberg8XXXIII, _root_.GoldbergRevisited.fd_goldberg8XXXIV, _root_.GoldbergRevisited.fd_goldberg8XXXV, _root_.GoldbergRevisited.fd_goldberg7XXXVI]
 
 end Octahedra
 

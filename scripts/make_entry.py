@@ -331,6 +331,9 @@ T = [  # (name, binders, conclusion, proof)
  ('goldberg8V_faces', ' (lam : ℝ) (hl : 0 < lam)', 'FaceData (goldberg8V lam) ' + FDS['bipyramid'], "have h := faceData_image (_root_.GoldbergRevisited.fd_bipyramid) (pcMap lam hl)\n  rw [pcMap_image] at h\n  exact h"),
  ('goldberg8VI0_image_faces', ' (A : Space ≃L[ℝ] Space)', "FaceData (A '' goldberg8VI0) " + FDS['fused'], 'exact faceData_image (_root_.GoldbergRevisited.fd_fused) A'),
 ]
+import sys as _sys; _sys.path.insert(0, 'scripts')
+import cutfaces_entry as _ce
+T.append(('goldbergCut_faces', '') + _ce.entry())
 octa = 'namespace Octahedra\n\nopen Set\n\n' + '\n\n'.join(D) + '\n\nend Octahedra\n'
 HDR = open('scripts/challenge_header.txt').read()
 defs_block = partI + '\n' + octa + '\n-- END DEFINITIONS\n'

@@ -1,0 +1,7 @@
+/-- face data of 8-XIV (the cut in the triangular frame, moved by `hexMap`) -/
+theorem fd_goldberg8XIV : Octahedra.FaceData Octahedra.goldberg8XIV @SUMM@ := by
+  have h := faceData_image @FDN@ hexF.toContinuousLinearEquiv
+  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h
+  have e : (hexF : Space → Space) = Octahedra.hexMap := by funext z; exact hexF_apply z
+  rw [e, ← cut_goldberg8XIV] at h
+  exact h

@@ -20,6 +20,20 @@ public import GoldbergRevisited.P4Join22Fam
 public import GoldbergRevisited.P4Join22iFam
 public import GoldbergRevisited.P4Join23Fam
 public import GoldbergRevisited.P4Join23iFam
+public import GoldbergRevisited.P4CutFTod
+public import GoldbergRevisited.P4CutFPencil
+public import GoldbergRevisited.P4CutFBee
+public import GoldbergRevisited.P4CutFC12a
+public import GoldbergRevisited.P4CutFTrap
+public import GoldbergRevisited.P4CutFSq
+public import GoldbergRevisited.P4CutFSq2
+public import GoldbergRevisited.P4CutFC13
+public import GoldbergRevisited.P4CutFTOa
+public import GoldbergRevisited.P4CutFTOb
+public import GoldbergRevisited.P4CutFTOc
+public import GoldbergRevisited.P4CutFTOd
+public import GoldbergRevisited.P4CutFS16h
+public import GoldbergRevisited.P4CutFS16q
 
 @[expose] public section
 

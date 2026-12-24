@@ -1,0 +1,40 @@
+/-- a linear map that scales `n · z` by a positive factor keeps the half-space `n · z ≤ 0` -/
+theorem image_half (D : Space ≃L[ℝ] Space) (n : Space) (c : ℝ) (hc : 0 < c) (h : ∀ w, inner ℝ n (D w) = c * inner ℝ n w) :
+    D '' {z | inner ℝ n z ≤ 0} = {z | inner ℝ n z ≤ 0} := by
+  ext z; constructor
+  · rintro ⟨w, hw, rfl⟩
+    change inner ℝ n (D w) ≤ 0
+    rw [h]; exact mul_nonpos_of_nonneg_of_nonpos hc.le hw
+  · intro hz
+    refine ⟨D.symm z, ?_, D.apply_symm_apply z⟩
+    have h1 := h (D.symm z); rw [D.apply_symm_apply] at h1
+    change inner ℝ n (D.symm z) ≤ 0
+    by_contra hx; push_neg at hx
+    have h2 := mul_pos hc hx
+    have h3 : inner ℝ n z ≤ 0 := hz
+    linarith
+
+theorem cutS2_ne : (Real.sqrt 2 : ℝ) ≠ 0 := by positivity
+
+/-- the corners of the cell `cell12 √2 √2 1 1 0` -/
+noncomputable def cvSq2_s : Fin 18 → Space := ![@VS@]
+
+/-- 8-XIII: the cut is the image under `diag(√2, √2, 1)` of the hull of 9 rational corners -/
+theorem cut_goldberg8XIII : Octahedra.goldberg8XIII = (dE cutS2_ne one_ne_zero) '' convexHull ℝ (Set.range @VF@) := by
+  have hD : (dE cutS2_ne one_ne_zero : Space → Space) ∘ @V0@ = cvSq2_s := by
+    funext i; fin_cases i <;> (ext c; fin_cases c <;> simp [@V0@, cvSq2_s, dE_apply])
+  have hP : Octahedra.cell12 (Real.sqrt 2) (Real.sqrt 2) 1 1 0 = (dE cutS2_ne one_ne_zero) '' convexHull ℝ (Set.range @V0@) := by
+    rw [show (⇑(dE cutS2_ne one_ne_zero) : Space → Space) = ⇑((dE cutS2_ne one_ne_zero).toLinearEquiv.toLinearMap) from rfl,
+      LinearMap.image_convexHull, ← Set.range_comp]
+    change _ = convexHull ℝ (Set.range ((dE cutS2_ne one_ne_zero : Space → Space) ∘ @V0@))
+    rw [hD]
+    simp only [Octahedra.cell12, cvSq2_s, Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
+  have h1 := image_half (dE cutS2_ne one_ne_zero) !₂[0, 0, -1] 1 one_pos (by intro w; rw [dE_apply, inner3, inner3]; simp)
+  have h2 := image_half (dE cutS2_ne one_ne_zero) !₂[2, -1, 0] (Real.sqrt 2) (by positivity)
+    (by intro w; rw [dE_apply, inner3, inner3]; simp; ring)
+  rw [@RWS@, Set.image_inter (dE cutS2_ne one_ne_zero).injective, Set.image_inter (dE cutS2_ne one_ne_zero).injective, h1, h2, ← hP]
+  rfl
+
+/-- face data of 8-XIII -/
+theorem fd_goldberg8XIII : Octahedra.FaceData Octahedra.goldberg8XIII @SUMM@ := by
+  rw [cut_goldberg8XIII]; exact faceData_image @FDN@ _
