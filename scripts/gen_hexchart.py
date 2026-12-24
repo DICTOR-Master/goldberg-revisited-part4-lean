@@ -19,7 +19,7 @@ A('''module
 public import GoldbergRevisited.PentaChart
 public import GoldbergRevisited.PrismLift
 public import GoldbergRevisited.P4Frame
-public import GoldbergRevisited.P4NewDefs
+public import GoldbergRevisited.Statement
 
 @[expose] public section
 
@@ -318,7 +318,7 @@ theorem HexStar.rot {ALLV}
   ⟨S.hc.rot, S.pW, S.cP, {', '.join(f'S.p{(i + 1) % 6}' for i in range(6))}, {', '.join(f'S.n{(i + 1) % 6}' for i in range(6))},
     {', '.join(f'S.a{(i + 1) % 6}' for i in range(6))}, {', '.join(f'S.b{(i + 1) % 6}' for i in range(6))}⟩
 
-theorem ball_center {{U : Set (ℝ × ℝ)}} {{y z : ℝ × ℝ}} (h : y = z) (hz : ∃ ε > 0, ∀ y' : ℝ × ℝ, ‖y' - z‖ < ε → y' ∈ U) :
+theorem hexBall_center {{U : Set (ℝ × ℝ)}} {{y z : ℝ × ℝ}} (h : y = z) (hz : ∃ ε > 0, ∀ y' : ℝ × ℝ, ‖y' - z‖ < ε → y' ∈ U) :
     ∃ ε > 0, ∀ y' : ℝ × ℝ, ‖y' - y‖ < ε → y' ∈ U := h ▸ hz
 
 /-- the corner `V0` and the side from it to `V1`, without `V1` -/
@@ -330,13 +330,13 @@ theorem hex_side {ALLV}
   · subst k
     have : u = 1 := by linarith
     subst this
-    refine ball_center (z := V0) (by ext <;> simp) ?_
+    refine hexBall_center (z := V0) (by ext <;> simp) ?_
     exact corner_chart3 (D0 := V1) (D1 := V5) (D2 := X0) (Q0 := P) (Q1 := N5) (Q2 := N0) t4 S.a0 S.b0 S.pW S.n5.sub
       S.n0.sub S.cP S.n5.cv S.n0.cv S.p0 S.n5.vb S.n0.va S.p1 S.p5 S.n5.va S.n5.xb S.n0.xa S.n0.vb
   · have hv' : 0 < v := lt_of_le_of_ne hv (Ne.symm k)
     have : u = 1 - v := by linarith
     subst this
-    refine ball_center (z := V0 + v • (V1 - V0)) (by ext <;> simp <;> ring) ?_
+    refine hexBall_center (z := V0 + v • (V1 - V0)) (by ext <;> simp <;> ring) ?_
     refine edge_chart6 (N := N0) (Z := X0) S.hc S.pW S.cP S.p0 S.p1 S.p2 S.p3 S.p4 S.p5 S.n0.sub S.n0.cv S.n0.va S.n0.vb
       S.n0.xa ?_ hv' (by linarith)
     have e : cr2 (V1 - V0) (X0 - V0) = -cr2 (X0 - V0) (V1 - V0) := by simp only [cr2]; ring
@@ -371,7 +371,7 @@ rots = ['S', 'S.rot', 'S.rot.rot', 'S.rot.rot.rot', 'S.rot.rot.rot.rot', 'S.rot.
 for i in range(6):
     A(f'''  by_cases c{i} : ({w(i + 2)} = 0 ∧ {w(i + 3)} = 0 ∧ {w(i + 4)} = 0 ∧ {w(i + 5)} = 0) ∧ 0 < {w(i)}
   · obtain ⟨⟨rfl, rfl, rfl, rfl⟩, hpos⟩ := c{i}
-    refine ball_center ?_ (hex_side {rots[i]} hpos h{(i + 1) % 6} (by linarith))
+    refine hexBall_center ?_ (hex_side {rots[i]} hpos h{(i + 1) % 6} (by linarith))
     ext <;> simp{' <;> ring' if i == 5 else ''}''')
 A(f'''  refine int_chart6 S.hc S.pW S.cP S.p0 S.p1 S.p2 S.p3 S.p4 S.p5 h0 h1 h2 h3 h4 h5 hs hyP
     {' '.join(f"(hex_e4 h{(i + 2) % 6} h{(i + 3) % 6} h{(i + 4) % 6} h{(i + 5) % 6} h{i} (by linarith) c{i} c{(i + 1) % 6})" for i in range(6))}

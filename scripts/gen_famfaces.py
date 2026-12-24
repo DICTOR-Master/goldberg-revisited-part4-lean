@@ -299,6 +299,16 @@ def prism():
 
 # ---- families cut by a fixed plane: the cut one plane at a time (hull_cut with polynomial certificates), then the face data ----
 def isconst(p): return all(k == () for k in p.d)
+def pdiv(a, b):
+    """exact quotient of polynomials, or None"""
+    vs = sorted({v for p in (a, b) for k in p.d for v, _ in k}); key = lambda m: tuple(dict(m).get(v, 0) for v in vs)
+    lb = max(b.d, key=key); q = P()
+    while not a.zero():
+        la = max(a.d, key=key); ea, eb = key(la), key(lb)
+        if any(x < y for x, y in zip(ea, eb)): return None
+        m = P({tuple(sorted((v, x - y) for v, x, y in zip(vs, ea, eb) if x - y > 0)): a.d[la] / b.d[lb]})
+        q = q + m; a = a - m * b
+    return q
 class Cut:
     def __init__(s, key, sym, params, binders, args, atoms, pre, sample, sampler, sigma):
         s.key, s.sym, s.params, s.binders, s.args, s.atoms, s.pre, s.sample, s.nd, s.rws = key, sym, params, binders, args, atoms, pre, sample, 0, []; s.prel = (pre + chr(10)) if pre else ''
@@ -320,38 +330,41 @@ class Cut:
         if tac is None: print('   nlinarith for', p.lean()); tac = f'nlinarith [{", ".join(s.hints)}]'
         L.append(f'theorem {nm} {s.binders} : (0:ℝ) {"<" if strict else "≤"} {p.lean()} := by\n{s.prel}  {tac}\n')
         return memo[key]
-    def step(s, Vn, Vstr, V, sense, nstr, n0):
+    def step(s, Vn, Vstr, V, sense, nstr, n0, d=None):
+        d = P.c(0) if d is None else d; dL = f'({d.lean()})'
         n = tuple(-x for x in n0) if sense == 'ge' else tuple(n0); nL = f'(-({nstr} : Space))' if sense == 'ge' else f'({nstr} : Space)'
         ev = lambda v: tuple(x.ev(s.sample) for x in v)
-        Vs = [ev(v) for v in V]; nv = len(V); f = [dot(tuple(P.c(x) for x in n), v) for v in V]; fs = [x.ev(s.sample) for x in f]
+        Vs = [ev(v) for v in V]; nv = len(V); f = [dot(tuple(P.c(x) for x in n), v) - d for v in V]; fs = [x.ev(s.sample) for x in f]
         below = [x <= 0 for x in fs]; N0, I0 = data(Vs)
         E = [(i, j) for i, j in itertools.combinations(range(nv), 2) if sum(1 for k in range(len(N0)) if I0[i][k] and I0[j][k]) >= 2]
         cross = {}
         for i, j in itertools.product(range(nv), repeat=2):
             if below[i] and not below[j]:
                 td = f[j] - f[i]; tn = -f[i]; cross[(i, j)] = (tn, td, tuple((td - tn) * a + tn * b for a, b in zip(V[i], V[j])))
-        U = [(Vstr[i], V[i]) for i in range(nv) if below[i]]; srcU = [(i, i, R(0)) for i in range(nv) if below[i]]
+        keepi = [i for i in range(nv) if below[i] and not any(all((a - b).zero() for a, b in zip(V[i], V[j])) for j in range(i))]
+        U = [(Vstr[i], V[i]) for i in keepi]; srcU = [(i, i, (P.c(0), P.c(1))) for i in keepi]
         for (i, j), (tn, td, X) in sorted(cross.items()):
             if (i, j) in E or (j, i) in E:
-                t = tn.ev(s.sample) / td.ev(s.sample); x = tuple(a * P.c(1 - t) + b * P.c(t) for a, b in zip(V[i], V[j]))
-                if all(ev(x) != ev(u[1]) for u in U):
-                    assert (tn - td * P.c(t)).zero(), 'a new corner with a crossing parameter that depends on the parameters'
+                tv = tn.ev(s.sample) / td.ev(s.sample); xs = tuple(a * (1 - tv) + b * tv for a, b in zip(Vs[i], Vs[j]))
+                if all(xs != ev(u[1]) for u in U):
+                    qs = [pdiv((b - a) * tn, td) for a, b in zip(V[i], V[j])]
+                    assert all(q is not None for q in qs), 'a new corner that is not a polynomial'
+                    t = (tn, td); x = tuple(a + q for a, q in zip(V[i], qs))
                     U.append((', '.join(c.lean() for c in x), x)); srcU.append((i, j, t))
         Us = [ev(u[1]) for u in U]; NU, IU = data(Us); keep = [k for k in range(len(U)) if sum(IU[k]) >= 3]
         assert all(k in keep for k in range(len(U)) if srcU[k][0] != srcU[k][1] or True) or True
         U = [U[k] for k in keep]; srcU = [srcU[k] for k in keep]; Us = [Us[k] for k in keep]; nU = len(U)
-        Un = s.newdef([u[0] for u in U]); ps = ' '.join(s.params)
+        Un = s.newdef([u[0] for u in U]); ps = ' '.join(s.params); L = []; memo = {}
         sm = f'[{Vn}, {Un}, lin3_apply, lin3_neg]'
         vq = f'(by ext c; fin_cases c <;> simp [{Vn}, {Un}] <;> first | ring1 | (left; ring1) | (right; ring1))'
-        L = []; memo = {}
-        hU = [f'    · exact ⟨mem_hull_two ({Vn} {ps}) {i} {j} {fr(t)} (by norm_num) (by norm_num) {vq}, by first | (norm_num {sm}; done) | (norm_num {sm}; linarith) | (norm_num {sm}; nlinarith [{", ".join(s.hints)}])⟩' for i, j, t in srcU]
+        hU = [f'    · exact ⟨mem_hull_twoD ({Vn} {ps}) {i} {j} ({t[0].lean()}) ({t[1].lean()}) {s.pos(t[0], 0, L, memo)} (by linarith [{s.pos(t[1] - t[0], 0, L, memo).replace("(by norm_num)", "le_refl (0:ℝ)")}]) {s.pos(t[1], 1, L, memo)} {vq}, by first | (norm_num {sm}; done) | (norm_num {sm}; linarith) | (norm_num {sm}; nlinarith [{", ".join(s.hints)}])⟩' for i, j, t in srcU]
         hK = []
         for i in range(nv):
             if not below[i]: hK.append('    · intro h; exact absurd h (by decide)'); continue
             k = next((k for k in range(nU) if all((a - b).zero() for a, b in zip(U[k][1], V[i]))), None)
             assert k is not None, (s.sym, 'a kept corner is not a corner of the cut', i)
             hK.append(f'    · intro _; exact mem_hull_three ({Un} {ps}) {k} {k} {k} 1 0 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) {vq}')
-        onp = [k for k in range(nU) if dot(n, Us[k]) == 0]; hC = []
+        onp = [k for k in range(nU) if dot(n, Us[k]) == d.ev(s.sample)]; hC = []
         def support(Xn, den):
             """Xn / den as a combination of at most three on-plane corners, with weights n / D that are nonnegative at every sample"""
             cands = [(k, k, k) for k in onp] + [(a, b, b) for a, b in itertools.combinations(onp, 2)] + list(itertools.combinations(onp, 3))
@@ -376,10 +389,10 @@ class Cut:
         ncs = co(nstr[3:-1]); ncs = [f'(-{x})' for x in ncs] if sense == 'ge' else ncs
         lin = lambda i: ' + '.join(f'{ncs[c]} * {co(Vstr[i])[c]}' for c in range(3))
         def sides(i, j, tn, td):
-            return (f'(show (({lin(j)}) - ({lin(i)}) : ℝ) = ({td.lean()}) by ring1) (show (0:ℝ) - ({lin(i)}) = ({tn.lean()}) by ring1)')
+            return (f'(show (({lin(j)}) - ({lin(i)}) : ℝ) = ({td.lean()}) by ring1) (show ({dL} : ℝ) - ({lin(i)}) = ({tn.lean()}) by ring1)')
         def cx(i, j, term):
             nm = f'cx{s.key}_{s.nd}_{i}_{j}'
-            L.append(f'theorem {nm} {s.binders} : cutPt (lin3 {nL}) 0 ({Vn} {ps} {i}) ({Vn} {ps} {j}) ∈ convexHull ℝ (Set.range ({Un} {ps})) :=\n  {term}\n')
+            L.append(f'theorem {nm} {s.binders} : cutPt (lin3 {nL}) {dL} ({Vn} {ps} {i}) ({Vn} {ps} {j}) ∈ convexHull ℝ (Set.range ({Un} {ps})) :=\n  {term}\n')
             hC.append(f'    · exact {nm} {s.args}')
         if s.sigma:
             pj = {}
@@ -392,27 +405,29 @@ class Cut:
                 L.append(L2)
             for (i, j), (tn, td, X) in sorted(cross.items()):
                 eqs = ' '.join(f'(show ((({td.lean()}) - ({tn.lean()})) * {co(Vstr[i])[c]} + ({tn.lean()}) * {co(Vstr[j])[c]} : ℝ) = (({td.lean()}) - ({tn.lean()})) * ({pj[i][c].lean()}) + ({tn.lean()}) * ({pj[j][c].lean()}) by ring1)' for c in range(3))
-                cx(i, j, f'cross_mem2 ({Vn} {ps}) ({Un} {ps}) {nL} 0 {i} {j} (pj{s.key}_{s.nd}_{i} {s.args}) (pj{s.key}_{s.nd}_{j} {s.args}) ({tn.lean()}) ({td.lean()}) {s.pos(tn, 0, L, memo)} (by linarith [{s.pos(td - tn, 0, L, memo).replace("(by norm_num)", "le_refl (0:ℝ)")}]) {s.pos(td, 1, L, memo)} '
+                cx(i, j, f'cross_mem2 ({Vn} {ps}) ({Un} {ps}) {nL} {dL} {i} {j} (pj{s.key}_{s.nd}_{i} {s.args}) (pj{s.key}_{s.nd}_{j} {s.args}) ({tn.lean()}) ({td.lean()}) {s.pos(tn, 0, L, memo)} (by linarith [{s.pos(td - tn, 0, L, memo).replace("(by norm_num)", "le_refl (0:ℝ)")}]) {s.pos(td, 1, L, memo)} '
                           f'{sides(i, j, tn, td)} (vec2_eq _ _ _ _ _ _ {eqs})')
         else:
             for (i, j), (tn, td, X) in sorted(cross.items()):
                 k1, k2, k3, n1, n2, n3, D = support(X, td)
                 eqs = ' '.join(f'(show (({D.lean()}) * ((({td.lean()}) - ({tn.lean()})) * {co(Vstr[i])[c]} + ({tn.lean()}) * {co(Vstr[j])[c]}) : ℝ) = ({td.lean()}) * (({n1.lean()}) * {co(U[k1][0])[c]} + ({n2.lean()}) * {co(U[k2][0])[c]} + ({n3.lean()}) * {co(U[k3][0])[c]}) by ring1)' for c in range(3))
-                cx(i, j, f'cross_memD ({Vn} {ps}) ({Un} {ps}) {nL} 0 {i} {j} {k1} {k2} {k3} ({n1.lean()}) ({n2.lean()}) ({n3.lean()}) ({D.lean()}) ({tn.lean()}) ({td.lean()}) '
+                cx(i, j, f'cross_memD ({Vn} {ps}) ({Un} {ps}) {nL} {dL} {i} {j} {k1} {k2} {k3} ({n1.lean()}) ({n2.lean()}) ({n3.lean()}) ({D.lean()}) ({tn.lean()}) ({td.lean()}) '
                           f'{s.pos(D, 1, L, memo)} {s.pos(n1, 0, L, memo)} {s.pos(n2, 0, L, memo)} {s.pos(n3, 0, L, memo)} (by ring1) {s.pos(td, 1, L, memo)} '
                           f'{sides(i, j, tn, td)} (vecDD_eq _ _ _ _ _ _ _ _ _ _ _ {eqs})')
         bl = '![' + ', '.join('true' if b else 'false' for b in below) + ']'
         tail = f'first | (norm_num {sm}; done) | (norm_num {sm}; linarith) | (norm_num {sm}; nlinarith [{", ".join(s.hints)}])'
-        if sense == 'le':
+        if sense == 'raw':
+            stmt = f'convexHull ℝ (Set.range ({Vn} {ps})) ∩ {{z | lin3 ({nstr} : Space) z ≤ {d.lean()}}} = convexHull ℝ (Set.range ({Un} {ps}))'; wrap = ''
+        elif sense == 'le':
             stmt = f'convexHull ℝ (Set.range ({Vn} {ps})) ∩ {{z | inner ℝ ({nstr} : Space) z ≤ 0}} = convexHull ℝ (Set.range ({Un} {ps}))'; wrap = 'hull_cut_le _ _ _ _'
         else:
             stmt = f'convexHull ℝ (Set.range ({Vn} {ps})) ∩ {{z | 0 ≤ inner ℝ ({nstr} : Space) z}} = convexHull ℝ (Set.range ({Un} {ps}))'; wrap = 'hull_cut_ge _ _ _'
         sn = f'csf{s.key}_{s.nd}'
         W('\n'.join(L))
         W(f"""set_option maxHeartbeats 8000000 in
-/-- {s.sym}, every member: {nv} corners cut by `{nstr} · z {'≥' if sense == 'ge' else '≤'} 0`: {nU} corners ({len(cross)} crossing segments) -/
+/-- {s.sym}, every member: {nv} corners cut by `{nstr} · z {'≥' if sense == 'ge' else '≤'} {d.lean()}`: {nU} corners ({len(cross)} crossing segments) -/
 theorem {sn} {s.binders} : {stmt} := by
-{s.prel}  refine {wrap} (hull_cut ({Vn} {ps}) ({Un} {ps}) {nL} 0 {bl} ?_ ?_ ?_ ?_ ?_)
+{s.prel}  refine {wrap} (hull_cut ({Vn} {ps}) ({Un} {ps}) {nL} {dL} {bl} ?_ ?_ ?_ ?_ ?_)
   · intro i; fin_cases i <;> {tail}
   · intro i; fin_cases i <;> {tail}
   · intro k; fin_cases k
@@ -462,6 +477,155 @@ theorem fdf_{key} {binders} : Octahedra.FaceData ({lhs}) {' '.join(str(x) for x 
   rw [cutf_{key} {args}]; exact fdf_{key}hull {args}
 """)
     summary[key] = summary.pop(key + 'hull')
+
+def mk(strs, params):
+    env = {p: P.v(p) for p in params}; env['K'] = P.c
+    return [tuple(eval(re.sub(r'\b\d+\b', lambda m: f'K({m.group()})', c), env) for c in p.split(',')) for p in strs]
+def slicefam(key, sym, gname, parent, model, b, bne):
+    """the slice `parent f H ∩ zslab h`: the model with H = 1 and rational corners (y divided by b), cut by |z| <= k, k = h / H,
+    then moved by diag(1, b, H)"""
+    global SPEC
+    SPEC = spec(interval=[('f', lambda u, v: u, lambda u, v: 2 * u + v, 'hf0', 1, "hf1'"), ('k', lambda u, v: u, lambda u, v: u + v, 'hk0', 1, "hk1'")])
+    params = ['f', 'k']; hyps = [('hf0', '0 < f'), ('hf1', 'f < 1 / 2'), ('hk0', '0 < k'), ('hk1', 'k < 1')]
+    f, k = P.v('f'), P.v('k'); atoms = [('hf0', f, 1), ("hf1'", 1 - 2 * f, 1), ('hk0', k, 1), ("hk1'", 1 - k, 1)]
+    pre = "  have hf1' : 0 < 1 - 2 * f := by linarith\n  have hk1' : 0 < 1 - k := by linarith"
+    binders = '(f k : ℝ) ' + ' '.join(f'({h} : {t})' for h, t in hyps); args = 'f k hf0 hf1 hk0 hk1'
+    import random
+    C = Cut(key, sym, params, binders, args, atoms, pre, dict(f=F(1, 4), k=F(1, 3)), lambda g: dict(f=F(g.randint(1, 49), 100), k=F(g.randint(1, 99), 100)), None)
+    V = mk(model, params); V0 = C.newdef(model)
+    V1, s1, P1 = C.step(V0, model, V, 'raw', '!₂[0, 0, 1]', (0, 0, 1), k)
+    V2, s2, P2 = C.step(V1, s1, P1, 'raw', '!₂[0, 0, (-1)]', (0, 0, -1), k)
+    family(key + 'hull', sym, f'convexHull ℝ (Set.range ({V2} f k))', '', binders, s2, P2, atoms, dict(f=F(1, 4), k=F(1, 3)), 17, '2204-1(10)', first='rfl', pre=pre)
+    lits = re.findall(r'!₂\[([^\]]*)\]', body(parent)); sm = summary.pop(key + 'hull'); summary[key] = sm
+    D = f'(dg3 1 ({b}) H one_ne_zero {bne} hH.ne\')'
+    W(f"""/-- the corners of `{parent} f H` as they stand in the statement -/
+noncomputable def cw{key} (f H : ℝ) : Fin {len(lits)} → Space := ![{', '.join('!₂[' + x + ']' for x in lits)}]
+
+/-- {sym}: the slice is the image under `diag(1, {b}, H)` of the hull of {len(P2)} corners with `H = 1` and `k = h / H` -/
+theorem slc{key} (f H h : ℝ) (hH : 0 < H) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hk0 : 0 < h / H) (hk1 : h / H < 1) :
+    Octahedra.{gname} f H h = {D} '' convexHull ℝ (Set.range ({V2} f (h / H))) := by
+  have hD : ({D} : Space → Space) ∘ {V0} f (h / H) = cw{key} f H := by
+    funext i; fin_cases i <;> (ext c; fin_cases c <;> simp [{V0}, cw{key}, dg3_apply] <;> ring)
+  have hP : Octahedra.{parent} f H = {D} '' convexHull ℝ (Set.range ({V0} f (h / H))) := by
+    rw [show (⇑{D} : Space → Space) = ⇑({D}.toLinearEquiv.toLinearMap) from rfl, LinearMap.image_convexHull, ← Set.range_comp]
+    change _ = convexHull ℝ (Set.range (({D} : Space → Space) ∘ {V0} f (h / H)))
+    rw [hD]
+    simp only [Octahedra.{parent}, cw{key}, Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
+  have hz : Octahedra.zslab h = {{z | lin3 (!₂[0, 0, 1] : Space) z ≤ h}} ∩ {{z | lin3 (!₂[0, 0, (-1)] : Space) z ≤ h}} := by
+    ext z; simp only [Octahedra.zslab, Set.mem_inter_iff, Set.mem_ofPred_eq, lin3_apply]
+    constructor <;> rintro ⟨a, b⟩ <;> constructor <;> simp at a b ⊢ <;> linarith
+  have h1 := image_halfL {D} (!₂[0, 0, 1] : Space) (!₂[0, 0, 1] : Space) (h / H) h H hH
+    (by intro w; rw [dg3_apply]; simp only [lin3_apply]; simp; field_simp)
+  have h2 := image_halfL {D} (!₂[0, 0, (-1)] : Space) (!₂[0, 0, (-1)] : Space) (h / H) h H hH
+    (by intro w; rw [dg3_apply]; simp only [lin3_apply]; simp; field_simp)
+  rw [Octahedra.{gname}, ← cs{'f'}{key}_3 f (h / H) hf0 hf1 hk0 hk1, ← cs{'f'}{key}_2 f (h / H) hf0 hf1 hk0 hk1, Set.image_inter {D}.injective,
+    Set.image_inter {D}.injective, h1, h2, ← hP, hz, Set.inter_assoc]
+
+/-- face data of {sym} for every member (`0 < f < 1/2`, `0 < h < H`) and every invertible linear image -/
+theorem fdi_{key} (f H h : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hh : 0 < h) (hhH : h < H) (A : Space ≃L[ℝ] Space) :
+    Octahedra.FaceData (A '' Octahedra.{gname} f H h) {' '.join(str(x) for x in sm[1:])} := by
+  have hH : 0 < H := by linarith
+  have hk0 : 0 < h / H := div_pos hh hH
+  have hk1 : h / H < 1 := (div_lt_one hH).mpr hhH
+  rw [slc{key} f H h hH hf0 hf1 hk0 hk1, Set.image_image]
+  exact faceData_image (fdf_{key}hull f (h / H) hf0 hf1 hk0 hk1) ({D}.trans A)
+""")
+def slices_main():
+    dup = lambda L: L[:6] + L[:2] + L[6:]
+    slicefam('s4', '8-XXIV', 'goldberg8XXIV', 'pinH', dup(['1 - 2 * f, 1, (-1)', '1, 2 * f - 1, (-1)', '0, 0, 0', '1, 1, 0', '1, 1 - 2 * f, 1', '1, 1, (-1)', '0, 0, (-1)']), '1', 'one_ne_zero')
+    flush('P4FamSlice4', 'P4FamCutC13', 'face data of 8-XXIV for every member', 'The pinwheel piece 7-XXVII cut by `|z| ≤ h`, for `0 < f < 1/2` and `0 < h < H`.')
+    slicefam('s6', '8-XXV', 'goldberg8XXV', 'pin6H', dup(['1 - f / 2, f / 2, (-1)', '1 / 2 + f / 2, -(1 / 2) + f / 2, (-1)', '0, 0, 0', '1, 0, 0', '1 - f / 2, -(f / 2), 1', '1, 0, (-1)', '0, 0, (-1)']), 'Real.sqrt 3', 'slS3_ne')
+    flush('P4FamSlice6', 'P4FamSlice4', 'face data of 8-XXV for every member', 'The pinwheel piece 7-XXVIII cut by `|z| ≤ h`, in coordinates with `y` divided by `√3`.')
+    slicefam('s3', '8-XXVI', 'goldberg8XXVI', 'pin3H', dup(['1 - 3 * f / 2, f / 2, (-1)', '3 * f / 2 - 1 / 2, f / 2 - 1 / 2, (-1)', '0, 0, 0', '1, 0, 0', '1 - 3 * f / 2, -(f / 2), 1', '1, 0, (-1)', '0, 0, (-1)']), 'Real.sqrt 3', 'slS3_ne')
+    flush('P4FamSlice3', 'P4FamSlice6', 'face data of 8-XXVI for every member', 'The pinwheel piece 7-XXIX cut by `|z| ≤ h`, in coordinates with `y` divided by `√3`.')
+
+def slice27():
+    """8-XXVII-0 on the curve h (2 - 3 f) = H: the model with H = 1, x and y scaled by k = h / H = 1 / (2 - 3 f) and y divided by
+    sqrt 3, so that every corner is a polynomial in k; cut by |z| <= k and the hexagon |x| <= k/2, |x ± 3y| <= k"""
+    global SPEC
+    SPEC = spec(interval=[('k', lambda u, v: u + v / 2, lambda u, v: u + v, "hk0'", 1, "hk1'")])
+    params = ['k']; hyps = [('hk0', '1 / 2 < k'), ('hk1', 'k < 1')]; k = P.v('k'); key = 's27'; sym = '8-XXVII-0'
+    atoms = [("hk0'", 2 * k - 1, 1), ("hk1'", 2 - 2 * k, 1)]
+    pre = "  have hk0' : 0 < 2 * k - 1 := by linarith\n  have hk1' : 0 < 2 - 2 * k := by linarith"
+    binders = '(k : ℝ) (hk0 : 1 / 2 < k) (hk1 : k < 1)'; args = 'k hk0 hk1'
+    C = Cut(key, sym, params, binders, args, atoms, pre, dict(k=F(4, 5)), lambda g: dict(k=F(1, 2) + F(g.randint(1, 99), 200)), None)
+    m7 = ['1 / 2, (2 * k - 1) / 6, k - 2', '(k - 1) / 2, -(k + 1) / 6, k - 2', '0, 0, 0', 'k, 0, 0', '1 / 2, -(2 * k - 1) / 6, 2 - k', 'k, 0, k - 2', '0, 0, k - 2']
+    model = m7[:6] + m7[:2] + m7[6:]
+    V = mk(model, params); V0 = C.newdef(model); Vn, st, Pt = V0, model, V
+    cuts = [('0, 0, 1', (0, 0, 1), k * (2 - k)), ('0, 0, (-1)', (0, 0, -1), k * (2 - k)), ('1, 0, 0', (1, 0, 0), k / 2), ('(-1), 0, 0', (-1, 0, 0), k / 2),
+            ('1, 3, 0', (1, 3, 0), k), ('(-1), (-3), 0', (-1, -3, 0), k), ('1, (-3), 0', (1, -3, 0), k), ('(-1), 3, 0', (-1, 3, 0), k)]
+    for ns, n, d in cuts: Vn, st, Pt = C.step(Vn, st, Pt, 'raw', f'!₂[{ns}]', n, d)
+    family(key + 'hull', sym, f'convexHull ℝ (Set.range ({Vn} k))', '', binders, st, Pt, atoms, dict(k=F(4, 5)), 15, '224-36', first='rfl', pre=pre)
+    lits = re.findall(r'!₂\[([^\]]*)\]', body('pin3H')); sm = summary.pop(key + 'hull'); summary[key] = sm
+    K = '(2 - 3 * f)⁻¹'; CZ = '(H * (2 - 3 * f) * (3 - 6 * f)⁻¹)'; inst = lambda q: re.sub(r'\bk\b', K, q.lean())
+    D = f"(dg3 (2 - 3 * f) (Real.sqrt 3 * (2 - 3 * f)) {CZ} hw.ne' (mul_ne_zero slS3_ne hw.ne') (mul_ne_zero (mul_ne_zero hH.ne' hw.ne') (inv_ne_zero h36.ne')))"
+    pr = 'PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons'
+    # the eight half-spaces of the statement: (normal of the model, normal of the piece, bound of the model, bound of the piece, factor, facts)
+    S3 = 'Real.sqrt 3'
+    mm = ['0, 0, 1', '0, 0, (-1)', '1, 0, 0', '(-1), 0, 0', f'1, {S3}, 0', f'(-1), -{S3}, 0', f'1, -{S3}, 0', f'(-1), {S3}, 0']
+    hs = [(cuts[i][0], mm[i], inst(cuts[i][2]), 'h' if i < 2 else ('1 / 2' if i < 4 else '1'), CZ if i < 2 else '(2 - 3 * f)',
+           '(mul_pos (mul_pos hH hw) (inv_pos.mpr h36))' if i < 2 else 'hw', 'hcz' if i < 2 else ('hak' if i < 4 else 'hak, hs3 w')) for i in range(8)]
+    hl = '\n'.join(f"  have h{i + 1} := image_halfL {D} (!₂[{a}] : Space) (!₂[{b}] : Space) ({d}) ({e}) {c} {hc}\n    (by intro w; rw [dg3_apply]; simp only [lin3_apply, {pr}]; linarith [{fx}])" for i, (a, b, d, e, c, hc, fx) in enumerate(hs))
+    sets = ' ∩ '.join(f'{{z | lin3 (!₂[{b}] : Space) z ≤ {e}}}' for a, b, d, e, c, hc, fx in hs)
+    back = ', '.join(f'← cs{"f"}{key}_{9 - i} {K} hk0 hk1' for i in range(8))
+    W(f"""/-- the corners of `pin3H f H` as they stand in the statement -/
+noncomputable def cw{key} (f H : ℝ) : Fin {len(lits)} → Space := ![{', '.join('!₂[' + x + ']' for x in lits)}]
+
+theorem hexT_eqS (h : ℝ) : hexT h = Octahedra.hexT h := by
+  unfold hexT Octahedra.hexT
+  congr 1
+  · funext z; rw [p4hxA_apply]; rfl
+  all_goals rfl
+
+/-- the hexagonal prism of the statement as eight half-spaces -/
+theorem hexT_half (h : ℝ) : Octahedra.hexT h = {sets} := by
+  have hs := sq3_pos
+  ext z; rw [← hexT_eqS, mem_hexT]
+  simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, lin3_apply, sq3, {pr}]
+  constructor
+  · rintro ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩
+    refine ⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩ <;> linarith
+  · rintro ⟨⟨⟨⟨⟨⟨⟨a1, a2⟩, a3⟩, a4⟩, a5⟩, a6⟩, a7⟩, a8⟩
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+/-- {sym} with `h (2 - 3 f) = H`: the image under `diag(2 - 3f, √3 (2 - 3f), H)` of the hull of {len(Pt)} corners, `k = 1 / (2 - 3 f)` -/
+theorem slc{key} (f H h : ℝ) (hw : 0 < 2 - 3 * f) (hH : 0 < H) (h36 : (0:ℝ) < 3 - 6 * f) (hc : h * (2 - 3 * f) = H) (hk0 : 1 / 2 < {K}) (hk1 : {K} < 1) :
+    Octahedra.goldberg8XXVII0 f H h = {D} '' convexHull ℝ (Set.range ({Vn} {K})) := by
+  have hak : (2 - 3 * f) * {K} = 1 := mul_inv_cancel₀ hw.ne'
+  have hw' : (2:ℝ) - 3 * f ≠ 0 := hw.ne'
+  have h36' : (3:ℝ) - 6 * f ≠ 0 := h36.ne'
+  have hi : (3 - 6 * f) * (3 - 6 * f)⁻¹ = 1 := mul_inv_cancel₀ h36'
+  have hHk : H * {K} = h := by rw [← hc]; field_simp
+  have hcz : {CZ} * ({inst(cuts[0][2])}) = h := by rw [← hc]; field_simp; first | ring1 | (ring_nf at hi ⊢; linarith [congrArg (HMul.hMul h) hi])
+  have hs3 : ∀ w : Space, {S3} * ({S3} * ((2 - 3 * f) * w 1)) = 3 * ((2 - 3 * f) * w 1) := by
+    intro w; rw [← mul_assoc, Real.mul_self_sqrt (by norm_num)]
+  have hD : ({D} : Space → Space) ∘ {V0} {K} = cw{key} f H := by
+    funext i; fin_cases i <;> (ext c; fin_cases c <;> simp [{V0}, cw{key}, dg3_apply] <;> (try field_simp) <;> (first | ring1 | ((try ring_nf at hi) <;> (try ring_nf at hak) <;> (try ring_nf) <;> linarith)))
+  have hP : Octahedra.pin3H f H = {D} '' convexHull ℝ (Set.range ({V0} {K})) := by
+    rw [show (⇑{D} : Space → Space) = ⇑({D}.toLinearEquiv.toLinearMap) from rfl, LinearMap.image_convexHull, ← Set.range_comp]
+    change _ = convexHull ℝ (Set.range (({D} : Space → Space) ∘ {V0} {K}))
+    rw [hD]
+    simp only [Octahedra.pin3H, cw{key}, Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
+{hl}
+  rw [Octahedra.goldberg8XXVII0, {back}]
+  simp only [Set.image_inter {D}.injective]
+  rw [h1, h2, h3, h4, h5, h6, h7, h8, ← hP, hexT_half]
+  simp only [Set.inter_assoc]
+
+/-- face data of {sym} for every member with `h (2 - 3 f) = H`, `0 < f < 1/3`, and every invertible linear image -/
+theorem fdi_{key} (f H h : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 3) (hh : 0 < h) (hc : h * (2 - 3 * f) = H) (A : Space ≃L[ℝ] Space) :
+    Octahedra.FaceData (A '' Octahedra.goldberg8XXVII0 f H h) {' '.join(str(x) for x in sm[1:])} := by
+  have hw : 0 < 2 - 3 * f := by linarith
+  have hH : 0 < H := by rw [← hc]; exact mul_pos hh hw
+  have hak : (2 - 3 * f) * {K} = 1 := mul_inv_cancel₀ hw.ne'
+  have hkp : 0 < {K} := inv_pos.mpr hw
+  have hk0 : 1 / 2 < {K} := by nlinarith [mul_pos hf0 hkp]
+  have hk1 : {K} < 1 := by nlinarith [mul_pos (show (0:ℝ) < 1 - 3 * f by linarith) hkp]
+  have h36 : (0:ℝ) < 3 - 6 * f := by linarith
+  rw [slc{key} f H h hw hH h36 hc hk0 hk1, Set.image_image]
+  exact faceData_image (fdf_{key}hull {K} hk0 hk1) ({D}.trans A)
+""")
+    flush('P4FamSlice27', 'P4FamSlice3', 'face data of 8-XXVII-0 for every member', 'The pinwheel piece 7-XXIX cut by the hexagonal prism of inradius `1/2` and height `2h`, on the curve `h (2 - 3 f) = H` where the bottom prism is removed exactly.')
 HDR = """module
 
 public import GoldbergRevisited.@IMP@
@@ -542,6 +706,6 @@ open Set
 
 ''' + '\n'.join(out) + '\nend GoldbergRevisited\n'
     open('GoldbergRevisited/P4FamFaces.lean', 'w').write(txt)
-    out.clear(); cuts_main()
+    out.clear(); cuts_main(); slices_main(); slice27()
     json.dump(summary, open('scripts/famfaces_summary.json', 'w'))
     print('written GoldbergRevisited/P4FamFaces.lean', txt.count('\n'), 'lines'); print('FINAL ok')

@@ -1,6 +1,6 @@
 """Part IV (24 Dec 2026): the compared theorem goldbergFam_faces (statement and proof) from scripts/famfaces_summary.json, written by
 gen_famfaces.py: the face data of every member, and of every invertible linear image, of the families whose kinds of face do not
-change with the parameters, as one conjunction. With Claude (Anthropic)."""
+change with the parameters, as one conjunction (twenty-one families). With Claude (Anthropic)."""
 import json
 J = '(f H1 H2 : ℝ)', ['0 < f', 'f < 1 / 2', '0 < H1', '0 < H2'], 'f H1 H2'
 Jd = '(f H1 H2 d : ℝ)', ['0 < f', 'f < 1 / 2', '0 < H1', '0 < H2', '0 < d'], 'f H1 H2 d'
@@ -20,17 +20,23 @@ FAM = [('hexPrism', '(V : Fin 6 → ℝ × ℝ) (H : ℝ)', ['0 < H', 'ConvexPos
        ('join21Fam',) + J + ('join21Fam f H1 H2',), ('join21iFam',) + Jd + ('join21iFam f H1 H2 d',),
        ('join22Fam',) + J + ('join22Fam f H1 H2',), ('join22iFam',) + Jd + ('join22iFam f H1 H2 d',),
        ('join23Fam',) + J + ('join23Fam f H1 H2',), ('join23iFam',) + Jd + ('join23iFam f H1 H2 d',)]
-MODULES = ['P4FamFaces', 'P4FamCutBee', 'P4FamCutC12a', 'P4FamCutC12', 'P4FamCutTrap', 'P4FamCutC13']
+SL = '(f H h : ℝ)', ['0 < f', 'f < 1 / 2', '0 < h', 'h < H'], 'f H h'
+# the slices of the pinwheel pieces, proved with the linear map inside (fdi_ theorems): the slab |z| ≤ h, and the hexagonal cut on the
+# curve h (2 - 3 f) = H where it has the eight faces of 8-XXVII-0
+FAMI = [('s4',) + SL + ('goldberg8XXIV f H h',), ('s6',) + SL + ('goldberg8XXV f H h',), ('s3',) + SL + ('goldberg8XXVI f H h',),
+        ('s27', '(f H h : ℝ)', ['0 < f', 'f < 1 / 3', '0 < h', 'h * (2 - 3 * f) = H'], 'f H h', 'goldberg8XXVII0 f H h')]
+MODULES = ['P4FamFaces', 'P4FamCutBee', 'P4FamCutC12a', 'P4FamCutC12', 'P4FamCutTrap', 'P4FamCutC13', 'P4FamSlice4', 'P4FamSlice6', 'P4FamSlice3', 'P4FamSlice27']
 def entry():
-    s = json.load(open('scripts/famfaces_summary.json')); assert sorted(s) == sorted(k[0] for k in FAM), sorted(s)
+    s = json.load(open('scripts/famfaces_summary.json')); assert sorted(s) == sorted(k[0] for k in FAM + FAMI), sorted(s)
     f = lambda L: '[' + ', '.join(f'({a}, {b})' for a, b in L) + ']'
     cj, pf = [], []
-    for key, bind, hyps, args, st in FAM:
+    for key, bind, hyps, args, st in FAM + FAMI:
         v = s[key]
         cj.append(f"(∀ {bind}, " + ' → '.join(hyps) + f" → ∀ A : Space ≃L[ℝ] Space, FaceData (A '' ({st})) {v[1]} {v[2]} {v[3]} {f(v[4])} {f(v[5])})")
         hs = ' '.join(f'h{i}' for i in range(len(hyps)))
-        pf.append(f'fun {args} {hs} A => faceData_image (_root_.GoldbergRevisited.fdf_{key} {args} {hs}) A')
-    g = [cj[0:6], cj[6:11], cj[11:17]]
+        pf.append(f'fun {args} {hs} A => faceData_image (_root_.GoldbergRevisited.fdf_{key} {args} {hs}) A' if (key, bind, hyps, args, st) in FAM else
+                  f'fun {args} {hs} A => _root_.GoldbergRevisited.fdi_{key} {args} {hs} A')
+    g = [cj[0:6], cj[6:11], cj[11:17], cj[17:21]]
     return ' ∧\n    '.join(' ∧ '.join(x) for x in g), 'exact ⟨' + ', '.join(pf) + '⟩'
 if __name__ == '__main__':
     st, pr = entry()

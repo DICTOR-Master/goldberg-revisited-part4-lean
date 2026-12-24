@@ -397,7 +397,7 @@ theorem HexStar.rot {W P : Set (ℝ × ℝ)} {V0 V1 V2 V3 V4 V5 : ℝ × ℝ} {N
   ⟨S.hc.rot, S.pW, S.cP, S.p1, S.p2, S.p3, S.p4, S.p5, S.p0, S.n1, S.n2, S.n3, S.n4, S.n5, S.n0,
     S.a1, S.a2, S.a3, S.a4, S.a5, S.a0, S.b1, S.b2, S.b3, S.b4, S.b5, S.b0⟩
 
-theorem ball_center {U : Set (ℝ × ℝ)} {y z : ℝ × ℝ} (h : y = z) (hz : ∃ ε > 0, ∀ y' : ℝ × ℝ, ‖y' - z‖ < ε → y' ∈ U) :
+theorem hexBall_center {U : Set (ℝ × ℝ)} {y z : ℝ × ℝ} (h : y = z) (hz : ∃ ε > 0, ∀ y' : ℝ × ℝ, ‖y' - z‖ < ε → y' ∈ U) :
     ∃ ε > 0, ∀ y' : ℝ × ℝ, ‖y' - y‖ < ε → y' ∈ U := h ▸ hz
 
 /-- the corner `V0` and the side from it to `V1`, without `V1` -/
@@ -409,13 +409,13 @@ theorem hex_side {W P : Set (ℝ × ℝ)} {V0 V1 V2 V3 V4 V5 : ℝ × ℝ} {N0 N
   · subst k
     have : u = 1 := by linarith
     subst this
-    refine ball_center (z := V0) (by ext <;> simp) ?_
+    refine hexBall_center (z := V0) (by ext <;> simp) ?_
     exact corner_chart3 (D0 := V1) (D1 := V5) (D2 := X0) (Q0 := P) (Q1 := N5) (Q2 := N0) t4 S.a0 S.b0 S.pW S.n5.sub
       S.n0.sub S.cP S.n5.cv S.n0.cv S.p0 S.n5.vb S.n0.va S.p1 S.p5 S.n5.va S.n5.xb S.n0.xa S.n0.vb
   · have hv' : 0 < v := lt_of_le_of_ne hv (Ne.symm k)
     have : u = 1 - v := by linarith
     subst this
-    refine ball_center (z := V0 + v • (V1 - V0)) (by ext <;> simp <;> ring) ?_
+    refine hexBall_center (z := V0 + v • (V1 - V0)) (by ext <;> simp <;> ring) ?_
     refine edge_chart6 (N := N0) (Z := X0) S.hc S.pW S.cP S.p0 S.p1 S.p2 S.p3 S.p4 S.p5 S.n0.sub S.n0.cv S.n0.va S.n0.vb
       S.n0.xa ?_ hv' (by linarith)
     have e : cr2 (V1 - V0) (X0 - V0) = -cr2 (X0 - V0) (V1 - V0) := by simp only [cr2]; ring
@@ -448,27 +448,27 @@ theorem hex_chart {W P : Set (ℝ × ℝ)} {V0 V1 V2 V3 V4 V5 : ℝ × ℝ} {N0 
   obtain ⟨w0, w1, w2, w3, w4, w5, h0, h1, h2, h3, h4, h5, hs, rfl⟩ := hull6_weights hy
   by_cases c0 : (w2 = 0 ∧ w3 = 0 ∧ w4 = 0 ∧ w5 = 0) ∧ 0 < w0
   · obtain ⟨⟨rfl, rfl, rfl, rfl⟩, hpos⟩ := c0
-    refine ball_center ?_ (hex_side S hpos h1 (by linarith))
+    refine hexBall_center ?_ (hex_side S hpos h1 (by linarith))
     ext <;> simp
   by_cases c1 : (w3 = 0 ∧ w4 = 0 ∧ w5 = 0 ∧ w0 = 0) ∧ 0 < w1
   · obtain ⟨⟨rfl, rfl, rfl, rfl⟩, hpos⟩ := c1
-    refine ball_center ?_ (hex_side S.rot hpos h2 (by linarith))
+    refine hexBall_center ?_ (hex_side S.rot hpos h2 (by linarith))
     ext <;> simp
   by_cases c2 : (w4 = 0 ∧ w5 = 0 ∧ w0 = 0 ∧ w1 = 0) ∧ 0 < w2
   · obtain ⟨⟨rfl, rfl, rfl, rfl⟩, hpos⟩ := c2
-    refine ball_center ?_ (hex_side S.rot.rot hpos h3 (by linarith))
+    refine hexBall_center ?_ (hex_side S.rot.rot hpos h3 (by linarith))
     ext <;> simp
   by_cases c3 : (w5 = 0 ∧ w0 = 0 ∧ w1 = 0 ∧ w2 = 0) ∧ 0 < w3
   · obtain ⟨⟨rfl, rfl, rfl, rfl⟩, hpos⟩ := c3
-    refine ball_center ?_ (hex_side S.rot.rot.rot hpos h4 (by linarith))
+    refine hexBall_center ?_ (hex_side S.rot.rot.rot hpos h4 (by linarith))
     ext <;> simp
   by_cases c4 : (w0 = 0 ∧ w1 = 0 ∧ w2 = 0 ∧ w3 = 0) ∧ 0 < w4
   · obtain ⟨⟨rfl, rfl, rfl, rfl⟩, hpos⟩ := c4
-    refine ball_center ?_ (hex_side S.rot.rot.rot.rot hpos h5 (by linarith))
+    refine hexBall_center ?_ (hex_side S.rot.rot.rot.rot hpos h5 (by linarith))
     ext <;> simp
   by_cases c5 : (w1 = 0 ∧ w2 = 0 ∧ w3 = 0 ∧ w4 = 0) ∧ 0 < w5
   · obtain ⟨⟨rfl, rfl, rfl, rfl⟩, hpos⟩ := c5
-    refine ball_center ?_ (hex_side S.rot.rot.rot.rot.rot hpos h0 (by linarith))
+    refine hexBall_center ?_ (hex_side S.rot.rot.rot.rot.rot hpos h0 (by linarith))
     ext <;> simp <;> ring
   refine int_chart6 S.hc S.pW S.cP S.p0 S.p1 S.p2 S.p3 S.p4 S.p5 h0 h1 h2 h3 h4 h5 hs hyP
     (hex_e4 h2 h3 h4 h5 h0 (by linarith) c0 c1) (hex_e4 h3 h4 h5 h0 h1 (by linarith) c1 c2) (hex_e4 h4 h5 h0 h1 h2 (by linarith) c2 c3) (hex_e4 h5 h0 h1 h2 h3 (by linarith) c3 c4) (hex_e4 h0 h1 h2 h3 h4 (by linarith) c4 c5) (hex_e4 h1 h2 h3 h4 h5 (by linarith) c5 c0)

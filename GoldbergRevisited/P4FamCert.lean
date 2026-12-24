@@ -173,4 +173,41 @@ theorem vecDD_eq (D td tn n1 n2 n3 : ℝ) (v w u1 u2 u3 : Space)
   · first | exact h1 | (simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; exact h1) | simpa using h1
   · first | exact h2 | (simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; exact h2) | simpa using h2
 
+/-- the diagonal map `diag(a, b, c)` as an equivalence -/
+noncomputable def dg3 (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) : Space ≃L[ℝ] Space :=
+  diagE ![a, b, c] (by intro i; fin_cases i <;> simpa)
+
+theorem dg3_apply (a b c : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (z : Space) :
+    dg3 a b c ha hb hc z = !₂[a * z 0, b * z 1, c * z 2] := by
+  rw [dg3, diagE_apply]; ext i; fin_cases i <;> simp [diagL_apply]
+
+/-- a linear equivalence that carries `n · w - d` to a positive multiple of `m · z - e` carries the half-space to the half-space -/
+theorem image_halfL (D : Space ≃L[ℝ] Space) (n m : Space) (d e c : ℝ) (hc : 0 < c)
+    (h : ∀ w, lin3 m (D w) - e = c * (lin3 n w - d)) : D '' {z | lin3 n z ≤ d} = {z | lin3 m z ≤ e} := by
+  ext z; constructor
+  · rintro ⟨w, hw, rfl⟩
+    have h1 := h w
+    have hw' : lin3 n w ≤ d := hw
+    show lin3 m (D w) ≤ e
+    nlinarith [mul_nonneg hc.le (sub_nonneg.mpr hw')]
+  · intro hz
+    refine ⟨D.symm z, ?_, D.apply_symm_apply z⟩
+    have h1 := h (D.symm z); rw [D.apply_symm_apply] at h1
+    have hz' : lin3 m z ≤ e := hz
+    show lin3 n (D.symm z) ≤ d
+    by_contra hx; push_neg at hx
+    have h2 := mul_pos hc (sub_pos.mpr hx)
+    linarith
+
+theorem slS3_ne : (Real.sqrt 3 : ℝ) ≠ 0 := by positivity
+
+theorem mem_hull_twoD {n : ℕ} (V : Fin n → Space) (i j : Fin n) (tn td : ℝ) (h0 : 0 ≤ tn) (h1 : 0 ≤ td - tn) (hd : 0 < td)
+    {x : Space} (hx : td • x = (td - tn) • V i + tn • V j) : x ∈ convexHull ℝ (Set.range V) := by
+  have e : x = (1 - tn / td) • V i + (tn / td) • V j := by
+    have h2 := congrArg (fun z : Space => (1 / td) • z) hx
+    simp only [smul_smul, smul_add] at h2
+    rw [show 1 / td * td = 1 from by field_simp, one_smul] at h2
+    rw [h2]; congr 1 <;> congr 1 <;> field_simp
+  exact mem_hull_two V i j (tn / td) (div_nonneg h0 hd.le) ((div_le_one hd).mpr (by linarith)) e
+
 end GoldbergRevisited

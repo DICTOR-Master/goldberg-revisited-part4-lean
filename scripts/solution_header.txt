@@ -40,6 +40,10 @@ public import GoldbergRevisited.P4FamCutC12a
 public import GoldbergRevisited.P4FamCutC12
 public import GoldbergRevisited.P4FamCutTrap
 public import GoldbergRevisited.P4FamCutC13
+public import GoldbergRevisited.P4FamSlice4
+public import GoldbergRevisited.P4FamSlice6
+public import GoldbergRevisited.P4FamSlice3
+public import GoldbergRevisited.P4FamSlice27
 
 @[expose] public section
 
