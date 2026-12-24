@@ -15,6 +15,7 @@ public import GoldbergRevisited.P4Trap12VFam
 public import GoldbergRevisited.P4Cell13Fam
 public import GoldbergRevisited.P4HexGableHalf
 public import GoldbergRevisited.P4HexHalfFam
+public import GoldbergRevisited.P4Hex2Incl
 public import GoldbergRevisited.P4Join22Fam
 public import GoldbergRevisited.P4Join22iFam
 public import GoldbergRevisited.P4Join23Fam
@@ -308,6 +309,16 @@ theorem goldberg8Is_image2 (e1 e2 t r : ℝ) (he1 : 0 < e1) (he2 : 0 < e2) (hn :
 
 theorem goldberg8IIfam_fillsSpace (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) : FillsSpace (hexPrism (hex2Pts a1 a2 b1 b2 p q) H) := by
   exact _root_.GoldbergRevisited.goldberg8IIfam_fillsSpace a1 a2 b1 b2 p q H hH hc
+
+theorem goldberg8IIfam_imageX (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) (c : ℝ) : FillsSpace (shearMap c 0 '' hexPrism (hex2Pts a1 a2 b1 b2 p q) H) := by
+  have h := _root_.GoldbergRevisited.goldberg8IIfam_imageX a1 a2 b1 b2 p q H hH hc c
+  rw [shE_fun] at h
+  exact h
+
+theorem goldberg8IIfam_imageY (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) (c : ℝ) : FillsSpace (shearMap 0 c '' hexPrism (hex2Pts a1 a2 b1 b2 p q) H) := by
+  have h := _root_.GoldbergRevisited.goldberg8IIfam_imageY a1 a2 b1 b2 p q H hH hc c
+  rw [shE_fun] at h
+  exact h
 
 theorem goldberg8IIsfam_fillsSpace (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) {cx sx : ℝ} (x0 y0 : ℝ) (hu : cx ^ 2 + sx ^ 2 = 1) (hsym : ∀ i, ∃ j, lineRefl cx sx x0 y0 (hex2Pts a1 a2 b1 b2 p q i) = hex2Pts a1 a2 b1 b2 p q j) (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0)) : FillsSpace (hexPrism (hex2Pts a1 a2 b1 b2 p q) H ∩ {z | inner ℝ (!₂[-sx * t, cx * t, r] : Space) z ≤ (cx * y0 - sx * x0) * t + r * H / 2}) := by
   exact _root_.GoldbergRevisited.goldberg8IIsfam_fillsSpace a1 a2 b1 b2 p q H hH hc x0 y0 hu hsym t r hn

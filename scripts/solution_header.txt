@@ -15,6 +15,7 @@ public import GoldbergRevisited.P4Trap12VFam
 public import GoldbergRevisited.P4Cell13Fam
 public import GoldbergRevisited.P4HexGableHalf
 public import GoldbergRevisited.P4HexHalfFam
+public import GoldbergRevisited.P4Hex2Incl
 public import GoldbergRevisited.P4Join22Fam
 public import GoldbergRevisited.P4Join22iFam
 public import GoldbergRevisited.P4Join23Fam

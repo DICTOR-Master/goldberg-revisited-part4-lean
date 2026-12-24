@@ -1,5 +1,5 @@
 # Goldberg Revisited Part IV (24 Dec 2026): lane imports for the modules added after scripts/chain_all.py was last run.
-# The parts of the 8-XXII and 8-XXIII families (7-9 GB each) and the modules of the hexagon families are built one at a time
+# The parts of the 8-XXII and 8-XXIII families (7-9 GB each) and the modules of the hexagon families and of the cut lemma are built one at a time
 # after every module of the heavy lane: each imports the one before it, and the first imports a module whose import closure
 # holds the whole heavy lane. The lane imports of the earlier modules are left as they are. Imports only: no statement or
 # proof changes. Idempotent. Usage: python3 scripts/chain_tail.py
@@ -8,7 +8,7 @@ lib = 'GoldbergRevisited'; TAG = '-- lane import (scripts/chain_tail.py)'
 HEAVY = re.search(r'^HEAVY = (\[.*?\])\n', open('scripts/chain_all.py').read(), re.S | re.M).group(1)
 HEAVY = eval(HEAVY)
 TAIL = [f'P4Join{k}Fam{p}' for k, n in (('22', 4), ('22i', 4), ('23', 4), ('23i', 5)) for p in [f'P{i}' for i in range(1, n + 1)] + ['']]
-TAIL += ['P4HexGableFam', 'P4HexChart', 'P4Hex2Fam', 'P4Hex3Fam', 'P4HexGableHalf', 'P4HexHalfFam']
+TAIL += ['P4HexGableFam', 'P4HexChart', 'P4Hex2Fam', 'P4Hex3Fam', 'P4HexGableHalf', 'P4HexHalfFam', 'P4Hex2Incl', 'P4CutHull']
 mods = sorted(f[:-5] for f in os.listdir(lib) if f.endswith('.lean'))
 src = {m: open(os.path.join(lib, m + '.lean')).read() for m in mods}
 for m in TAIL: src[m] = re.sub(r'\npublic import [^\n]+  ' + re.escape(TAG), '', src[m])

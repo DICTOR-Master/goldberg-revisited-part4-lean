@@ -166,6 +166,8 @@ d(f"""/-- 8-XXIII: Part III's 7-XXIX piece (pinwheel parameter `f`, height `2 H1
 def join23Fam (f H1 H2 : ℝ) : Set Space := convexHull ℝ {famlit('j23fPts', 'P4Join23FamP1.lean')}""")
 d(f"""/-- 8-XXIII-1: the same with a prism of height `d` over the quadrilateral between -/
 def join23iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {famlit('j23ifPts', 'P4Join23iFamP1.lean')}""")
+d("""/-- the shear `(x, y, z) ↦ (x + c z, y + d z, z)` -/
+def shearMap (c d : ℝ) : Space → Space := fun z => !₂[z 0 + c * z 2, z 1 + d * z 2, z 2]""")
 # the pieces
 m3 = re.search(r'def goldberg8IIs \(t r : ℝ\) : Set Space := p8IIsPrism ∩ (\{z \| .*?\})\n', hp).group(1)
 m4 = re.search(r'hexF \'\' \(p8IIIPrism ∩ (\{z \| .*?\})\)\n', hp).group(1)
@@ -304,6 +306,8 @@ T = [  # (name, binders, conclusion, proof)
  ('goldberg8Is_image', ' (p e t r : ℝ) (hp0 : 0 < p) (hp1 : p < 1) (he : 0 < e) (hn : ¬ (t = 0 ∧ r = 0)) {a b c : ℝ} (h : a * b * c ≠ 0)', "FillsSpace (yzMap a b 0 0 c '' goldberg8Is p p e e 0 t r ((t + r) / 2))", _H.format('hexGableHalfA p e t r hp0 hp1 he hn')),
  ('goldberg8Is_image2', ' (e1 e2 t r : ℝ) (he1 : 0 < e1) (he2 : 0 < e2) (hn : ¬ (t = 0 ∧ r = 0)) {a b c : ℝ} (h : a * b * c ≠ 0)', "FillsSpace (yzMap a b 0 0 c '' goldberg8Is (1 / 2) (1 / 2) e1 e2 t 0 r ((t + r) / 2))", _H.format('hexGableHalfB e1 e2 t r he1 he2 hn')),
  ('goldberg8IIfam_fillsSpace', ' (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q))', 'FillsSpace (hexPrism (hex2Pts a1 a2 b1 b2 p q) H)', 'exact _root_.GoldbergRevisited.goldberg8IIfam_fillsSpace a1 a2 b1 b2 p q H hH hc'),
+ ('goldberg8IIfam_imageX', ' (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) (c : ℝ)', "FillsSpace (shearMap c 0 '' hexPrism (hex2Pts a1 a2 b1 b2 p q) H)", "have h := _root_.GoldbergRevisited.goldberg8IIfam_imageX a1 a2 b1 b2 p q H hH hc c\n  rw [shE_fun] at h\n  exact h"),
+ ('goldberg8IIfam_imageY', ' (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) (c : ℝ)', "FillsSpace (shearMap 0 c '' hexPrism (hex2Pts a1 a2 b1 b2 p q) H)", "have h := _root_.GoldbergRevisited.goldberg8IIfam_imageY a1 a2 b1 b2 p q H hH hc c\n  rw [shE_fun] at h\n  exact h"),
  ('goldberg8IIsfam_fillsSpace', ' (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) {cx sx : ℝ} (x0 y0 : ℝ) (hu : cx ^ 2 + sx ^ 2 = 1) (hsym : ∀ i, ∃ j, lineRefl cx sx x0 y0 (hex2Pts a1 a2 b1 b2 p q i) = hex2Pts a1 a2 b1 b2 p q j) (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0))', 'FillsSpace (hexPrism (hex2Pts a1 a2 b1 b2 p q) H ∩ {z | inner ℝ (!₂[-sx * t, cx * t, r] : Space) z ≤ (cx * y0 - sx * x0) * t + r * H / 2})', 'exact _root_.GoldbergRevisited.goldberg8IIsfam_fillsSpace a1 a2 b1 b2 p q H hH hc x0 y0 hu hsym t r hn'),
  ('goldberg8IIIfam_image', ' (a1 a2 : ℝ) (hc : ConvexPos6 (hex3Pts a1 a2)) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (hexMap '' hexPrism (hex3Pts a1 a2) 1))", _J.format('goldberg8IIIfam_image', 'a1 a2 hc')),
  ('goldberg8IIIsfam_image', ' (s : ℝ) (hc : ConvexPos6 (hex3Pts (1 - 2 * s) s)) (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0)) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (hexMap '' (hexPrism (hex3Pts (1 - 2 * s) s) 1 ∩ {z | inner ℝ (!₂[t, 2 * t, r] : Space) z ≤ t + r / 2})))", _J.format('goldberg8IIIsfam_image', 's hc t r hn')),

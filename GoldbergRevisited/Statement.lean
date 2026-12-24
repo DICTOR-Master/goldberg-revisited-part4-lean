@@ -696,6 +696,9 @@ def join23Fam (f H1 H2 : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) * f)
 /-- 8-XXIII-1: the same with a prism of height `d` over the quadrilateral between -/
 def join23iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) * f), ((-1) * f), 0], !₂[((-1) + 2 * f), (1 + (-1) * f), 0], !₂[0, 0, ((-1) * H1)], !₂[1, 0, ((-1) * H1)], !₂[(1 + (-2) * f), f, ((-2) * H1)], !₂[(1 + (-1) * f), ((-1) * f), d], !₂[((-1) + 2 * f), (1 + (-1) * f), d], !₂[0, 0, (d + H2)], !₂[1, 0, (d + H2)], !₂[(1 + (-2) * f), f, (d + 2 * H2)]}
 
+/-- the shear `(x, y, z) ↦ (x + c z, y + d z, z)` -/
+def shearMap (c d : ℝ) : Space → Space := fun z => !₂[z 0 + c * z 2, z 1 + d * z 2, z 2]
+
 /-- **8-I (one member, for the face data; every member: `hexGableFam`): the right prism over a hexagon of the first family, not centrally symmetric** -/
 def goldberg8I : Set Space := p8IPrism
 

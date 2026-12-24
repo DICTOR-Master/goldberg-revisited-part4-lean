@@ -12,8 +12,8 @@ is countable; the copies `g i '' P` cover space; they have pairwise disjoint int
 **The pieces.** M. Goldberg, "On the space-filling octahedra", Geom. Dedicata 10 (1981) 323–335, the table of the known
 convex space-filling octahedra, 8-I to 8-XXXVI. Each piece is the convex hull of its corners, or the part of a parent solid
 cut off by planes, rebuilt from Goldberg's constructions and from the parents he defines in his other papers (definitions in
-the namespace `GoldbergRevisited.Octahedra` below). Families are stated for every member where the proof covers every member: 8-I (right and inclined prisms), 8-II and 8-III
-(right prisms), 8-I-1, 8-I-2, the halves 8-I-s, 8-II-s, 8-III-s through the 2-fold axis, 8-IV, 8-V, 8-VI, 8-VII, 8-IX, 8-XXIV to
+the namespace `GoldbergRevisited.Octahedra` below). Families are stated for every member where the proof covers every member: 8-I (right and inclined prisms), 8-II (right prisms,
+and inclined ones leaning along or across the glide axis), 8-III (right prisms), 8-I-1, 8-I-2, the halves 8-I-s, 8-II-s, 8-III-s through the 2-fold axis, 8-IV, 8-V, 8-VI, 8-VII, 8-IX, 8-XXIV to
 8-XXVII-0, 8-XXVIII, 8-XXIX, and (the `fam` theorems, with the linear images that keep the tiling) 8-VI-0, 8-VIII, 8-IX with unequal
 caps, 8-XIV, 8-XX to 8-XXIII and their -1 forms, 13-III. One member: the pieces without a free parameter, and the members kept
 for the face data. 13-III, 8-III, 8-XXII, 8-XXIII and their parts are given in the triangular frame
@@ -539,6 +539,9 @@ def join23Fam (f H1 H2 : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) * f)
 /-- 8-XXIII-1: the same with a prism of height `d` over the quadrilateral between -/
 def join23iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) * f), ((-1) * f), 0], !₂[((-1) + 2 * f), (1 + (-1) * f), 0], !₂[0, 0, ((-1) * H1)], !₂[1, 0, ((-1) * H1)], !₂[(1 + (-2) * f), f, ((-2) * H1)], !₂[(1 + (-1) * f), ((-1) * f), d], !₂[((-1) + 2 * f), (1 + (-1) * f), d], !₂[0, 0, (d + H2)], !₂[1, 0, (d + H2)], !₂[(1 + (-2) * f), f, (d + 2 * H2)]}
 
+/-- the shear `(x, y, z) ↦ (x + c z, y + d z, z)` -/
+def shearMap (c d : ℝ) : Space → Space := fun z => !₂[z 0 + c * z 2, z 1 + d * z 2, z 2]
+
 /-- **8-I (one member, for the face data; every member: `hexGableFam`): the right prism over a hexagon of the first family, not centrally symmetric** -/
 def goldberg8I : Set Space := p8IPrism
 
@@ -908,6 +911,12 @@ theorem goldberg8Is_image2 (e1 e2 t r : ℝ) (he1 : 0 < e1) (he2 : 0 < e2) (hn :
   sorry
 
 theorem goldberg8IIfam_fillsSpace (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) : FillsSpace (hexPrism (hex2Pts a1 a2 b1 b2 p q) H) := by
+  sorry
+
+theorem goldberg8IIfam_imageX (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) (c : ℝ) : FillsSpace (shearMap c 0 '' hexPrism (hex2Pts a1 a2 b1 b2 p q) H) := by
+  sorry
+
+theorem goldberg8IIfam_imageY (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) (c : ℝ) : FillsSpace (shearMap 0 c '' hexPrism (hex2Pts a1 a2 b1 b2 p q) H) := by
   sorry
 
 theorem goldberg8IIsfam_fillsSpace (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) {cx sx : ℝ} (x0 y0 : ℝ) (hu : cx ^ 2 + sx ^ 2 = 1) (hsym : ∀ i, ∃ j, lineRefl cx sx x0 y0 (hex2Pts a1 a2 b1 b2 p q i) = hex2Pts a1 a2 b1 b2 p q j) (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0)) : FillsSpace (hexPrism (hex2Pts a1 a2 b1 b2 p q) H ∩ {z | inner ℝ (!₂[-sx * t, cx * t, r] : Space) z ≤ (cx * y0 - sx * x0) * t + r * H / 2}) := by

@@ -56,6 +56,8 @@ NOTE = {
  'goldberg8Is_image': "8-I-s and 8-I-s-0 for every member with the line of symmetry across the two parallel sides (apices (p, 1 + e), (p, -e)): the half of the prism by every plane through its 2-fold axis (normal (0, t, r), t, r not both zero), and every image under diag(a, b, c), a b c != 0, so every right prism over every such hexagon.",
  'goldberg8Is_image2': "8-I-s and 8-I-s-0 for every member with the line of symmetry along the two parallel sides (apices (1/2, 1 + e1), (1/2, -e2)): the half by every plane through the 2-fold axis (normal (t, 0, r)), every image under diag(a, b, c), a b c != 0. A hexagon of the first family with a line of symmetry is of one of these two kinds or centrally symmetric (8-IV).",
  'goldberg8IIfam_fillsSpace': "8-II for every member: the right prism of every height H > 0 over every strictly convex hexagon of the second family, in the normal form `hex2Pts` (six free numbers; every hexagon of the family is congruent to one of these).",
+ 'goldberg8IIfam_imageX': "8-II for every member leaning along the glide axis: the image of every right prism of the second family under the shear (x, y, z) -> (x + c z, y, z), every c (the glide reflection of `hex2Pts` runs along the first axis). The motions of the layer are taken with linear parts diag(1, 1, 1), diag(1, -1, 1), diag(-1, -1, -1), diag(-1, 1, -1), which commute with the shear.",
+ 'goldberg8IIfam_imageY': "8-II for every member leaning across the glide axis: the image under the shear (x, y, z) -> (x, y + c z, z), every c (linear parts diag(1, 1, 1), diag(1, -1, -1), diag(-1, -1, -1), diag(-1, 1, 1)).",
  'goldberg8IIsfam_fillsSpace': "8-II-s and 8-II-s-0 for every member: for every hexagon of the second family that a reflection in a line (through (x0, y0), unit direction (cx, sx)) maps to itself, the half of the right prism by every plane through the 2-fold axis, that line at mid-height.",
  'goldberg8IIIfam_image': "8-III for every member: the right prism over every strictly convex hexagon of the third family (`hex3Pts`, two free numbers, in the triangular frame), every image under diag(a, a, k), a, k != 0, so every size and every height.",
  'goldberg8IIIsfam_image': "8-III-s and 8-III-s-0 for every member: the hexagons of the third family with a line of symmetry through the corners A and D (A = (1 - 2s, s) in the triangular frame; a line of symmetry of a hexagon of the third family is of this kind after renaming the corners), the half by every plane through the 2-fold axis, every image under diag(a, a, k), a, k != 0.",
@@ -89,12 +91,19 @@ def srcof(n):
     if n.endswith('_faces'): return 'Part IV Theorem 1 (edges and face-vertex formula), ' + lab.split(' for every')[0]
     return 'Part IV Theorem 1, ' + lab
 names = ', '.join(short)
-NOT = ("the inclined prisms over the second and third hexagon families (a shear of the tiling of a right prism turns its glide "
-       "reflections and its turns by a third into maps that are not isometries, and the section across the lateral edges is in general "
-       "not a hexagon of the same family: no tiling is known to us), and the halves of inclined prisms other than 8-IV; 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces given as cuts of a parent "
-       "(no lemma here for the corners of a convex hull cut by a plane); the Federico numbers (symmetry and spanning trees of the edge graph: "
-       "exact Python checks, not Lean); whether Goldberg's list is complete (open); the identification of each rebuilt solid with "
-       "Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).")
+NOT = ("the inclined prisms over the third hexagon family (only the maps diag(a, a, c) and the turns about the axis commute with a turn "
+       "by a third, so a shear of the tiling of a right prism turns its motions into maps that are not isometries, and the section across "
+       "the lateral edges is in general not a hexagon of the same family: no tiling is known to us), and over the second family when the "
+       "prism leans neither along nor across the glide axis (the same holds for its glide reflections); the halves of inclined prisms "
+       "other than 8-IV; 8-XXX and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces given as cuts of a parent (the "
+       "lemma is here: `convexHull_inter_halfSpace` in `GoldbergRevisited/P4CutHull.lean`, a library lemma outside the compared theorems, "
+       "says that a convex hull cut by a half-space is the hull of the kept corners and the crossing points; the corner lists of the cut "
+       "pieces and their face data are not yet derived from it); the Federico numbers (symmetry and spanning trees of the edge graph: "
+       "exact Python checks, not Lean); that the normal forms are complete (every hexagon of the first family is an affine image of the "
+       "gabled square; every hexagon of the second family is congruent to a `hex2Pts` and every one of the third similar to a `hex3Pts`; "
+       "the positions a line of symmetry can take): short arguments by hand, given with the theorems, not Lean statements; whether "
+       "Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of "
+       "the paper give the reading).")
 y = f'''# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4
 version: "v0.4"
@@ -109,7 +118,8 @@ project:
     convex body with non-empty interior, and countably many isometric copies
     cover space, have pairwise disjoint interiors and are locally finite.
     Every symbol whose construction has free parameters is proved for every
-    member: 8-I for right and inclined prisms, 8-II and 8-III for right
+    member: 8-I for right and inclined prisms, 8-II for right prisms and
+    for those leaning along or across the glide axis, 8-III for right
     prisms; the symbols without a free parameter are proved as rebuilt.
     The definitions and library of DICTO's Part I to Part III entries are
     carried over unchanged. This formalises Theorem 1 of DICTO's Part IV
@@ -223,7 +233,8 @@ fidelity:
     parameter values can give similar pieces. (2) The one-member theorems
     for 8-I, 8-II, 8-III, 8-XXII, 8-XXIII and their -1 forms are kept for
     the face data; every member of these families is covered by the fam
-    theorems (8-II and 8-III as right prisms). The _image theorems carry a
+    theorems (8-III as right prisms; 8-II as right prisms and as
+    prisms leaning along or across the glide axis). The _image theorems carry a
     tiling by the linear maps that commute with its motions. (3) 13-III,
     8-III, 8-III-s, 8-XIV, 8-XXII, 8-XXIII and their -1 forms are given in
     the triangular frame (u, v, z) -> (u + v/2, sqrt 3/2 v, z). (4) FillsSpace
