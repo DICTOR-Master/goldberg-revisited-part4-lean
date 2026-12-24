@@ -666,205 +666,188 @@ def join21iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) *
 /-- 13-III with layer height `h` in the triangular frame (`hexMap` places it in space) -/
 def cell13Fam (h : ℝ) : Set Space := convexHull ℝ {!₂[(-1), 1, (1/2)], !₂[(-1), 1, ((-1/2) + h)], !₂[(-2/3), (1/3), 0], !₂[(-2/3), (1/3), h], !₂[(-1/3), (-1/3), 0], !₂[(-1/3), (-1/3), h], !₂[(-1/3), (2/3), 0], !₂[(-1/3), (2/3), h], !₂[0, (-1), (1/2)], !₂[0, (-1), ((-1/2) + h)], !₂[0, 0, ((1/2) + h)], !₂[(1/3), (-2/3), 0], !₂[(1/3), (-2/3), h], !₂[(1/3), (1/3), 0], !₂[(1/3), (1/3), h], !₂[(2/3), (-1/3), 0], !₂[(2/3), (-1/3), h], !₂[1, 0, (1/2)], !₂[1, 0, ((-1/2) + h)]}
 
-/-- **8-I (one member): the right prism over a hexagon of the first family, not centrally symmetric** -/
-def goldberg8I : Set Space :=
-  p8IPrism
+/-- 8-I for every member, in coordinates of the lattice of the prism: the prism of height 1 over the unit square with a triangle of height `e1` and apex `(p, 1 + e1)` on its upper side and a triangle of height `e2` and apex `(q, -e2)` on its lower side (a hexagon with two opposite sides parallel and equal) -/
+def hexGableFam (p q e1 e2 : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[0, 1, 0], !₂[1, 1, 0], !₂[p, 1 + e1, 0], !₂[q, -e2, 0], !₂[0, 0, 1], !₂[1, 0, 1], !₂[0, 1, 1], !₂[1, 1, 1], !₂[p, 1 + e1, 1], !₂[q, -e2, 1]}
 
-/-- **8-II (one member): the right prism over a hexagon of the second family only** -/
-def goldberg8II : Set Space :=
-  p8IIPrism
+/-- strictly convex position of six points of the plane, counter-clockwise: each point lies strictly to the left of every side it is not on -/
+def ConvexPos6 (V : Fin 6 → ℝ × ℝ) : Prop := ∀ i j : Fin 6, j ≠ i → j ≠ i + 1 → 0 < (V (i + 1) - V i).1 * (V j - V i).2 - (V (i + 1) - V i).2 * (V j - V i).1
 
-/-- **8-III (one member): the right prism over a symmetric hexagon of the third family** -/
-def goldberg8III : Set Space :=
-  hexMap '' p8IIIPrism
+/-- the right prism of height `H` over the hexagon with corners `V 0, …, V 5` -/
+def hexPrism (V : Fin 6 → ℝ × ℝ) (H : ℝ) : Set Space := convexHull ℝ ((fun p : ℝ × ℝ => !₂[p.1, p.2, 0]) '' {V 0, V 1, V 2, V 3, V 4, V 5} ∪ (fun p : ℝ × ℝ => !₂[p.1, p.2, H]) '' {V 0, V 1, V 2, V 3, V 4, V 5})
+
+/-- the hexagons of the second family (`B + C + E = 2π`, `AB = DE`, `CD = EF`) in normal form: the glide reflection `(x, y) ↦ (x + p, -y)` takes `A, B` to `D, E`, the half-turns about `(0, q/2)` and `(0, -q/2)` exchange `A, F` and `B, C` -/
+def hex2Pts (a1 a2 b1 b2 p q : ℝ) : Fin 6 → ℝ × ℝ := ![(a1, a2), (b1, b2), (-b1, -q - b2), (a1 + p, -a2), (b1 + p, -b2), (-a1, q - a2)]
+
+/-- the hexagons of the third family (`B = D = F = 2π/3`, `AB = BC`, `CD = DE`, `EF = FA`) in the triangular frame, `B, D, F = (0, 0), (1, 0), (0, 1)`: `C`, `E` are the images of `A` under the turns by a third about `B` and `F` -/
+def hex3Pts (a1 a2 : ℝ) : Fin 6 → ℝ × ℝ := ![(a1, a2), (0, 0), (a2, -a1 - a2), (1, 0), (1 - a1 - a2, a1 + 1), (0, 1)]
+
+/-- the reflection of the plane in the line through `(x0, y0)` with unit direction `(cx, sx)` -/
+def lineRefl (cx sx x0 y0 : ℝ) (P : ℝ × ℝ) : ℝ × ℝ := (x0 + (cx ^ 2 - sx ^ 2) * (P.1 - x0) + 2 * cx * sx * (P.2 - y0), y0 + 2 * cx * sx * (P.1 - x0) - (cx ^ 2 - sx ^ 2) * (P.2 - y0))
+
+/-- 8-XXII: Part III's 7-XXVIII piece (pinwheel parameter `f`, height `2 H1`) joined to the mirrored piece of height `2 H2`, in the triangular frame -/
+def join22Fam (f H1 H2 : ℝ) : Set Space := convexHull ℝ {!₂[1, ((-1) * f), 0], !₂[f, (1 + (-1) * f), 0], !₂[0, 0, ((-1) * H1)], !₂[1, 0, ((-1) * H1)], !₂[(1 + (-1) * f), f, ((-2) * H1)], !₂[0, 0, H2], !₂[1, 0, H2], !₂[(1 + (-1) * f), f, (2 * H2)]}
+
+/-- 8-XXII-1: the same with a prism of height `d` over the quadrilateral between -/
+def join22iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {!₂[1, ((-1) * f), 0], !₂[f, (1 + (-1) * f), 0], !₂[0, 0, ((-1) * H1)], !₂[1, 0, ((-1) * H1)], !₂[(1 + (-1) * f), f, ((-2) * H1)], !₂[1, ((-1) * f), d], !₂[f, (1 + (-1) * f), d], !₂[0, 0, (d + H2)], !₂[1, 0, (d + H2)], !₂[(1 + (-1) * f), f, (d + 2 * H2)]}
+
+/-- 8-XXIII: Part III's 7-XXIX piece (pinwheel parameter `f`, height `2 H1`) joined to the mirrored piece of height `2 H2`, in the triangular frame -/
+def join23Fam (f H1 H2 : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) * f), ((-1) * f), 0], !₂[((-1) + 2 * f), (1 + (-1) * f), 0], !₂[0, 0, ((-1) * H1)], !₂[1, 0, ((-1) * H1)], !₂[(1 + (-2) * f), f, ((-2) * H1)], !₂[0, 0, H2], !₂[1, 0, H2], !₂[(1 + (-2) * f), f, (2 * H2)]}
+
+/-- 8-XXIII-1: the same with a prism of height `d` over the quadrilateral between -/
+def join23iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {!₂[(1 + (-1) * f), ((-1) * f), 0], !₂[((-1) + 2 * f), (1 + (-1) * f), 0], !₂[0, 0, ((-1) * H1)], !₂[1, 0, ((-1) * H1)], !₂[(1 + (-2) * f), f, ((-2) * H1)], !₂[(1 + (-1) * f), ((-1) * f), d], !₂[((-1) + 2 * f), (1 + (-1) * f), d], !₂[0, 0, (d + H2)], !₂[1, 0, (d + H2)], !₂[(1 + (-2) * f), f, (d + 2 * H2)]}
+
+/-- **8-I (one member, for the face data; every member: `hexGableFam`): the right prism over a hexagon of the first family, not centrally symmetric** -/
+def goldberg8I : Set Space := p8IPrism
+
+/-- **8-II (one member, for the face data; every member: `hexPrism (hex2Pts ..)`): the right prism over a hexagon of the second family only** -/
+def goldberg8II : Set Space := p8IIPrism
+
+/-- **8-III (one member, for the face data; every member: `hexPrism (hex3Pts ..)`): the right prism over a symmetric hexagon of the third family** -/
+def goldberg8III : Set Space := hexMap '' p8IIIPrism
 
 /-- **8-I-1 (one member): the segment of the column over the regular hexagon between planes P_0 and P_1 of Goldberg's Fig. 1** -/
-def goldberg8I1 : Set Space :=
-  hexMap '' p8I1Prism
+def goldberg8I1 : Set Space := hexMap '' p8I1Prism
 
 /-- **8-I-2 (one member): the segment between P_0 and P_2** -/
-def goldberg8I2 : Set Space :=
-  hexMap '' p8I2Prism
+def goldberg8I2 : Set Space := hexMap '' p8I2Prism
 
 /-- **8-I-1 for every rise 2c and tilt ct: the column over the regular hexagon of unit circumradius between z = c t u_0 . (x, y) and z = 2 c + c t u_1 . (x, y), u_k turning by 60 degrees** -/
-def goldberg8I1fam (c t : ℝ) : Set Space :=
-  convexHull ℝ {!₂[1, 0, c * t], !₂[(1/2), √3 / 2, c * ((1/2) * t)], !₂[(-1/2), √3 / 2, c * ((-1/2) * t)], !₂[(-1), 0, c * ((-1) * t)], !₂[(-1/2), -(√3 / 2), c * ((-1/2) * t)], !₂[(1/2), -(√3 / 2), c * ((1/2) * t)], !₂[1, 0, c * (2 + (1/2) * t)], !₂[(1/2), √3 / 2, c * (2 + t)], !₂[(-1/2), √3 / 2, c * (2 + (1/2) * t)], !₂[(-1), 0, c * (2 + (-1/2) * t)], !₂[(-1/2), -(√3 / 2), c * (2 + (-1) * t)], !₂[(1/2), -(√3 / 2), c * (2 + (-1/2) * t)]}
+def goldberg8I1fam (c t : ℝ) : Set Space := convexHull ℝ {!₂[1, 0, c * t], !₂[(1/2), √3 / 2, c * ((1/2) * t)], !₂[(-1/2), √3 / 2, c * ((-1/2) * t)], !₂[(-1), 0, c * ((-1) * t)], !₂[(-1/2), -(√3 / 2), c * ((-1/2) * t)], !₂[(1/2), -(√3 / 2), c * ((1/2) * t)], !₂[1, 0, c * (2 + (1/2) * t)], !₂[(1/2), √3 / 2, c * (2 + t)], !₂[(-1/2), √3 / 2, c * (2 + (1/2) * t)], !₂[(-1), 0, c * (2 + (-1/2) * t)], !₂[(-1/2), -(√3 / 2), c * (2 + (-1) * t)], !₂[(1/2), -(√3 / 2), c * (2 + (-1/2) * t)]}
 
 /-- **8-I-2 for every rise 4c and tilt ct: the segment between z = c t u_0 . (x, y) and z = 4 c + c t u_2 . (x, y)** -/
-def goldberg8I2fam (c t : ℝ) : Set Space :=
-  convexHull ℝ {!₂[1, 0, c * t], !₂[(1/2), √3 / 2, c * ((1/2) * t)], !₂[(-1/2), √3 / 2, c * ((-1/2) * t)], !₂[(-1), 0, c * ((-1) * t)], !₂[(-1/2), -(√3 / 2), c * ((-1/2) * t)], !₂[(1/2), -(√3 / 2), c * ((1/2) * t)], !₂[1, 0, c * (4 + (-1/2) * t)], !₂[(1/2), √3 / 2, c * (4 + (1/2) * t)], !₂[(-1/2), √3 / 2, c * (4 + t)], !₂[(-1), 0, c * (4 + (1/2) * t)], !₂[(-1/2), -(√3 / 2), c * (4 + (-1/2) * t)], !₂[(1/2), -(√3 / 2), c * (4 + (-1) * t)]}
+def goldberg8I2fam (c t : ℝ) : Set Space := convexHull ℝ {!₂[1, 0, c * t], !₂[(1/2), √3 / 2, c * ((1/2) * t)], !₂[(-1/2), √3 / 2, c * ((-1/2) * t)], !₂[(-1), 0, c * ((-1) * t)], !₂[(-1/2), -(√3 / 2), c * ((-1/2) * t)], !₂[(1/2), -(√3 / 2), c * ((1/2) * t)], !₂[1, 0, c * (4 + (-1/2) * t)], !₂[(1/2), √3 / 2, c * (4 + (1/2) * t)], !₂[(-1/2), √3 / 2, c * (4 + t)], !₂[(-1), 0, c * (4 + (1/2) * t)], !₂[(-1/2), -(√3 / 2), c * (4 + (-1/2) * t)], !₂[(1/2), -(√3 / 2), c * (4 + (-1) * t)]}
 
-/-- **8-XXII (one member): the join of two 7-XXVIII pieces of different heights** -/
-def goldberg8XXII : Set Space :=
-  hexMap '' p8XXIIPrism
+/-- **8-XXII (one member, for the face data; every member: `join22Fam`): the join of two 7-XXVIII pieces of different heights** -/
+def goldberg8XXII : Set Space := hexMap '' p8XXIIPrism
 
-/-- **8-XXIII (one member): the join of two 7-XXIX pieces of different heights** -/
-def goldberg8XXIII : Set Space :=
-  hexMap '' p8XXIIIPrism
+/-- **8-XXIII (one member, for the face data; every member: `join23Fam`): the join of two 7-XXIX pieces of different heights** -/
+def goldberg8XXIII : Set Space := hexMap '' p8XXIIIPrism
 
-/-- **8-XXII-1 (one member): 8-XXII with a prism over the quadrilateral inserted** -/
-def goldberg8XXII1 : Set Space :=
-  hexMap '' p8XXIIiPrism
+/-- **8-XXII-1 (one member, for the face data; every member: `join22iFam`): 8-XXII with a prism over the quadrilateral inserted** -/
+def goldberg8XXII1 : Set Space := hexMap '' p8XXIIiPrism
 
-/-- **8-XXIII-1 (one member): 8-XXIII with a prism over the quadrilateral inserted** -/
-def goldberg8XXIII1 : Set Space :=
-  hexMap '' p8XXIIIiPrism
+/-- **8-XXIII-1 (one member, for the face data; every member: `join23iFam`): 8-XXIII with a prism over the quadrilateral inserted** -/
+def goldberg8XXIII1 : Set Space := hexMap '' p8XXIIIiPrism
 
-/-- **8-II-s and 8-II-s-0: halves of a symmetric member of 8-II by planes through its 2-fold axis** -/
-def goldberg8IIs (t r : ℝ) : Set Space :=
-  p8IIsPrism ∩ {z | inner ℝ (!₂[(-44/25) * t, 0 * t, r] : Space) z ≤ 0 * t}
+/-- **8-II-s and 8-II-s-0: halves of a symmetric member of 8-II by planes through its 2-fold axis (every member: `goldberg8IIsfam_fillsSpace`)** -/
+def goldberg8IIs (t r : ℝ) : Set Space := p8IIsPrism ∩ {z | inner ℝ (!₂[(-44/25) * t, 0 * t, r] : Space) z ≤ 0 * t}
+
+/-- **8-I-s and 8-I-s-0: the part of a prism of 8-I on one side of a plane (the theorems take the hexagons with a line of symmetry and the planes through the 2-fold axis)** -/
+def goldberg8Is (p q e1 e2 n₀ n₁ n₂ d : ℝ) : Set Space := hexGableFam p q e1 e2 ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}
 
 /-- **8-III-s and 8-III-s-0: halves of 8-III by planes through its 2-fold axis** -/
-def goldberg8IIIs (t r : ℝ) : Set Space :=
-  hexMap '' (p8IIIPrism ∩ {z | inner ℝ (!₂[(3/2) * t, 3 * t, r] : Space) z ≤ 3 * t})
+def goldberg8IIIs (t r : ℝ) : Set Space := hexMap '' (p8IIIPrism ∩ {z | inner ℝ (!₂[(3/2) * t, 3 * t, r] : Space) z ≤ 3 * t})
 
 /-- **8-IV: central halves of the prism over a centrally symmetric hexagon with a mirror line** -/
-def goldberg8IV (w b c L dx n₀ n₁ n₂ d : ℝ) : Set Space :=
-  hexQ w b c L dx ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}
+def goldberg8IV (w b c L dx n₀ n₁ n₂ d : ℝ) : Set Space := hexQ w b c L dx ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}
 
 /-- **8-V: the square bipyramid stretched along its 3-fold axis** -/
-def goldberg8V (lam : ℝ) : Set Space :=
-  stretch111 lam '' bipyramid
+def goldberg8V (lam : ℝ) : Set Space := stretch111 lam '' bipyramid
 
 /-- **8-XXIX: central halves of 8-V** -/
-def goldberg8XXIX (lam : ℝ) (n : Space) : Set Space :=
-  goldberg8V lam ∩ {z | inner ℝ n z ≤ 0}
+def goldberg8XXIX (lam : ℝ) (n : Space) : Set Space := goldberg8V lam ∩ {z | inner ℝ n z ≤ 0}
 
 /-- **8-VI: the gabled rhombohedron (one member, for the face data; every member: `gableFam`)** -/
-def goldberg8VI : Set Space :=
-  gable
+def goldberg8VI : Set Space := gable
 
 /-- **8-VI-0: the fused prisms** -/
-def goldberg8VI0 : Set Space :=
-  fused
+def goldberg8VI0 : Set Space := fused
 
 /-- **8-VII-1: halves of the capped cube through its axis** -/
-def goldberg8VII1 (a b : ℝ) : Set Space :=
-  capPrism2 ∩ {z | inner ℝ (!₂[a, b, 0] : Space) z ≤ 0}
+def goldberg8VII1 (a b : ℝ) : Set Space := capPrism2 ∩ {z | inner ℝ (!₂[a, b, 0] : Space) z ≤ 0}
 
 /-- **8-VII-2: halves of the capped double cube** -/
-def goldberg8VII2 (a b : ℝ) : Set Space :=
-  capPrism4 ∩ {z | inner ℝ (!₂[a, b, 0] : Space) z ≤ 0}
+def goldberg8VII2 (a b : ℝ) : Set Space := capPrism4 ∩ {z | inner ℝ (!₂[a, b, 0] : Space) z ≤ 0}
 
 /-- **8-VII-3: halves of the capped half-cube** -/
-def goldberg8VII3 (a b : ℝ) : Set Space :=
-  capPrism1 ∩ {z | inner ℝ (!₂[a, b, 0] : Space) z ≤ 0}
+def goldberg8VII3 (a b : ℝ) : Set Space := capPrism1 ∩ {z | inner ℝ (!₂[a, b, 0] : Space) z ≤ 0}
 
 /-- **8-VIII: half of the double bee-cell by its mirror** -/
-def goldberg8VIII : Set Space :=
-  doubleBee ∩ {z | inner ℝ (!₂[1, -1, 0] : Space) z ≤ 0}
+def goldberg8VIII : Set Space := doubleBee ∩ {z | inner ℝ (!₂[1, -1, 0] : Space) z ≤ 0}
 
 /-- **8-IX: half of 12-II through four edges** -/
-def goldberg8IX (a b u w L : ℝ) : Set Space :=
-  cell12 a b u w L ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0}
+def goldberg8IX (a b u w L : ℝ) : Set Space := cell12 a b u w L ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0}
 
 /-- **8-IX from 12-II with unequal caps** -/
-def goldberg8IXa : Set Space :=
-  cell12a ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0}
+def goldberg8IXa : Set Space := cell12a ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0}
 
 /-- **8-X: a quarter of the ten-of-diamonds** -/
-def goldberg8X : Set Space :=
-  todLow ∩ {z | inner ℝ (!₂[1, 1 / 2, 0] : Space) z ≤ 0}
+def goldberg8X : Set Space := todLow ∩ {z | inner ℝ (!₂[1, 1 / 2, 0] : Space) z ≤ 0}
 
 /-- **8-XI: a quarter of the ten-of-diamonds** -/
-def goldberg8XI : Set Space :=
-  todLow ∩ {z | inner ℝ (!₂[1, -1, 0] : Space) z ≤ 0}
+def goldberg8XI : Set Space := todLow ∩ {z | inner ℝ (!₂[1, -1, 0] : Space) z ≤ 0}
 
 /-- **8-XII: a quarter of the pencil cube** -/
-def goldberg8XII : Set Space :=
-  pencilHalf ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
+def goldberg8XII : Set Space := pencilHalf ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
 
 /-- **8-XIII: a quarter of the rhombic dodecahedron** -/
-def goldberg8XIII : Set Space :=
-  cell12 (Real.sqrt 2) (Real.sqrt 2) 1 1 0 ∩ {z | inner ℝ (!₂[0, 0, -1] : Space) z ≤ 0} ∩ {z | inner ℝ (!₂[2, -1, 0] : Space) z ≤ 0}
+def goldberg8XIII : Set Space := cell12 (Real.sqrt 2) (Real.sqrt 2) 1 1 0 ∩ {z | inner ℝ (!₂[0, 0, -1] : Space) z ≤ 0} ∩ {z | inner ℝ (!₂[2, -1, 0] : Space) z ≤ 0}
 
 /-- **13-III (one member)** -/
-def goldberg13III : Set Space :=
-  hexMap '' cell13
+def goldberg13III : Set Space := hexMap '' cell13
 
 /-- **8-XIV: a third of 13-III** -/
-def goldberg8XIV : Set Space :=
-  hexMap '' (cell13 ∩ t13cone)
+def goldberg8XIV : Set Space := hexMap '' (cell13 ∩ t13cone)
 
 /-- **8-XV: a quarter of the square honeycomb cell** -/
-def goldberg8XV : Set Space :=
-  (cell12 1 1 (1 / 2) (1 / 2) (1 / 2) ∩ {z | inner ℝ (!₂[-1, -1, 2] : Space) z ≤ 0}) ∩ {z | inner ℝ (!₂[1, -1, 0] : Space) z ≤ 0}
+def goldberg8XV : Set Space := (cell12 1 1 (1 / 2) (1 / 2) (1 / 2) ∩ {z | inner ℝ (!₂[-1, -1, 2] : Space) z ≤ 0}) ∩ {z | inner ℝ (!₂[1, -1, 0] : Space) z ≤ 0}
 
 /-- **8-XVI** -/
-def goldberg8XVI : Set Space :=
-  (cell12 1 1 (1 / 2) (1 / 2) (1 / 2) ∩ {z | inner ℝ (!₂[1, 1, 1] : Space) z ≤ 0}) ∩ {z | inner ℝ (!₂[1, -1, 0] : Space) z ≤ 0}
+def goldberg8XVI : Set Space := (cell12 1 1 (1 / 2) (1 / 2) (1 / 2) ∩ {z | inner ℝ (!₂[1, 1, 1] : Space) z ≤ 0}) ∩ {z | inner ℝ (!₂[1, -1, 0] : Space) z ≤ 0}
 
 /-- **8-XVII** -/
-def goldberg8XVII : Set Space :=
-  (cell12 1 1 (1 / 2) (1 / 2) (1 / 2) ∩ {z | inner ℝ (!₂[3, 0, -4] : Space) z ≤ 0}) ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
+def goldberg8XVII : Set Space := (cell12 1 1 (1 / 2) (1 / 2) (1 / 2) ∩ {z | inner ℝ (!₂[3, 0, -4] : Space) z ≤ 0}) ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
 
 /-- **8-XVIII: a sixth of the truncated octahedron** -/
-def goldberg8XVIII : Set Space :=
-  truncOct ∩ p4XVIIIcone
+def goldberg8XVIII : Set Space := truncOct ∩ p4XVIIIcone
 
 /-- **8-XIX** -/
-def goldberg8XIX : Set Space :=
-  truncOct ∩ p4XIXcone
+def goldberg8XIX : Set Space := truncOct ∩ p4XIXcone
 
 /-- **8-XX: half of 12-V by its mirror** -/
-def goldberg8XX : Set Space :=
-  trap12V ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0}
+def goldberg8XX : Set Space := trap12V ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0}
 
 /-- **8-XXI (one member)** -/
-def goldberg8XXI : Set Space :=
-  join21
+def goldberg8XXI : Set Space := join21
 
 /-- **8-XXI-1 (one member)** -/
-def goldberg8XXI1 : Set Space :=
-  join21i
+def goldberg8XXI1 : Set Space := join21i
 
 /-- **8-XXIV: slices of 7-XXVII** -/
-def goldberg8XXIV (f H h : ℝ) : Set Space :=
-  pinH f H ∩ zslab h
+def goldberg8XXIV (f H h : ℝ) : Set Space := pinH f H ∩ zslab h
 
 /-- **8-XXV: slices of 7-XXVIII** -/
-def goldberg8XXV (f H h : ℝ) : Set Space :=
-  pin6H f H ∩ zslab h
+def goldberg8XXV (f H h : ℝ) : Set Space := pin6H f H ∩ zslab h
 
 /-- **8-XXVI: slices of 7-XXIX** -/
-def goldberg8XXVI (f H h : ℝ) : Set Space :=
-  pin3H f H ∩ zslab h
+def goldberg8XXVI (f H h : ℝ) : Set Space := pin3H f H ∩ zslab h
 
 /-- **8-XXVII** -/
-def goldberg8XXVII : Set Space :=
-  truncOct ∩ p4XXVIIcone
+def goldberg8XXVII : Set Space := truncOct ∩ p4XXVIIcone
 
 /-- **8-XXVII-0: hexagonal cuts of 7-XXIX** -/
-def goldberg8XXVII0 (f H h : ℝ) : Set Space :=
-  pin3H f H ∩ hexT h
+def goldberg8XXVII0 (f H h : ℝ) : Set Space := pin3H f H ∩ hexT h
 
 /-- **8-XXVIII: halves of the symmetric pentagonal prism through its 2-fold axis** -/
-def goldberg8XXVIII (H k : ℝ) : Set Space :=
-  pent7II H ∩ {z | inner ℝ (!₂[k, -k, 1] : Space) z ≤ H / 2 - 5 / 8 * k}
+def goldberg8XXVIII (H k : ℝ) : Set Space := pent7II H ∩ {z | inner ℝ (!₂[k, -k, 1] : Space) z ≤ H / 2 - 5 / 8 * k}
 
 /-- **8-XXXI** -/
-def goldberg8XXXI : Set Space :=
-  truncOct ∩ p4XXXIcone
+def goldberg8XXXI : Set Space := truncOct ∩ p4XXXIcone
 
 /-- **8-XXXII: a third of the nine-faced quarter of 16-I** -/
-def goldberg8XXXII : Set Space :=
-  cell16Quarter ∩ wXXXIIcone
+def goldberg8XXXII : Set Space := cell16Quarter ∩ wXXXIIcone
 
 /-- **8-XXXIII: a quarter of 16-I** -/
-def goldberg8XXXIII : Set Space :=
-  cell16Half ∩ {z | inner ℝ (!₂[0, 1, -1] : Space) z ≤ 0}
+def goldberg8XXXIII : Set Space := cell16Half ∩ {z | inner ℝ (!₂[0, 1, -1] : Space) z ≤ 0}
 
 /-- **8-XXXIV: a quarter of 16-I** -/
-def goldberg8XXXIV : Set Space :=
-  cell16Half ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
+def goldberg8XXXIV : Set Space := cell16Half ∩ {z | inner ℝ (!₂[0, 1, 0] : Space) z ≤ 0}
 
 /-- **8-XXXV: half of the pencil cube** -/
-def goldberg8XXXV : Set Space :=
-  pencil ∩ {z | inner ℝ (!₂[0, 1, -1] : Space) z ≤ 0}
+def goldberg8XXXV : Set Space := pencil ∩ {z | inner ℝ (!₂[0, 1, -1] : Space) z ≤ 0}
 
 /-- **7-XXXVI: a third of the nine-faced quarter of 16-I** -/
-def goldberg7XXXVI : Set Space :=
-  cell16Quarter ∩ wXXXVIcone
+def goldberg7XXXVI : Set Space := cell16Quarter ∩ wXXXVIcone
 
 end Octahedra
 

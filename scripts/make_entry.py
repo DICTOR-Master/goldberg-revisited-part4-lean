@@ -1,4 +1,4 @@
-"""Part IV (23 Dec 2026): compose the Palomar entry files Challenge.lean, GoldbergRevisited/Statement4.lean and Solution.lean of
+"""Part IV (23 Dec 2026; families of 8-I to 8-III, 8-XXII, 8-XXIII and the symmetric halves added 24 Dec 2026): compose the Palomar entry files Challenge.lean, GoldbergRevisited/Statement4.lean and Solution.lean of
 goldberg-revisited-part4-lean from the library sources (corner lists copied verbatim from the modules that define them).
 The definitions block of Challenge.lean is: the Part I-II block of GoldbergRevisited/Statement.lean (verbatim; the library defines
 those definitions there, first in its module, so auxiliary names agree), then namespace Octahedra with self-contained copies of the
@@ -145,24 +145,46 @@ d(f"""/-- 8-XXI-1: the same with a prism of height `d` over the quad between -/
 def join21iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {famlit('jnifPts', 'P4Join21iFam.lean')}""")
 d(f"""/-- 13-III with layer height `h` in the triangular frame (`hexMap` places it in space) -/
 def cell13Fam (h : ℝ) : Set Space := convexHull ℝ {famlit('c13fPts', 'P4Cell13Fam.lean')}""")
+# 24 Dec 2026: the hexagon families of 8-I, 8-II, 8-III and the join families of 8-XXII, 8-XXIII
+d("""/-- 8-I for every member, in coordinates of the lattice of the prism: the prism of height 1 over the unit square with a triangle of height `e1` and apex `(p, 1 + e1)` on its upper side and a triangle of height `e2` and apex `(q, -e2)` on its lower side (a hexagon with two opposite sides parallel and equal) -/
+def hexGableFam (p q e1 e2 : ℝ) : Set Space := convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[0, 1, 0], !₂[1, 1, 0], !₂[p, 1 + e1, 0], !₂[q, -e2, 0], !₂[0, 0, 1], !₂[1, 0, 1], !₂[0, 1, 1], !₂[1, 1, 1], !₂[p, 1 + e1, 1], !₂[q, -e2, 1]}""")
+d("""/-- strictly convex position of six points of the plane, counter-clockwise: each point lies strictly to the left of every side it is not on -/
+def ConvexPos6 (V : Fin 6 → ℝ × ℝ) : Prop := ∀ i j : Fin 6, j ≠ i → j ≠ i + 1 → 0 < (V (i + 1) - V i).1 * (V j - V i).2 - (V (i + 1) - V i).2 * (V j - V i).1""")
+d("""/-- the right prism of height `H` over the hexagon with corners `V 0, …, V 5` -/
+def hexPrism (V : Fin 6 → ℝ × ℝ) (H : ℝ) : Set Space := convexHull ℝ ((fun p : ℝ × ℝ => !₂[p.1, p.2, 0]) '' {V 0, V 1, V 2, V 3, V 4, V 5} ∪ (fun p : ℝ × ℝ => !₂[p.1, p.2, H]) '' {V 0, V 1, V 2, V 3, V 4, V 5})""")
+d("""/-- the hexagons of the second family (`B + C + E = 2π`, `AB = DE`, `CD = EF`) in normal form: the glide reflection `(x, y) ↦ (x + p, -y)` takes `A, B` to `D, E`, the half-turns about `(0, q/2)` and `(0, -q/2)` exchange `A, F` and `B, C` -/
+def hex2Pts (a1 a2 b1 b2 p q : ℝ) : Fin 6 → ℝ × ℝ := ![(a1, a2), (b1, b2), (-b1, -q - b2), (a1 + p, -a2), (b1 + p, -b2), (-a1, q - a2)]""")
+d("""/-- the hexagons of the third family (`B = D = F = 2π/3`, `AB = BC`, `CD = DE`, `EF = FA`) in the triangular frame, `B, D, F = (0, 0), (1, 0), (0, 1)`: `C`, `E` are the images of `A` under the turns by a third about `B` and `F` -/
+def hex3Pts (a1 a2 : ℝ) : Fin 6 → ℝ × ℝ := ![(a1, a2), (0, 0), (a2, -a1 - a2), (1, 0), (1 - a1 - a2, a1 + 1), (0, 1)]""")
+d("""/-- the reflection of the plane in the line through `(x0, y0)` with unit direction `(cx, sx)` -/
+def lineRefl (cx sx x0 y0 : ℝ) (P : ℝ × ℝ) : ℝ × ℝ := (x0 + (cx ^ 2 - sx ^ 2) * (P.1 - x0) + 2 * cx * sx * (P.2 - y0), y0 + 2 * cx * sx * (P.1 - x0) - (cx ^ 2 - sx ^ 2) * (P.2 - y0))""")
+d(f"""/-- 8-XXII: Part III's 7-XXVIII piece (pinwheel parameter `f`, height `2 H1`) joined to the mirrored piece of height `2 H2`, in the triangular frame -/
+def join22Fam (f H1 H2 : ℝ) : Set Space := convexHull ℝ {famlit('j22fPts', 'P4Join22FamP1.lean')}""")
+d(f"""/-- 8-XXII-1: the same with a prism of height `d` over the quadrilateral between -/
+def join22iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {famlit('j22ifPts', 'P4Join22iFamP1.lean')}""")
+d(f"""/-- 8-XXIII: Part III's 7-XXIX piece (pinwheel parameter `f`, height `2 H1`) joined to the mirrored piece of height `2 H2`, in the triangular frame -/
+def join23Fam (f H1 H2 : ℝ) : Set Space := convexHull ℝ {famlit('j23fPts', 'P4Join23FamP1.lean')}""")
+d(f"""/-- 8-XXIII-1: the same with a prism of height `d` over the quadrilateral between -/
+def join23iFam (f H1 H2 d : ℝ) : Set Space := convexHull ℝ {famlit('j23ifPts', 'P4Join23iFamP1.lean')}""")
 # the pieces
 m3 = re.search(r'def goldberg8IIs \(t r : ℝ\) : Set Space := p8IIsPrism ∩ (\{z \| .*?\})\n', hp).group(1)
 m4 = re.search(r'hexF \'\' \(p8IIIPrism ∩ (\{z \| .*?\})\)\n', hp).group(1)
 P = [
- ('goldberg8I', '', 'p8IPrism', "8-I (one member): the right prism over a hexagon of the first family, not centrally symmetric"),
- ('goldberg8II', '', 'p8IIPrism', "8-II (one member): the right prism over a hexagon of the second family only"),
- ('goldberg8III', '', "hexMap '' p8IIIPrism", "8-III (one member): the right prism over a symmetric hexagon of the third family"),
+ ('goldberg8I', '', 'p8IPrism', "8-I (one member, for the face data; every member: `hexGableFam`): the right prism over a hexagon of the first family, not centrally symmetric"),
+ ('goldberg8II', '', 'p8IIPrism', "8-II (one member, for the face data; every member: `hexPrism (hex2Pts ..)`): the right prism over a hexagon of the second family only"),
+ ('goldberg8III', '', "hexMap '' p8IIIPrism", "8-III (one member, for the face data; every member: `hexPrism (hex3Pts ..)`): the right prism over a symmetric hexagon of the third family"),
  ('goldberg8I1', '', "hexMap '' p8I1Prism", "8-I-1 (one member): the segment of the column over the regular hexagon between planes P_0 and P_1 of Goldberg's Fig. 1"),
  ('goldberg8I2', '', "hexMap '' p8I2Prism", "8-I-2 (one member): the segment between P_0 and P_2"),
  ('goldberg8I1fam', ' (c t : ℝ)', ' '.join(re.search(r"def goldberg8I1fam \(c t : ℝ\) : Set Space := (convexHull ℝ \{.*?\})\n", src('P4ColFamily.lean'), re.S).group(1).split()),
   "8-I-1 for every rise 2c and tilt ct: the column over the regular hexagon of unit circumradius between z = c t u_0 . (x, y) and z = 2 c + c t u_1 . (x, y), u_k turning by 60 degrees"),
  ('goldberg8I2fam', ' (c t : ℝ)', ' '.join(re.search(r"def goldberg8I2fam \(c t : ℝ\) : Set Space := (convexHull ℝ \{.*?\})\n", src('P4ColFamily.lean'), re.S).group(1).split()),
   "8-I-2 for every rise 4c and tilt ct: the segment between z = c t u_0 . (x, y) and z = 4 c + c t u_2 . (x, y)"),
- ('goldberg8XXII', '', "hexMap '' p8XXIIPrism", "8-XXII (one member): the join of two 7-XXVIII pieces of different heights"),
- ('goldberg8XXIII', '', "hexMap '' p8XXIIIPrism", "8-XXIII (one member): the join of two 7-XXIX pieces of different heights"),
- ('goldberg8XXII1', '', "hexMap '' p8XXIIiPrism", "8-XXII-1 (one member): 8-XXII with a prism over the quadrilateral inserted"),
- ('goldberg8XXIII1', '', "hexMap '' p8XXIIIiPrism", "8-XXIII-1 (one member): 8-XXIII with a prism over the quadrilateral inserted"),
- ('goldberg8IIs', ' (t r : ℝ)', f'p8IIsPrism ∩ {m3}', "8-II-s and 8-II-s-0: halves of a symmetric member of 8-II by planes through its 2-fold axis"),
+ ('goldberg8XXII', '', "hexMap '' p8XXIIPrism", "8-XXII (one member, for the face data; every member: `join22Fam`): the join of two 7-XXVIII pieces of different heights"),
+ ('goldberg8XXIII', '', "hexMap '' p8XXIIIPrism", "8-XXIII (one member, for the face data; every member: `join23Fam`): the join of two 7-XXIX pieces of different heights"),
+ ('goldberg8XXII1', '', "hexMap '' p8XXIIiPrism", "8-XXII-1 (one member, for the face data; every member: `join22iFam`): 8-XXII with a prism over the quadrilateral inserted"),
+ ('goldberg8XXIII1', '', "hexMap '' p8XXIIIiPrism", "8-XXIII-1 (one member, for the face data; every member: `join23iFam`): 8-XXIII with a prism over the quadrilateral inserted"),
+ ('goldberg8IIs', ' (t r : ℝ)', f'p8IIsPrism ∩ {m3}', "8-II-s and 8-II-s-0: halves of a symmetric member of 8-II by planes through its 2-fold axis (every member: `goldberg8IIsfam_fillsSpace`)"),
+ ('goldberg8Is', ' (p q e1 e2 n₀ n₁ n₂ d : ℝ)', 'hexGableFam p q e1 e2 ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}', "8-I-s and 8-I-s-0: the part of a prism of 8-I on one side of a plane (the theorems take the hexagons with a line of symmetry and the planes through the 2-fold axis)"),
  ('goldberg8IIIs', ' (t r : ℝ)', f"hexMap '' (p8IIIPrism ∩ {m4})", "8-III-s and 8-III-s-0: halves of 8-III by planes through its 2-fold axis"),
  ('goldberg8IV', ' (w b c L dx n₀ n₁ n₂ d : ℝ)', 'hexQ w b c L dx ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}', "8-IV: central halves of the prism over a centrally symmetric hexagon with a mirror line"),
  ('goldberg8V', ' (lam : ℝ)', "stretch111 lam '' bipyramid", "8-V: the square bipyramid stretched along its 3-fold axis"),
@@ -203,12 +225,14 @@ P = [
  ('goldberg7XXXVI', '', 'cell16Quarter ∩ wXXXVIcone', "7-XXXVI: a third of the nine-faced quarter of 16-I"),
 ]
 for n, args, b, doc in P:
-    d(f'/-- **{doc}** -/\ndef {n}{args} : Set Space :=\n  {b}')
+    d(f'/-- **{doc}** -/\ndef {n}{args} : Set Space := {b}')
 import json as _json
 _fs = _json.load(open('scripts/facedata_summary.json')) if os.path.exists('scripts/facedata_summary.json') else {}
 _fmt = lambda L: '[' + ', '.join(f'({a}, {b})' for a, b in L) + ']'
 import collections as _co
 FDS = _co.defaultdict(lambda: '0 0 0 [] []', {k: f'{v[1]} {v[2]} {v[3]} {_fmt(v[4])} {_fmt(v[5])}' for k, v in _fs.items()})
+_J = "have h := _root_.GoldbergRevisited.{0} {1} ha hk\n  rw [hexF_image, dE_fun] at h\n  exact h"
+_H = "have h0 : a * (b * c - 0 * 0) ≠ 0 := by rw [mul_zero, sub_zero, ← mul_assoc]; exact h\n  have h' := _root_.GoldbergRevisited.{0} h0\n  rw [show (⇑(gE h0) : Space → Space) = yzMap a b 0 0 c from funext fun z => gE_apply h0 z] at h'\n  exact h'"
 T = [  # (name, binders, conclusion, proof)
  ('goldberg8I_fillsSpace', '', 'FillsSpace goldberg8I', 'exact _root_.GoldbergRevisited.goldberg8I_fillsSpace'),
  ('goldberg8II_fillsSpace', '', 'FillsSpace goldberg8II', 'exact _root_.GoldbergRevisited.goldberg8II_fillsSpace'),
@@ -276,6 +300,17 @@ T = [  # (name, binders, conclusion, proof)
  ('goldberg8XXfam_image', ' (c L : ℝ) (hc1 : 1 < c) (hc2 : c < 2) (hL : 0 < L) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (trap12VFam c L ∩ {z | inner ℝ (!₂[1, 0, 0] : Space) z ≤ 0}))", "have h := _root_.GoldbergRevisited.trfHalf_image c L hc1 hc2 hL ha hk\n  rw [dE_fun] at h\n  exact h"),
  ('goldberg8XXIfam_image', ' (f H1 H2 : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hH1 : 0 < H1) (hH2 : 0 < H2) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' join21Fam f H1 H2)", "have h := _root_.GoldbergRevisited.jnf_image f H1 H2 hf0 hf1 hH1 hH2 ha hk\n  rw [show ((LinearEquiv.refl ℝ Space : Space ≃ₗ[ℝ] Space) : Space → Space) = id from rfl, Set.image_id] at h\n  rw [dE_fun] at h\n  exact h"),
  ('goldberg8XXI1fam_image', ' (f H1 H2 d : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hH1 : 0 < H1) (hH2 : 0 < H2) (hd : 0 < d) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' join21iFam f H1 H2 d)", "have h := _root_.GoldbergRevisited.jnif_image f H1 H2 d hf0 hf1 hH1 hH2 hd ha hk\n  rw [show ((LinearEquiv.refl ℝ Space : Space ≃ₗ[ℝ] Space) : Space → Space) = id from rfl, Set.image_id] at h\n  rw [dE_fun] at h\n  exact h"),
+ ('goldberg8Ifam_image', ' (p q e1 e2 : ℝ) (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) (hq1 : q < 1) (he1 : 0 < e1) (he2 : 0 < e2) (A : Space ≃L[ℝ] Space)', "FillsSpace (A '' hexGableFam p q e1 e2)", 'exact _root_.GoldbergRevisited.goldberg8Ifam_image p q e1 e2 hp0 hp1 hq0 hq1 he1 he2 A'),
+ ('goldberg8Is_image', ' (p e t r : ℝ) (hp0 : 0 < p) (hp1 : p < 1) (he : 0 < e) (hn : ¬ (t = 0 ∧ r = 0)) {a b c : ℝ} (h : a * b * c ≠ 0)', "FillsSpace (yzMap a b 0 0 c '' goldberg8Is p p e e 0 t r ((t + r) / 2))", _H.format('hexGableHalfA p e t r hp0 hp1 he hn')),
+ ('goldberg8Is_image2', ' (e1 e2 t r : ℝ) (he1 : 0 < e1) (he2 : 0 < e2) (hn : ¬ (t = 0 ∧ r = 0)) {a b c : ℝ} (h : a * b * c ≠ 0)', "FillsSpace (yzMap a b 0 0 c '' goldberg8Is (1 / 2) (1 / 2) e1 e2 t 0 r ((t + r) / 2))", _H.format('hexGableHalfB e1 e2 t r he1 he2 hn')),
+ ('goldberg8IIfam_fillsSpace', ' (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q))', 'FillsSpace (hexPrism (hex2Pts a1 a2 b1 b2 p q) H)', 'exact _root_.GoldbergRevisited.goldberg8IIfam_fillsSpace a1 a2 b1 b2 p q H hH hc'),
+ ('goldberg8IIsfam_fillsSpace', ' (a1 a2 b1 b2 p q H : ℝ) (hH : 0 < H) (hc : ConvexPos6 (hex2Pts a1 a2 b1 b2 p q)) {cx sx : ℝ} (x0 y0 : ℝ) (hu : cx ^ 2 + sx ^ 2 = 1) (hsym : ∀ i, ∃ j, lineRefl cx sx x0 y0 (hex2Pts a1 a2 b1 b2 p q i) = hex2Pts a1 a2 b1 b2 p q j) (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0))', 'FillsSpace (hexPrism (hex2Pts a1 a2 b1 b2 p q) H ∩ {z | inner ℝ (!₂[-sx * t, cx * t, r] : Space) z ≤ (cx * y0 - sx * x0) * t + r * H / 2})', 'exact _root_.GoldbergRevisited.goldberg8IIsfam_fillsSpace a1 a2 b1 b2 p q H hH hc x0 y0 hu hsym t r hn'),
+ ('goldberg8IIIfam_image', ' (a1 a2 : ℝ) (hc : ConvexPos6 (hex3Pts a1 a2)) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (hexMap '' hexPrism (hex3Pts a1 a2) 1))", _J.format('goldberg8IIIfam_image', 'a1 a2 hc')),
+ ('goldberg8IIIsfam_image', ' (s : ℝ) (hc : ConvexPos6 (hex3Pts (1 - 2 * s) s)) (t r : ℝ) (hn : ¬ (t = 0 ∧ r = 0)) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (hexMap '' (hexPrism (hex3Pts (1 - 2 * s) s) 1 ∩ {z | inner ℝ (!₂[t, 2 * t, r] : Space) z ≤ t + r / 2})))", _J.format('goldberg8IIIsfam_image', 's hc t r hn')),
+ ('goldberg8XXIIfam_image', ' (f H1 H2 : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hH1 : 0 < H1) (hH2 : 0 < H2) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (hexMap '' join22Fam f H1 H2))", _J.format('j22f_image', 'f H1 H2 hf0 hf1 hH1 hH2')),
+ ('goldberg8XXII1fam_image', ' (f H1 H2 d : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hH1 : 0 < H1) (hH2 : 0 < H2) (hd : 0 < d) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (hexMap '' join22iFam f H1 H2 d))", _J.format('j22if_image', 'f H1 H2 d hf0 hf1 hH1 hH2 hd')),
+ ('goldberg8XXIIIfam_image', ' (f H1 H2 : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hH1 : 0 < H1) (hH2 : 0 < H2) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (hexMap '' join23Fam f H1 H2))", _J.format('j23f_image', 'f H1 H2 hf0 hf1 hH1 hH2')),
+ ('goldberg8XXIII1fam_image', ' (f H1 H2 d : ℝ) (hf0 : 0 < f) (hf1 : f < 1 / 2) (hH1 : 0 < H1) (hH2 : 0 < H2) (hd : 0 < d) {a k : ℝ} (ha : a ≠ 0) (hk : k ≠ 0)', "FillsSpace (diagMap a k '' (hexMap '' join23iFam f H1 H2 d))", _J.format('j23if_image', 'f H1 H2 d hf0 hf1 hH1 hH2 hd')),
  ('goldberg8I_faces', '', 'FaceData goldberg8I ' + FDS['p8IPrism'], "exact _root_.GoldbergRevisited.fd_p8IPrism"),
  ('goldberg8II_faces', '', 'FaceData goldberg8II ' + FDS['p8IIPrism'], "exact _root_.GoldbergRevisited.fd_p8IIPrism"),
  ('goldberg8III_faces', '', 'FaceData goldberg8III ' + FDS['p8IIIPrism'], "have h := faceData_image (_root_.GoldbergRevisited.fd_p8IIIPrism) hexF.toContinuousLinearEquiv\n  simp only [LinearEquiv.coe_toContinuousLinearEquiv'] at h\n  rw [hexF_image] at h\n  exact h"),
