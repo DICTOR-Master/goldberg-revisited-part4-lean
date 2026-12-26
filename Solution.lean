@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import GoldbergRevisited.Statement4
 public import GoldbergRevisited.P4Entry
+public import GoldbergRevisited.P4XXX
 public import GoldbergRevisited.P4FaceData
 public import GoldbergRevisited.P4ColFamily
 public import GoldbergRevisited.P4BeeFam
@@ -252,6 +253,9 @@ theorem goldberg8XXVII0_fillsSpace {f H h : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 
 
 theorem goldberg8XXVIII_fillsSpace {H : ℝ} (hH : 0 < H) (k : ℝ) : FillsSpace (goldberg8XXVIII H k) := by
   exact _root_.GoldbergRevisited.goldberg8XXVIII_fillsSpace hH k
+
+theorem goldberg8XXX_fillsSpace (L : ℝ) (hL : 0 < L) : FillsSpace (goldberg8XXX L) := by
+  exact _root_.GoldbergRevisited.goldberg8XXX_fillsSpace L hL
 
 theorem goldberg8XXXI_fillsSpace : FillsSpace goldberg8XXXI := by
   exact _root_.GoldbergRevisited.goldberg8XXXI_fillsSpace

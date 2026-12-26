@@ -1,7 +1,7 @@
 # Goldberg's Space-Filling Octahedra in Lean
 
 A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's Part IV paper**, *Goldberg's Space-Fillers Revisited: Knowns
-and Unknowns. Part IV: The Octahedra* (draft, 24 December 2026), for the forty-nine rebuilt symbols.
+and Unknowns. Part IV: The Octahedra* (draft, 24 December 2026), for the fifty rebuilt symbols.
 
 **Known, new, and the question answered.** Michael Goldberg tabulated the known convex space-filling octahedra in *On
 the space-filling octahedra* (Geom. Dedicata 10 (1981) 323–335): fifty-one symbols, 8-I to 8-XXXVI with their variants,
@@ -9,7 +9,7 @@ each a prism over a plane-filling hexagon (Reinhardt, Kershner) or a slice, half
 fills space. New: a machine-checked proof that **every rebuilt symbol fills space**, under the strict definition of
 Parts I to III (compact convex body with non-empty interior, countably many isometric copies, cover, pairwise disjoint
 interiors, locally finite). Question answered: does every octahedron of Goldberg's table that can be rebuilt fill
-space? Yes, for the forty-nine rebuilt symbols, as stated; 8-XXX and 8-XXXVI are open (not found).
+space? Yes, for the fifty rebuilt symbols, as stated; 8-XXXVI is open (not found).
 
 This entry extends DICTO's Part I to Part III entries: their definitions and library are carried over unchanged; the
 Part I and II definitions open the definitions block of `Challenge.lean`, the Part IV definitions follow in the
@@ -73,6 +73,7 @@ section `automation`.
 - `goldberg8XXVII_fillsSpace`: 8-XXVII, as rebuilt (one member: the construction has no free parameter in the paper).
 - `goldberg8XXVII0_fillsSpace`: 8-XXVII-0: every hexagonal cut of 7-XXIX.
 - `goldberg8XXVIII_fillsSpace`: 8-XXVIII: every half of the symmetric pentagonal prism of every height through its 2-fold axis.
+- `goldberg8XXX_fillsSpace`: 8-XXX, rebuilt from Goldberg's drawing (p. 334; his text gives no construction): the member z9 = -3/4 read from the drawing, for every length L of the hexagonal column; the piece, its mirror image and both turned upside down and moved by L/2 fill the column, four copies per length L, so it is a quarter of the hexagonal prism of length L by volume (four copies cannot fill one prism with flat ends).
 - `goldberg8XXXI_fillsSpace`: 8-XXXI, as rebuilt (one member: the construction has no free parameter in the paper).
 - `goldberg8XXXII_fillsSpace`: 8-XXXII, as rebuilt (one member: the construction has no free parameter in the paper).
 - `goldberg8XXXIII_fillsSpace`: 8-XXXIII, as rebuilt (one member: the construction has no free parameter in the paper).

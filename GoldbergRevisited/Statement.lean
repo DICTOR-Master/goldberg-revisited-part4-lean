@@ -834,6 +834,13 @@ def goldberg8XXVII0 (f H h : ℝ) : Set Space := pin3H f H ∩ hexT h
 /-- **8-XXVIII: halves of the symmetric pentagonal prism through its 2-fold axis** -/
 def goldberg8XXVIII (H k : ℝ) : Set Space := pent7II H ∩ {z | inner ℝ (!₂[k, -k, 1] : Space) z ≤ H / 2 - 5 / 8 * k}
 
+/-- **8-XXX: a quarter of the regular hexagonal prism by volume**, rebuilt from Goldberg's drawing: hexagon of
+side 1 with a vertex up, axis `x`, the member `z₉ = -3/4` read from the drawing, length `L` of the column -/
+def goldberg8XXX (L : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, -1], !₂[L, 0, -1], !₂[0, 0, -3 / 4], !₂[L, 0, -3 / 4], !₂[0, √3 / 4, -3 / 4],
+    !₂[L, √3 / 4, -3 / 4], !₂[L / 12, √3 / 2, -1 / 2], !₂[11 * L / 12, √3 / 2, -1 / 2], !₂[5 * L / 12, √3 / 2, 1 / 2],
+    !₂[7 * L / 12, √3 / 2, 1 / 2], !₂[L / 2, 0, 3 / 4], !₂[L / 2, √3 / 4, 3 / 4]}
+
 /-- **8-XXXI** -/
 def goldberg8XXXI : Set Space := truncOct ∩ p4XXXIcone
 
