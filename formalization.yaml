@@ -7,17 +7,22 @@ project:
   description: >-
     Michael Goldberg's table of the known convex space-filling octahedra
     (1981) lists fifty-one symbols, 8-I to 8-XXXVI with their variants.
-    Forty-nine are rebuilt exactly; for each the rebuilt solid fills
+    Fifty are rebuilt exactly, forty-nine from his text and 8-XXX from
+    his drawing; for each the rebuilt solid fills
     Euclidean 3-space in the strict sense of Parts I to III: it is a compact
     convex body with non-empty interior, and countably many isometric copies
     cover space, have pairwise disjoint interiors and are locally finite.
     Every symbol whose construction has free parameters is proved for every
-    member: 8-I for right and inclined prisms, 8-II for right prisms and
-    for those leaning along or across the glide axis, 8-III for right
-    prisms; the symbols without a free parameter are proved as rebuilt.
-    The definitions and library of DICTO's Part I to Part III entries are
-    carried over unchanged. This formalises Theorem 1 of DICTO's Part IV
-    paper (draft, 24 December 2026), except 8-XXXVI, which is open.
+    member in the hypotheses of its theorem: 8-I for right and inclined
+    prisms, 8-II for right prisms and for those leaning along or across
+    the glide axis, 8-III for right prisms, 8-XXX for every length at the
+    one depth read from the drawing; the symbols without a free parameter
+    are proved as rebuilt. The definitions of DICTO's Part I to Part III
+    entries are carried over word for word, and their library with
+    statements and proofs unchanged. This formalises Theorem 1 of DICTO's
+    Part IV paper (paper #139, Version 1, 27 December 2026, DICTO DOI
+    10.5281/zenodo.25677902) with the exceptions listed under sources;
+    8-XXXVI is open.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -29,15 +34,16 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part IV: The Octahedra (draft, 24 December 2026; Theorem 1)"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part IV: The Octahedra (paper #139, Version 1, 27 December 2026; Theorem 1)"
     authors:
       - "DICTO"
+    id: "doi:10.5281/zenodo.25677902"
     type: "paper"
-    location: "draft, not yet published"
+    location: "https://doi.org/10.5281/zenodo.25677902"
     relationship: "formalizes"
     note: >-
       Theorem 1 for the fifty rebuilt symbols, as stated in the
-      theorems below. Not formalised: the inclined prisms over the third hexagon family (only the maps diag(a, a, c) and the turns about the axis commute with a turn by a third, so a shear of the tiling of a right prism turns its motions into maps that are not isometries, and the section across the lateral edges is in general not a hexagon of the same family: no tiling is known to us), and over the second family when the prism leans neither along nor across the glide axis (the same holds for its glide reflections); the halves of inclined prisms other than 8-IV; 8-XXX for the depths z9 other than -3/4 (the two-parameter family of the drawing: exact checks in Python, Section 6 of the paper) and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces cut by a free plane (8-I-s, 8-II-s, 8-III-s and their -0 forms, 8-IV, 8-VII-1 to 8-VII-3, 8-XXVIII, 8-XXIX): the corner list and the kinds of the faces change with the plane, so such a family has no one face-vertex formula; the paper's numbers for them are exact computations at the stated members (Section 4), not Lean (every other symbol has its faces in `goldbergFam_faces`, `goldbergCut_faces` or a `_faces` theorem); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); that the normal forms are complete (every hexagon of the first family is an affine image of the gabled square; every hexagon of the second family is congruent to a `hex2Pts` and every one of the third similar to a `hex3Pts`; the positions a line of symmetry can take): short arguments by hand, given with the theorems, not Lean statements; whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
+      theorems below. Not formalised: the inclined prisms over the third hexagon family (only the maps diag(a, a, c) and the turns about the axis commute with a turn by a third, so a shear of the tiling of a right prism turns its motions into maps that are not isometries, and the section across the lateral edges is in general not a hexagon of the same family: no tiling is known to us), and over the second family when the prism leans neither along nor across the glide axis (the same holds for its glide reflections); the halves of inclined prisms other than 8-IV; 8-XXX for the depths z9 other than -3/4 (the two-parameter family of the drawing: exact checks in Python, Section 6 of the paper) and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces cut by a free plane (8-I-s, 8-II-s, 8-III-s and their -0 forms, 8-IV, 8-VII-1 to 8-VII-3, 8-XXVIII, 8-XXIX): the corner list and the kinds of the faces change with the plane, so such a family has no one face-vertex formula; the paper's numbers for them are exact computations at the stated members (Section 4), not Lean; the faces, edges and formula of 8-XXX (twelve corners, 18 edges, 3113-(12)) and that it has a quarter of the volume of the hexagonal prism (exact Python checks, Section 4.11 of the paper), and the faces of the members of 8-XXVII-0 off the curve h (2 - 3f) = H (every other symbol has its faces in `goldbergFam_faces`, `goldbergCut_faces` or a `_faces` theorem); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); that the normal forms are complete (every hexagon of the first family is an affine image of the gabled square; every hexagon of the second family is congruent to a `hex2Pts` and every one of the third similar to a `hex3Pts`; the positions a line of symmetry can take): short arguments by hand, given with the theorems, not Lean statements; whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "On the space-filling octahedra"
@@ -75,19 +81,19 @@ sources:
 related_formalizations:
   - id: "PALOMAR-2026-12-06-000062"
     relationship: "other"
-    note: "DICTO's Part I entry (goldberg-revisited-lean). Shared: the definitions Space, IsTiling, FillsSpace and the Part I and II definitions, carried unchanged in the same definitions block. New here: the definitions of the namespace Octahedra and all 96 theorems; no theorem of that entry is restated."
+    note: "DICTO's Part I entry (goldberg-revisited-lean). Shared: the definitions Space, IsTiling, FillsSpace and the Part I and II definitions, carried unchanged in the same definitions block. New here: the definitions of the namespace Octahedra and all 97 theorems; no theorem of that entry is restated."
   - id: "PALOMAR-2026-12-12-000015"
     relationship: "other"
-    note: "DICTO's Part II entry (goldberg-revisited-part2-lean). Shared: the Part II definitions of the same definitions block and the library. New here: the namespace Octahedra and all 96 theorems; no theorem of that entry is restated."
+    note: "DICTO's Part II entry (goldberg-revisited-part2-lean). Shared: the Part II definitions of the same definitions block and the library. New here: the namespace Octahedra and all 97 theorems; no theorem of that entry is restated."
   - id: "PALOMAR-2026-12-19-000331"
     relationship: "other"
-    note: "DICTO's Part III entry (goldberg-revisited-part3-lean). Shared: the library, with the Part III parents (the pinwheel pieces, the capped prisms, the pentagonal and hexagonal prisms) from which several octahedra are cut. New here: the namespace Octahedra and all 96 theorems; no theorem of that entry is restated."
+    note: "DICTO's Part III entry (goldberg-revisited-part3-lean). Shared: the library, with the Part III parents (the pinwheel pieces, the capped prisms, the pentagonal and hexagonal prisms) from which several octahedra are cut. New here: the namespace Octahedra and all 97 theorems; no theorem of that entry is restated."
 
 status:
   scope: >-
     Formalised: FillsSpace for every rebuilt symbol of Goldberg's 1981
-    table, as stated (goldberg8I_fillsSpace, goldberg8II_fillsSpace, goldberg8III_fillsSpace, goldberg8I1_fillsSpace, goldberg8I2_fillsSpace, goldberg8I1fam_fillsSpace, goldberg8I2fam_fillsSpace, goldberg8XXII_fillsSpace, goldberg8XXIII_fillsSpace, goldberg8XXII1_fillsSpace, goldberg8XXIII1_fillsSpace, goldberg8IIs_fillsSpace, goldberg8IIIs_fillsSpace, goldberg8IV_fillsSpace, goldberg8V_fillsSpace, goldberg8XXIX_fillsSpace, goldberg8VI0_fillsSpace, goldberg8VI0_image, goldberg8VII1_fillsSpace, goldberg8VII2_fillsSpace, goldberg8VII3_fillsSpace, goldberg8VIII_fillsSpace, goldberg8VIII_image, goldberg8IX_fillsSpace, goldberg8IXa_fillsSpace, goldberg8IXa_image, goldberg8X_fillsSpace, goldberg8XI_fillsSpace, goldberg8XII_fillsSpace, goldberg8XIII_fillsSpace, goldberg13III_fillsSpace, goldberg13III_image, goldberg8XIV_fillsSpace, goldberg8XIV_image, goldberg8XV_fillsSpace, goldberg8XVI_fillsSpace, goldberg8XVII_fillsSpace, goldberg8XVIII_fillsSpace, goldberg8XIX_fillsSpace, goldberg8XX_fillsSpace, goldberg8XX_image, goldberg8XXI_fillsSpace, goldberg8XXI_image, goldberg8XXI1_fillsSpace, goldberg8XXI1_image, goldberg8XXIV_fillsSpace, goldberg8XXV_fillsSpace, goldberg8XXVI_fillsSpace, goldberg8XXVII_fillsSpace, goldberg8XXVII0_fillsSpace, goldberg8XXVIII_fillsSpace, goldberg8XXX_fillsSpace, goldberg8XXXI_fillsSpace, goldberg8XXXII_fillsSpace, goldberg8XXXIII_fillsSpace, goldberg8XXXIV_fillsSpace, goldberg8XXXV_fillsSpace, goldberg7XXXVI_fillsSpace, goldberg8VIfam_image, goldberg8VI0fam_image, goldberg8VIIIfam_fillsSpace, goldberg8IXfam_image, goldberg13IIIfam_image, goldberg8XIVfam_image, goldberg8XXfam_image, goldberg8XXIfam_image, goldberg8XXI1fam_image, goldberg8Ifam_image, goldberg8Is_image, goldberg8Is_image2, goldberg8IIfam_fillsSpace, goldberg8IIfam_imageX, goldberg8IIfam_imageY, goldberg8IIsfam_fillsSpace, goldberg8IIIfam_image, goldberg8IIIsfam_image, goldberg8XXIIfam_image, goldberg8XXII1fam_image, goldberg8XXIIIfam_image, goldberg8XXIII1fam_image, goldberg8I_faces, goldberg8II_faces, goldberg8III_faces, goldberg8I1_faces, goldberg8I2_faces, goldberg8VI_faces, goldberg8VI0_faces, goldberg8XXI_faces, goldberg8XXI1_faces, goldberg8XXII_faces, goldberg8XXIII_faces, goldberg8XXII1_faces, goldberg8XXIII1_faces, goldberg8V_faces, goldberg8VI0_image_faces, goldbergCut_faces, goldbergFam_faces; namespace GoldbergRevisited.Octahedra).
-    Not formalised: the inclined prisms over the third hexagon family (only the maps diag(a, a, c) and the turns about the axis commute with a turn by a third, so a shear of the tiling of a right prism turns its motions into maps that are not isometries, and the section across the lateral edges is in general not a hexagon of the same family: no tiling is known to us), and over the second family when the prism leans neither along nor across the glide axis (the same holds for its glide reflections); the halves of inclined prisms other than 8-IV; 8-XXX for the depths z9 other than -3/4 (the two-parameter family of the drawing: exact checks in Python, Section 6 of the paper) and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces cut by a free plane (8-I-s, 8-II-s, 8-III-s and their -0 forms, 8-IV, 8-VII-1 to 8-VII-3, 8-XXVIII, 8-XXIX): the corner list and the kinds of the faces change with the plane, so such a family has no one face-vertex formula; the paper's numbers for them are exact computations at the stated members (Section 4), not Lean (every other symbol has its faces in `goldbergFam_faces`, `goldbergCut_faces` or a `_faces` theorem); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); that the normal forms are complete (every hexagon of the first family is an affine image of the gabled square; every hexagon of the second family is congruent to a `hex2Pts` and every one of the third similar to a `hex3Pts`; the positions a line of symmetry can take): short arguments by hand, given with the theorems, not Lean statements; whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
+    table, and the face data of the `_faces` theorems, as stated (goldberg8I_fillsSpace, goldberg8II_fillsSpace, goldberg8III_fillsSpace, goldberg8I1_fillsSpace, goldberg8I2_fillsSpace, goldberg8I1fam_fillsSpace, goldberg8I2fam_fillsSpace, goldberg8XXII_fillsSpace, goldberg8XXIII_fillsSpace, goldberg8XXII1_fillsSpace, goldberg8XXIII1_fillsSpace, goldberg8IIs_fillsSpace, goldberg8IIIs_fillsSpace, goldberg8IV_fillsSpace, goldberg8V_fillsSpace, goldberg8XXIX_fillsSpace, goldberg8VI0_fillsSpace, goldberg8VI0_image, goldberg8VII1_fillsSpace, goldberg8VII2_fillsSpace, goldberg8VII3_fillsSpace, goldberg8VIII_fillsSpace, goldberg8VIII_image, goldberg8IX_fillsSpace, goldberg8IXa_fillsSpace, goldberg8IXa_image, goldberg8X_fillsSpace, goldberg8XI_fillsSpace, goldberg8XII_fillsSpace, goldberg8XIII_fillsSpace, goldberg13III_fillsSpace, goldberg13III_image, goldberg8XIV_fillsSpace, goldberg8XIV_image, goldberg8XV_fillsSpace, goldberg8XVI_fillsSpace, goldberg8XVII_fillsSpace, goldberg8XVIII_fillsSpace, goldberg8XIX_fillsSpace, goldberg8XX_fillsSpace, goldberg8XX_image, goldberg8XXI_fillsSpace, goldberg8XXI_image, goldberg8XXI1_fillsSpace, goldberg8XXI1_image, goldberg8XXIV_fillsSpace, goldberg8XXV_fillsSpace, goldberg8XXVI_fillsSpace, goldberg8XXVII_fillsSpace, goldberg8XXVII0_fillsSpace, goldberg8XXVIII_fillsSpace, goldberg8XXX_fillsSpace, goldberg8XXXI_fillsSpace, goldberg8XXXII_fillsSpace, goldberg8XXXIII_fillsSpace, goldberg8XXXIV_fillsSpace, goldberg8XXXV_fillsSpace, goldberg7XXXVI_fillsSpace, goldberg8VIfam_image, goldberg8VI0fam_image, goldberg8VIIIfam_fillsSpace, goldberg8IXfam_image, goldberg13IIIfam_image, goldberg8XIVfam_image, goldberg8XXfam_image, goldberg8XXIfam_image, goldberg8XXI1fam_image, goldberg8Ifam_image, goldberg8Is_image, goldberg8Is_image2, goldberg8IIfam_fillsSpace, goldberg8IIfam_imageX, goldberg8IIfam_imageY, goldberg8IIsfam_fillsSpace, goldberg8IIIfam_image, goldberg8IIIsfam_image, goldberg8XXIIfam_image, goldberg8XXII1fam_image, goldberg8XXIIIfam_image, goldberg8XXIII1fam_image, goldberg8I_faces, goldberg8II_faces, goldberg8III_faces, goldberg8I1_faces, goldberg8I2_faces, goldberg8VI_faces, goldberg8VI0_faces, goldberg8XXI_faces, goldberg8XXI1_faces, goldberg8XXII_faces, goldberg8XXIII_faces, goldberg8XXII1_faces, goldberg8XXIII1_faces, goldberg8V_faces, goldberg8VI0_image_faces, goldbergCut_faces, goldbergFam_faces; namespace GoldbergRevisited.Octahedra).
+    Not formalised: the inclined prisms over the third hexagon family (only the maps diag(a, a, c) and the turns about the axis commute with a turn by a third, so a shear of the tiling of a right prism turns its motions into maps that are not isometries, and the section across the lateral edges is in general not a hexagon of the same family: no tiling is known to us), and over the second family when the prism leans neither along nor across the glide axis (the same holds for its glide reflections); the halves of inclined prisms other than 8-IV; 8-XXX for the depths z9 other than -3/4 (the two-parameter family of the drawing: exact checks in Python, Section 6 of the paper) and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces cut by a free plane (8-I-s, 8-II-s, 8-III-s and their -0 forms, 8-IV, 8-VII-1 to 8-VII-3, 8-XXVIII, 8-XXIX): the corner list and the kinds of the faces change with the plane, so such a family has no one face-vertex formula; the paper's numbers for them are exact computations at the stated members (Section 4), not Lean; the faces, edges and formula of 8-XXX (twelve corners, 18 edges, 3113-(12)) and that it has a quarter of the volume of the hexagonal prism (exact Python checks, Section 4.11 of the paper), and the faces of the members of 8-XXVII-0 off the curve h (2 - 3f) = H (every other symbol has its faces in `goldbergFam_faces`, `goldbergCut_faces` or a `_faces` theorem); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); that the normal forms are complete (every hexagon of the first family is an affine image of the gabled square; every hexagon of the second family is congruent to a `hex2Pts` and every one of the third similar to a `hex3Pts`; the positions a line of symmetry can take): short arguments by hand, given with the theorems, not Lean statements; whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -104,7 +110,7 @@ automation:
         the exact study data and checked in Lean; plain Mathlib tactics
         otherwise.
       cost:
-        wall_time: "17-24 December 2026"
+        wall_time: "17-26 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -141,7 +147,10 @@ fidelity:
     counter-clockwise); the paper states the families by angles and sides.
     (8) 8-I-s is stated for the hexagons of the first family with a line of
     symmetry, in the two positions the line can take; the centrally
-    symmetric ones are 8-IV.
+    symmetric ones are 8-IV. (9) 8-XXX is rebuilt from Goldberg's drawing
+    (his text gives no construction) and is stated at the one depth
+    z9 = -3/4 read from the drawing, for every length L > 0; the other
+    depths of the family are not covered.
 
 review:
   status: "self-assessed"
@@ -228,7 +237,7 @@ alignment:
       lean: "GoldbergRevisited.Octahedra.goldberg8V_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "8-V: the square bipyramid stretched by every lam > 0 along its 3-fold axis."
+      note: "8-V: the square bipyramid (corners (+-1, +-1, 0) and (0, 0, +-1)) stretched by every lam > 0 in the direction (1, 1, 1), the direction of the 3-fold axes of the cubic tiling the bipyramid comes from (the bipyramid itself has no 3-fold axis)."
     - source: "Part IV Theorem 1, 8-XXIX"
       lean: "GoldbergRevisited.Octahedra.goldberg8XXIX_fillsSpace"
       module: "Challenge"
@@ -388,12 +397,12 @@ alignment:
       lean: "GoldbergRevisited.Octahedra.goldberg8XXV_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "8-XXV: every slice of 7-XXVIII."
+      note: "8-XXV: every slice 0 < h <= H of 7-XXVIII, 0 <= f <= 1/2."
     - source: "Part IV Theorem 1, 8-XXVI"
       lean: "GoldbergRevisited.Octahedra.goldberg8XXVI_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "8-XXVI: every slice of 7-XXIX."
+      note: "8-XXVI: every slice 0 < h <= H of 7-XXIX, 0 <= f <= 1/2."
     - source: "Part IV Theorem 1, 8-XXVII"
       lean: "GoldbergRevisited.Octahedra.goldberg8XXVII_fillsSpace"
       module: "Challenge"
@@ -403,7 +412,7 @@ alignment:
       lean: "GoldbergRevisited.Octahedra.goldberg8XXVII0_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "8-XXVII-0: every hexagonal cut of 7-XXIX."
+      note: "8-XXVII-0: every hexagonal cut of 7-XXIX (by the regular hexagonal prism of inradius 1/2 and height 2h), 0 < h <= H, 0 <= f <= 1/2."
     - source: "Part IV Theorem 1, 8-XXVIII"
       lean: "GoldbergRevisited.Octahedra.goldberg8XXVIII_fillsSpace"
       module: "Challenge"
@@ -413,7 +422,7 @@ alignment:
       lean: "GoldbergRevisited.Octahedra.goldberg8XXX_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "8-XXX, rebuilt from Goldberg's drawing (p. 334; his text gives no construction): the member z9 = -3/4 read from the drawing, for every length L of the hexagonal column; the piece, its mirror image and both turned upside down and moved by L/2 fill the column, four copies per length L, so it is a quarter of the hexagonal prism of length L by volume (four copies cannot fill one prism with flat ends)."
+      note: "8-XXX, rebuilt from Goldberg's drawing (p. 334; his text gives no construction): the member z9 = -3/4 read from the drawing, for every length L > 0 of the hexagonal column. The compared statement is that this solid, the hull of twelve corners, fills space. The proof places the piece, its mirror image in y = 0, and both turned upside down (z -> -z) and moved by L/2 along the column, with the lattice (L, 0, 0), (0, sqrt 3, 0), (0, sqrt 3/2, 3/2): four copies per period. That the piece has a quarter of the volume of the hexagonal prism of length L follows from this count; it is not a Lean statement, and neither are its faces, edges and formula."
     - source: "Part IV Theorem 1, 8-XXXI"
       lean: "GoldbergRevisited.Octahedra.goldberg8XXXI_fillsSpace"
       module: "Challenge"
@@ -643,4 +652,4 @@ alignment:
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
   credits as listed under sources and as cited in the paper: Goldberg
-  (1974, 1978, 1979, 1981); Reinhardt; Kershner; Stein; Federico.
+  (1974, 1976, 1978, 1979, 1981, 1982); Reinhardt; Kershner; Stein; Federico.
