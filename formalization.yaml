@@ -18,8 +18,9 @@ project:
     the glide axis, 8-III for right prisms, 8-XXX for every length at the
     one depth read from the drawing; the symbols without a free parameter
     are proved as rebuilt. The definitions of DICTO's Part I to Part III
-    entries are carried over word for word, and their library with
-    statements and proofs unchanged. This formalises Theorem 1 of DICTO's
+    entries are carried over word for word, and their library with the
+    differences listed in the README (import lines, two lemma names, eight
+    certificate checks not split into parts). This formalises Theorem 1 of DICTO's
     Part IV paper (paper #139, Version 1, 27 December 2026, DICTO DOI
     10.5281/zenodo.25677902) with the exceptions listed under sources;
     8-XXXVI is open.
@@ -74,7 +75,7 @@ sources:
     type: "paper"
     location: "https://doi.org/10.5281/zenodo.25306905"
     relationship: "background"
-    note: "Part III and its library (with Parts I and II), used here unchanged; several parents of the octahedra are Part III pieces."
+    note: "Part III and its library (with Parts I and II), used here with the differences listed in the README (import lines, two lemma names, eight certificate checks not split into parts); several parents of the octahedra are Part III pieces."
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
 
@@ -87,7 +88,7 @@ related_formalizations:
     note: "DICTO's Part II entry (goldberg-revisited-part2-lean). Shared: the Part II definitions of the same definitions block and the library. New here: the namespace Octahedra and all 97 theorems; no theorem of that entry is restated."
   - id: "PALOMAR-2026-12-19-000331"
     relationship: "other"
-    note: "DICTO's Part III entry (goldberg-revisited-part3-lean). Shared: the library, with the Part III parents (the pinwheel pieces, the capped prisms, the pentagonal and hexagonal prisms) from which several octahedra are cut. New here: the namespace Octahedra and all 97 theorems; no theorem of that entry is restated."
+    note: "DICTO's Part III entry (goldberg-revisited-part3-lean). Shared: the library (carried over with the differences listed in the README), with the Part III parents (the pinwheel pieces, the capped prisms, the pentagonal and hexagonal prisms) from which several octahedra are cut. New here: the namespace Octahedra and all 97 theorems; no theorem of that entry is restated."
 
 status:
   scope: >-

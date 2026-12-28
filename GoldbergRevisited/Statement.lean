@@ -744,7 +744,7 @@ def goldberg8IIIs (t r : ℝ) : Set Space := hexMap '' (p8IIIPrism ∩ {z | inne
 /-- **8-IV: central halves of the prism over a centrally symmetric hexagon with a mirror line** -/
 def goldberg8IV (w b c L dx n₀ n₁ n₂ d : ℝ) : Set Space := hexQ w b c L dx ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}
 
-/-- **8-V: the square bipyramid stretched along its 3-fold axis** -/
+/-- **8-V: the square bipyramid stretched in the direction (1, 1, 1)** -/
 def goldberg8V (lam : ℝ) : Set Space := stretch111 lam '' bipyramid
 
 /-- **8-XXIX: central halves of 8-V** -/
@@ -834,7 +834,7 @@ def goldberg8XXVII0 (f H h : ℝ) : Set Space := pin3H f H ∩ hexT h
 /-- **8-XXVIII: halves of the symmetric pentagonal prism through its 2-fold axis** -/
 def goldberg8XXVIII (H k : ℝ) : Set Space := pent7II H ∩ {z | inner ℝ (!₂[k, -k, 1] : Space) z ≤ H / 2 - 5 / 8 * k}
 
-/-- **8-XXX: a quarter of the regular hexagonal prism by volume**, rebuilt from Goldberg's drawing: hexagon of
+/-- **8-XXX (Goldberg: a quarter of the regular hexagonal prism)**, rebuilt from Goldberg's drawing: hexagon of
 side 1 with a vertex up, axis `x`, the member `z₉ = -3/4` read from the drawing, length `L` of the column -/
 def goldberg8XXX (L : ℝ) : Set Space :=
   convexHull ℝ {!₂[0, 0, -1], !₂[L, 0, -1], !₂[0, 0, -3 / 4], !₂[L, 0, -3 / 4], !₂[0, √3 / 4, -3 / 4],

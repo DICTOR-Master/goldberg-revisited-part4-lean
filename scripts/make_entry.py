@@ -189,7 +189,7 @@ P = [
  ('goldberg8Is', ' (p q e1 e2 n₀ n₁ n₂ d : ℝ)', 'hexGableFam p q e1 e2 ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}', "8-I-s and 8-I-s-0: the part of a prism of 8-I on one side of a plane (the theorems take the hexagons with a line of symmetry and the planes through the 2-fold axis)"),
  ('goldberg8IIIs', ' (t r : ℝ)', f"hexMap '' (p8IIIPrism ∩ {m4})", "8-III-s and 8-III-s-0: halves of 8-III by planes through its 2-fold axis"),
  ('goldberg8IV', ' (w b c L dx n₀ n₁ n₂ d : ℝ)', 'hexQ w b c L dx ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}', "8-IV: central halves of the prism over a centrally symmetric hexagon with a mirror line"),
- ('goldberg8V', ' (lam : ℝ)', "stretch111 lam '' bipyramid", "8-V: the square bipyramid stretched along its 3-fold axis"),
+ ('goldberg8V', ' (lam : ℝ)', "stretch111 lam '' bipyramid", "8-V: the square bipyramid stretched in the direction (1, 1, 1)"),
  ('goldberg8XXIX', ' (lam : ℝ) (n : Space)', 'goldberg8V lam ∩ {z | inner ℝ n z ≤ 0}', "8-XXIX: central halves of 8-V"),
  ('goldberg8VI', '', 'gable', "8-VI: the gabled rhombohedron (one member, for the face data; every member: `gableFam`)"),
  ('goldberg8VI0', '', 'fused', "8-VI-0: the fused prisms"),

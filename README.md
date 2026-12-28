@@ -11,11 +11,16 @@ Parts I to III (compact convex body with non-empty interior, countably many isom
 interiors, locally finite). Question answered: does every octahedron of Goldberg's table that can be rebuilt fill
 space? Yes, for the fifty rebuilt symbols, as stated; 8-XXXVI is open (not found).
 
-This entry extends DICTO's Part I to Part III entries: their definitions are carried over word for word and their
-library with statements and proofs unchanged (import lines apart: the lane imports of `scripts/chain_all.py` only order
-the build); the Part I and II definitions open the definitions block of `Challenge.lean`, the Part IV definitions follow
-in the namespace `GoldbergRevisited.Octahedra` (the same text stands in `GoldbergRevisited/Statement.lean`, right after
-the Part I and II block; `GoldbergRevisited/Statement4.lean` re-exports it).
+This entry extends DICTO's Part I to Part III entries. Their definitions are carried over word for word: the Part I and
+II definitions open the definitions block of `Challenge.lean`, the Part IV definitions follow in the namespace
+`GoldbergRevisited.Octahedra` (the same text stands in `GoldbergRevisited/Statement.lean`, right after the Part I and II
+block; `GoldbergRevisited/Statement4.lean` re-exports it). Their library is carried over; against the registered Part III
+entry (commit d1b0552) the differences are these: 158 of its 171 modules are equal or differ only in import lines (the
+lane imports of `scripts/chain_all.py` only order the build); `Statement.lean` has the Part IV definitions inserted and no
+line removed; two lemmas have other names here, `fillsSpace_half` and `tet_sub` for Part III's `fillsSpace_half_pair`
+and `tet_sub_cube` (six modules); and eight certificates in six modules (`Hepta7XXI`, `Hepta7XXIII`, `Hepta7XXXII`,
+`Hepta7XXXIV`, `Penta5VI0`, `Penta5VII`) are checked by one `decide +kernel` each instead of Part III's check split into
+parts, so the part theorems of that split are not here.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`,
 section `automation`.

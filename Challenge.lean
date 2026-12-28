@@ -15,7 +15,7 @@ cut off by planes, rebuilt from Goldberg's constructions and from the parents he
 the namespace `GoldbergRevisited.Octahedra` below). Families are stated for every member where the proof covers every member: 8-I (right and inclined prisms), 8-II (right prisms,
 and inclined ones leaning along or across the glide axis), 8-III (right prisms), 8-I-1, 8-I-2, the halves 8-I-s, 8-II-s, 8-III-s through the 2-fold axis, 8-IV, 8-V, 8-VI, 8-VII, 8-IX, 8-XXIV to
 8-XXVII-0, 8-XXVIII, 8-XXIX, and (the `fam` theorems, with the linear images that keep the tiling) 8-VI-0, 8-VIII, 8-IX with unequal
-caps, 8-XIV, 8-XX to 8-XXIII and their -1 forms, 13-III. One member: the pieces without a free parameter, and the members kept
+caps, 8-XIV, 8-XX to 8-XXIII and their -1 forms, 13-III. 8-XXX is stated for every length of the column at the one depth read from Goldberg's drawing. One member: the pieces without a free parameter, and the members kept
 for the face data. 13-III, 8-III, 8-XXII, 8-XXIII and their parts are given in the triangular frame
 `hexMap : (u, v, z) ↦ (u + v/2, √3/2 · v, z)`. The definitions block begins with the Part I and Part II definitions,
 unchanged, because the statements use `Space`, `FillsSpace` and helpers from them.
@@ -587,7 +587,7 @@ def goldberg8IIIs (t r : ℝ) : Set Space := hexMap '' (p8IIIPrism ∩ {z | inne
 /-- **8-IV: central halves of the prism over a centrally symmetric hexagon with a mirror line** -/
 def goldberg8IV (w b c L dx n₀ n₁ n₂ d : ℝ) : Set Space := hexQ w b c L dx ∩ {z | inner ℝ (!₂[n₀, n₁, n₂] : Space) z ≤ d}
 
-/-- **8-V: the square bipyramid stretched along its 3-fold axis** -/
+/-- **8-V: the square bipyramid stretched in the direction (1, 1, 1)** -/
 def goldberg8V (lam : ℝ) : Set Space := stretch111 lam '' bipyramid
 
 /-- **8-XXIX: central halves of 8-V** -/
@@ -677,7 +677,7 @@ def goldberg8XXVII0 (f H h : ℝ) : Set Space := pin3H f H ∩ hexT h
 /-- **8-XXVIII: halves of the symmetric pentagonal prism through its 2-fold axis** -/
 def goldberg8XXVIII (H k : ℝ) : Set Space := pent7II H ∩ {z | inner ℝ (!₂[k, -k, 1] : Space) z ≤ H / 2 - 5 / 8 * k}
 
-/-- **8-XXX: a quarter of the regular hexagonal prism by volume**, rebuilt from Goldberg's drawing: hexagon of
+/-- **8-XXX (Goldberg: a quarter of the regular hexagonal prism)**, rebuilt from Goldberg's drawing: hexagon of
 side 1 with a vertex up, axis `x`, the member `z₉ = -3/4` read from the drawing, length `L` of the column -/
 def goldberg8XXX (L : ℝ) : Set Space :=
   convexHull ℝ {!₂[0, 0, -1], !₂[L, 0, -1], !₂[0, 0, -3 / 4], !₂[L, 0, -3 / 4], !₂[0, √3 / 4, -3 / 4],
