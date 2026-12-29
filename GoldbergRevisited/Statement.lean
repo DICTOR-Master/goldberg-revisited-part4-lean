@@ -831,6 +831,10 @@ def goldberg8XXVII : Set Space := truncOct ∩ p4XXVIIcone
 /-- **8-XXVII-0: hexagonal cuts of 7-XXIX** -/
 def goldberg8XXVII0 (f H h : ℝ) : Set Space := pin3H f H ∩ hexT h
 
+/-- **8-XXVII as Goldberg's figure draws it: the sixth of the hexagonal prism**: Part III's 7-XXIX of height `H` cut by the
+regular hexagonal prism of inradius `1/2` and the same height (the member `h = H` of 8-XXVII-0) -/
+def goldberg8XXVIIhex (f H : ℝ) : Set Space := pin3H f H ∩ hexT H
+
 /-- **8-XXVIII: halves of the symmetric pentagonal prism through its 2-fold axis** -/
 def goldberg8XXVIII (H k : ℝ) : Set Space := pent7II H ∩ {z | inner ℝ (!₂[k, -k, 1] : Space) z ≤ H / 2 - 5 / 8 * k}
 

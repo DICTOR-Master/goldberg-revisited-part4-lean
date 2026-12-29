@@ -18,6 +18,7 @@ NOTE = {
  'goldberg8XXI1fam_image': '8-XXI-1 for every f, H1, H2 and inserted prism height d > 0, every image under diag(a, a, k), a, k != 0.',
  'goldberg8I_fillsSpace': "8-I: the right prism over a hexagon of the first family (Reinhardt type 1), not centrally symmetric; one member (every member: `goldberg8Ifam_image`).",
  'goldberg8II_fillsSpace': "8-II: the right prism over a hexagon of the second family only; one member (every member: `goldberg8IIfam_fillsSpace`).",
+ 'goldberg8XXVIIhex_fillsSpace': "8-XXVII as Goldberg's figure draws it, the sixth of the hexagonal prism in the caption's first clause: Part III's 7-XXIX of height H in its triangular prism, cut by the regular hexagonal prism of inradius 1/2 and the same height, for every 0 <= f <= 1/2 and H > 0. It is the member h = H of 8-XXVII-0, so the proof is that of `goldberg8XXVII0_fillsSpace`: six copies fill the hexagonal prism, and the hexagonal prisms tile space. Its faces, edges and formula (341-1(10), 17 edges, checked exactly at f = 1/4) are not Lean statements.",
  'goldberg8III_fillsSpace': "8-III: the right prism over a hexagon of the third family (angles 120 degrees at B, D, F), in the triangular frame; one member (every member: `goldberg8IIIfam_image`).",
  'goldberg8I1_fillsSpace': "8-I-1 (Goldberg's Fig. 1): the segment of the column over the regular hexagon between the cutting planes P_0 and P_1; one member (t = 1, rise 2).",
  'goldberg8I2_fillsSpace': "8-I-2: the segment between P_0 and P_2; one member (t = 1, rise 4).",
@@ -86,7 +87,7 @@ def note(n):
     s = n.replace('_fillsSpace', '').replace('goldberg', '')
     m = re.match(r'(\d)([IVX]+)(\d?)', s)
     name = f'{m.group(1)}-{m.group(2)}' + (f'-{m.group(3)}' if m.group(3) else '')
-    if name == '8-XXVII': return '8-XXVII, read as one sixth of 14-I (the truncated octahedron), as the second clause of the caption gives it (one member: no free parameter). His figure shows a solid with the same face counts that is not congruent to it, the sixth of the hexagonal prism in the caption\'s first clause; that solid is not formalised here.'
+    if name == '8-XXVII': return '8-XXVII, read as one sixth of 14-I (the truncated octahedron), as the second clause of the caption gives it (one member: no free parameter). His figure shows a solid with the same face counts that is not congruent to it, the sixth of the hexagonal prism in the caption\'s first clause; that solid is `goldberg8XXVIIhex_fillsSpace`.'
     return f'{name}, as rebuilt (one member: the construction has no free parameter in the paper).'
 def srcof(n):
     lab = note(n).split(':')[0].split(',')[0]
@@ -287,7 +288,7 @@ isometric copies cover space, have pairwise disjoint interiors and are locally f
 
 '''
 faces = [n for n in short if n.endswith('_faces')]
-fam = [n for n in short if n not in faces and ('fam_' in n or any(k in n for k in ('8IV_', '8V_', '8XXIX', '8VII1_', '8VII2_', '8VII3_', '8IX_', '8XXIV', '8XXV_', '8XXVI_', '8XXVII0', '8XXVIII', '8Is_', '8IIs_', '8IIIs_')))]
+fam = [n for n in short if n not in faces and ('fam_' in n or any(k in n for k in ('8IV_', '8V_', '8XXIX', '8VII1_', '8VII2_', '8VII3_', '8IX_', '8XXIV', '8XXV_', '8XXVI_', '8XXVII0', '8XXVIIhex', '8XXVIII', '8Is_', '8IIs_', '8IIIs_')))]
 img = [n for n in short if n.endswith('_image') and n not in fam]
 xxx = [n for n in short if n == 'goldberg8XXX_fillsSpace']
 one = [n for n in short if n not in fam and n not in img and n not in faces and n not in xxx]

@@ -29,7 +29,7 @@ section `automation`.
 
 ## The result
 
-97 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
+98 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
 
 - `goldberg8I_fillsSpace`: 8-I: the right prism over a hexagon of the first family (Reinhardt type 1), not centrally symmetric; one member (every member: `goldberg8Ifam_image`).
 - `goldberg8II_fillsSpace`: 8-II: the right prism over a hexagon of the second family only; one member (every member: `goldberg8IIfam_fillsSpace`).
@@ -79,8 +79,9 @@ section `automation`.
 - `goldberg8XXIV_fillsSpace`: 8-XXIV: every slice 0 < h <= H of 7-XXVII, 0 <= f <= 1/2.
 - `goldberg8XXV_fillsSpace`: 8-XXV: every slice 0 < h <= H of 7-XXVIII, 0 <= f <= 1/2.
 - `goldberg8XXVI_fillsSpace`: 8-XXVI: every slice 0 < h <= H of 7-XXIX, 0 <= f <= 1/2.
-- `goldberg8XXVII_fillsSpace`: 8-XXVII, read as one sixth of 14-I (the truncated octahedron), as the second clause of the caption gives it (one member: no free parameter). His figure shows a solid with the same face counts that is not congruent to it, the sixth of the hexagonal prism in the caption's first clause; that solid is not formalised here.
+- `goldberg8XXVII_fillsSpace`: 8-XXVII, read as one sixth of 14-I (the truncated octahedron), as the second clause of the caption gives it (one member: no free parameter). His figure shows a solid with the same face counts that is not congruent to it, the sixth of the hexagonal prism in the caption's first clause; that solid is `goldberg8XXVIIhex_fillsSpace`.
 - `goldberg8XXVII0_fillsSpace`: 8-XXVII-0: every hexagonal cut of 7-XXIX (by the regular hexagonal prism of inradius 1/2 and height 2h), 0 < h <= H, 0 <= f <= 1/2.
+- `goldberg8XXVIIhex_fillsSpace`: 8-XXVII as Goldberg's figure draws it, the sixth of the hexagonal prism in the caption's first clause: Part III's 7-XXIX of height H in its triangular prism, cut by the regular hexagonal prism of inradius 1/2 and the same height, for every 0 <= f <= 1/2 and H > 0. It is the member h = H of 8-XXVII-0, so the proof is that of `goldberg8XXVII0_fillsSpace`: six copies fill the hexagonal prism, and the hexagonal prisms tile space. Its faces, edges and formula (341-1(10), 17 edges, checked exactly at f = 1/4) are not Lean statements.
 - `goldberg8XXVIII_fillsSpace`: 8-XXVIII: the halves of the symmetric pentagonal prism of every height H > 0 by the planes z - H/2 = k (y - x - 5/8) through its 2-fold axis, every k: every plane through the axis except the one along the lateral edges (the mirror plane of the prism; its halves are prisms over quadrilaterals, with six faces).
 - `goldberg8XXX_fillsSpace`: 8-XXX, rebuilt from Goldberg's drawing (p. 334; his text gives no construction): the member z9 = -3/4 read from the drawing, for every length L > 0 of the hexagonal column. The compared statement is that this solid, the hull of twelve corners, fills space. The proof places the piece, its mirror image in y = 0, and both turned upside down (z -> -z) and moved by L/2 along the column, with the lattice (L, 0, 0), (0, sqrt 3, 0), (0, sqrt 3/2, 3/2): four copies per period. That the piece has a quarter of the volume of the hexagonal prism of length L follows from this count; it is not a Lean statement, and neither are its faces, edges and formula.
 - `goldberg8XXXI_fillsSpace`: 8-XXXI, as rebuilt (one member: the construction has no free parameter in the paper).

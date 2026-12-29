@@ -251,6 +251,11 @@ theorem goldberg8XXVII0_fillsSpace {f H h : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 
   rw [_root_.GoldbergRevisited.goldberg8XXVII0, hexT_eq] at h'
   exact h'
 
+theorem goldberg8XXVIIhex_fillsSpace {f H : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 / 2) (hH : 0 < H) : FillsSpace (goldberg8XXVIIhex f H) := by
+  have h' := _root_.GoldbergRevisited.goldberg8XXVII0_fillsSpace hf0 hf1 hH hH le_rfl
+  rw [_root_.GoldbergRevisited.goldberg8XXVII0, hexT_eq] at h'
+  exact h'
+
 theorem goldberg8XXVIII_fillsSpace {H : ℝ} (hH : 0 < H) (k : ℝ) : FillsSpace (goldberg8XXVIII H k) := by
   exact _root_.GoldbergRevisited.goldberg8XXVIII_fillsSpace hH k
 
