@@ -408,7 +408,7 @@ alignment:
       lean: "GoldbergRevisited.Octahedra.goldberg8XXVII_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "8-XXVII, as rebuilt (one member: the construction has no free parameter in the paper)."
+      note: "8-XXVII, read as one sixth of 14-I (the truncated octahedron), as the second clause of the caption gives it (one member: no free parameter). His figure shows a solid with the same face counts that is not congruent to it, the sixth of the hexagonal prism in the caption's first clause; that solid is not formalised here."
     - source: "Part IV Theorem 1, 8-XXVII-0"
       lean: "GoldbergRevisited.Octahedra.goldberg8XXVII0_fillsSpace"
       module: "Challenge"

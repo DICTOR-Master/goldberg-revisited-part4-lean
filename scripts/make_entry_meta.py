@@ -86,6 +86,7 @@ def note(n):
     s = n.replace('_fillsSpace', '').replace('goldberg', '')
     m = re.match(r'(\d)([IVX]+)(\d?)', s)
     name = f'{m.group(1)}-{m.group(2)}' + (f'-{m.group(3)}' if m.group(3) else '')
+    if name == '8-XXVII': return '8-XXVII, read as one sixth of 14-I (the truncated octahedron), as the second clause of the caption gives it (one member: no free parameter). His figure shows a solid with the same face counts that is not congruent to it, the sixth of the hexagonal prism in the caption\'s first clause; that solid is not formalised here.'
     return f'{name}, as rebuilt (one member: the construction has no free parameter in the paper).'
 def srcof(n):
     lab = note(n).split(':')[0].split(',')[0]
