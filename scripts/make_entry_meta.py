@@ -1,4 +1,4 @@
-"""Part IV (23 Dec 2026; revised 24 Dec 2026; texts of the final review, 29 Dec 2026): write formalization.yaml, CLAIMS.md and README.md of goldberg-revisited-part4-lean from the theorem
+"""Part IV (23 Dec 2026; revised 24 and 29 Dec 2026): write formalization.yaml, CLAIMS.md and README.md of goldberg-revisited-part4-lean from the theorem
 list of make_entry.py (run make_entry.py first, in the entry directory). With Claude (Anthropic)."""
 import re, json
 T = json.load(open('comparator.json'))['theorem_names']
@@ -72,7 +72,7 @@ NOTE = {
  'goldbergFam_faces': "the families whose kinds of face do not change with the parameters, for every member and every invertible linear image of it: the prism over every strictly convex hexagon (so 8-I, 8-II and 8-III, right or inclined: twelve corners, eight faces, eighteen edges); 8-I in the form `hexGableFam`; 8-I-1 and 8-I-2 for every rise and every tilt below the critical one; 8-VI (four pentagons and four quadrilaterals for all ridge heights); 8-VI-0; 8-VIII, 8-IX (equal caps with L > 0, and unequal caps), 8-XIV and 8-XX, each a cell cut by a fixed plane, the corner list proved equal to the cut for every member; 8-XXI to 8-XXIII and their -1 forms; the slices 8-XXIV, 8-XXV and 8-XXVI for 0 < f < 1/2 and 0 < h < H (eleven corners, seventeen edges, 2204-1(10)), each cut by the slab in coordinates with H = 1 and moved by a diagonal map; and 8-XXVII-0 for 0 < f < 1/3 on the curve h (2 - 3f) = H, where the hexagonal cut removes the bottom prism exactly (nine corners, fifteen edges, 224-36; at the members off this curve tried on an exact grid, the cut `goldberg8XXVII0 f H h` has other kinds of face). Corners, face planes and the slack of each corner at each plane are polynomials in the parameters: on a face the slack is zero as an identity, off it positive by the hypotheses; the counts and Goldberg's face-vertex formula then follow from the incidence table. The pieces in the triangular frame (8-I-1, 8-I-2 apart) are stated there; `hexMap` is one of the linear maps.",
  'goldbergCut_faces': "the twenty pieces given as cuts of a cell (8-VIII, 8-IX with unequal caps, 8-X to 8-XX (one member each), 8-XXVII, 8-XXXI to 8-XXXV, and 7-XXXVI, the seven-faced third of the quarter of 16-I): for each, the corner list is proved equal to the cut, one plane at a time, with `convexHull_inter_halfSpace` (a convex hull cut by a half-space is the hull of the kept corners and the crossing points) and one convex-combination certificate for each pair of corners on opposite sides of the plane; then the corners, face planes and every incidence, the number of faces, the number of edges, Euler, and Goldberg's face-vertex formula. 8-XIII is cut in rational coordinates and moved by diag(sqrt 2, sqrt 2, 1); 8-XIV is cut in the triangular frame.",
  'goldberg8XXX_fillsSpace': "8-XXX, rebuilt from Goldberg's drawing (p. 334; his text gives no construction): the member z9 = -3/4 read from the drawing, for every length L > 0 of the hexagonal column. The compared statement is that this solid, the hull of twelve corners, fills space. The proof places the piece, its mirror image in y = 0, and both turned upside down (z -> -z) and moved by L/2 along the column, with the lattice (L, 0, 0), (0, sqrt 3, 0), (0, sqrt 3/2, 3/2): four copies per period. That the piece has a quarter of the volume of the hexagonal prism of length L follows from this count; it is not a Lean statement, and neither are its faces, edges and formula.",
- 'goldberg8XXVIII_fillsSpace': "8-XXVIII: every half of the symmetric pentagonal prism of every height through its 2-fold axis.",
+ 'goldberg8XXVIII_fillsSpace': "8-XXVIII: the halves of the symmetric pentagonal prism of every height H > 0 by the planes z - H/2 = k (y - x - 5/8) through its 2-fold axis, every k: every plane through the axis except the one along the lateral edges (the mirror plane of the prism; its halves are prisms over quadrilaterals, with six faces).",
 }
 def note(n):
     if n in NOTE: return NOTE[n]
@@ -96,7 +96,7 @@ def srcof(n):
     if n.endswith('_faces'): return 'Part IV Theorem 1 (edges and face-vertex formula), ' + lab.split(' for every')[0]
     return 'Part IV Theorem 1, ' + lab
 names = ', '.join(short)
-NOT = "the inclined prisms over the third hexagon family (only the maps diag(a, a, c) and the turns about the axis commute with a turn by a third, so a shear of the tiling of a right prism turns its motions into maps that are not isometries, and the section across the lateral edges is in general not a hexagon of the same family: no tiling is known to us), and over the second family when the prism leans neither along nor across the glide axis (the same holds for its glide reflections); the halves of inclined prisms other than 8-IV; 8-XXX for the depths z9 other than -3/4 (the two-parameter family of the drawing: exact checks in Python, Section 6 of the paper) and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces cut by a free plane (8-I-s, 8-II-s, 8-III-s and their -0 forms, 8-IV, 8-VII-1 to 8-VII-3, 8-XXVIII, 8-XXIX): the corner list and the kinds of the faces change with the plane, so such a family has no one face-vertex formula; the paper's numbers for them are exact computations at the stated members (Section 4), not Lean; the faces, edges and formula of 8-XXX (twelve corners, 18 edges, 3113-(12)) and that it has a quarter of the volume of the hexagonal prism (exact Python checks, Section 4.11 of the paper), and the faces of the members of 8-XXVII-0 off the curve h (2 - 3f) = H (every other symbol has its faces in `goldbergFam_faces`, `goldbergCut_faces` or a `_faces` theorem); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); that the normal forms are complete (every hexagon of the first family is an affine image of the gabled square; every hexagon of the second family is congruent to a `hex2Pts` and every one of the third similar to a `hex3Pts`; the positions a line of symmetry can take): short arguments by hand, given with the theorems, not Lean statements; whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading)."
+NOT = "the inclined prisms over the third hexagon family (only the maps diag(a, a, c) and the turns about the axis commute with a turn by a third, so a shear of the tiling of a right prism turns its motions into maps that are not isometries, and the section across the lateral edges is in general not a hexagon of the same family: no tiling is known to us), and over the second family when the prism leans neither along nor across the glide axis (the same holds for its glide reflections); the halves of inclined prisms other than 8-IV; 8-XXX for the depths z9 other than -3/4 (the two-parameter family of the drawing: exact checks in Python, Section 4.11 of the paper) and 8-XXXVI (not found; Section 6 of the paper); the faces of the pieces cut by a free plane (8-I-s, 8-II-s, 8-III-s and their -0 forms, 8-IV, 8-VII-1 to 8-VII-3, 8-XXVIII, 8-XXIX): the corner list and the kinds of the faces change with the plane, so such a family has no one face-vertex formula; the paper's numbers for them are exact computations at the stated members (Section 4), not Lean; the faces, edges and formula of 8-XXX (twelve corners, 18 edges, 3113-(12)) and that it has a quarter of the volume of the hexagonal prism (exact Python checks, Section 4.11 of the paper), and the faces of the members of 8-XXVII-0 off the curve h (2 - 3f) = H (every other symbol has its faces in `goldbergFam_faces`, `goldbergCut_faces` or a `_faces` theorem); the Federico numbers (symmetry and spanning trees of the edge graph: exact Python checks, not Lean); that the normal forms are complete (every hexagon of the first family is an affine image of the gabled square; every hexagon of the second family is congruent to a `hex2Pts` and every one of the third similar to a `hex3Pts`; the positions a line of symmetry can take): short arguments by hand, given with the theorems, not Lean statements; whether Goldberg's list is complete (open); the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 4 of the paper give the reading)."
 y = f'''# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4
 version: "v0.4"
@@ -120,8 +120,8 @@ project:
     entries are carried over word for word, and their library with the
     differences listed in the README (import lines, two lemma names, eight
     certificate checks not split into parts). This formalises Theorem 1 of DICTO's
-    Part IV paper (paper #139, Version 1, 27 December 2026, DICTO DOI
-    10.5281/zenodo.25677902) with the exceptions listed under sources;
+    Part IV paper (paper #139, Version 2, 28 December 2026, DICTO DOI
+    10.5281/zenodo.25718998) with the exceptions listed under sources;
     8-XXXVI is open.
   authors:
     - "DICTO"
@@ -134,12 +134,12 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part IV: The Octahedra (paper #139, Version 1, 27 December 2026; Theorem 1)"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part IV: The Octahedra (paper #139, Version 2, 28 December 2026; Theorem 1)"
     authors:
       - "DICTO"
-    id: "doi:10.5281/zenodo.25677902"
+    id: "doi:10.5281/zenodo.25718998"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.25677902"
+    location: "https://doi.org/10.5281/zenodo.25718998 (all versions: https://doi.org/10.5281/zenodo.25677901)"
     relationship: "formalizes"
     note: >-
       Theorem 1 for the fifty rebuilt symbols, as stated in the
@@ -301,7 +301,7 @@ open('CLAIMS.md', 'w').write(c)
 r = f'''# Goldberg's Space-Filling Octahedra in Lean
 
 A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's Part IV paper**, *Goldberg's Space-Fillers Revisited: Knowns
-and Unknowns. Part IV: The Octahedra* (paper #139, Version 1, 27 December 2026, DICTO DOI: 10.5281/zenodo.25677902; all versions: 10.5281/zenodo.25677901), for the fifty rebuilt symbols.
+and Unknowns. Part IV: The Octahedra* (paper #139, Version 2, 28 December 2026, DICTO DOI: 10.5281/zenodo.25718998; all versions: 10.5281/zenodo.25677901), for the fifty rebuilt symbols.
 
 **Known, new, and the question answered.** Michael Goldberg tabulated the known convex space-filling octahedra in *On
 the space-filling octahedra* (Geom. Dedicata 10 (1981) 323–335): fifty-one symbols, 8-I to 8-XXXVI with their variants,
@@ -314,7 +314,9 @@ space? Yes, for the fifty rebuilt symbols, as stated; 8-XXXVI is open (not found
 This entry extends DICTO's Part I to Part III entries. Their definitions are carried over word for word: the Part I and
 II definitions open the definitions block of `Challenge.lean`, the Part IV definitions follow in the namespace
 `GoldbergRevisited.Octahedra` (the same text stands in `GoldbergRevisited/Statement.lean`, right after the Part I and II
-block; `GoldbergRevisited/Statement4.lean` re-exports it). Their library is carried over; against the registered Part III
+block; `GoldbergRevisited/Statement4.lean` re-exports it); the Part III definitions (namespace `Heptahedra`) stand in
+`GoldbergRevisited/Statement.lean` only. The Part I and II block also holds the definitions of the pentahedra and
+hexahedra of those entries, which no statement here uses; they are carried unchanged. Their library is carried over; against the registered Part III
 entry (commit d1b0552) the differences are these: 158 of its 171 modules are equal or differ only in import lines (the
 lane imports of `scripts/chain_all.py` only order the build); `Statement.lean` has the Part IV definitions inserted and no
 line removed; two lemmas have other names here, `fillsSpace_half` and `tet_sub` for Part III's `fillsSpace_half_pair`
@@ -339,8 +341,7 @@ Not formalised: {NOT}
 Solution.lean .` checks that the statements and definitions agree word for word; `scripts/verify-comparator.sh` runs
 the comparator. Axioms: only `propext`, `Classical.choice`, `Quot.sound`.
 
-The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the
-paper has not had human peer review.
+No independent human line-by-line audit of the Lean code has been made; the paper has not had human peer review.
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
