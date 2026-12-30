@@ -218,6 +218,7 @@ P = [
  ('goldberg8XXVI', ' (f H h : ℝ)', 'pin3H f H ∩ zslab h', "8-XXVI: slices of 7-XXIX"),
  ('goldberg8XXVII', '', 'truncOct ∩ p4XXVIIcone', "8-XXVII"),
  ('goldberg8XXVII0', ' (f H h : ℝ)', 'pin3H f H ∩ hexT h', "8-XXVII-0: hexagonal cuts of 7-XXIX"),
+ ('goldberg8XXVIIhex', ' (f H : ℝ)', 'pin3H f H ∩ hexT H', "8-XXVII as Goldberg's figure draws it: the sixth of the hexagonal prism**: Part III's 7-XXIX of height `H` cut by the\nregular hexagonal prism of inradius `1/2` and the same height (the member `h = H` of 8-XXVII-0)"),
  ('goldberg8XXVIII', ' (H k : ℝ)', 'pent7II H ∩ {z | inner ℝ (!₂[k, -k, 1] : Space) z ≤ H / 2 - 5 / 8 * k}', "8-XXVIII: halves of the symmetric pentagonal prism through its 2-fold axis"),
  ('goldberg8XXXI', '', 'truncOct ∩ p4XXXIcone', "8-XXXI"),
  ('goldberg8XXXII', '', 'cell16Quarter ∩ wXXXIIcone', "8-XXXII: a third of the nine-faced quarter of 16-I"),
@@ -227,7 +228,7 @@ P = [
  ('goldberg7XXXVI', '', 'cell16Quarter ∩ wXXXVIcone', "7-XXXVI: a third of the nine-faced quarter of 16-I"),
 ]
 for n, args, b, doc in P:
-    d(f'/-- **{doc}** -/\ndef {n}{args} : Set Space := {b}')
+    d(('/-- **' + doc + (' -/' if '**' in doc else '** -/')) + f'\ndef {n}{args} : Set Space := {b}')
 import json as _json
 _fs = _json.load(open('scripts/facedata_summary.json')) if os.path.exists('scripts/facedata_summary.json') else {}
 _fmt = lambda L: '[' + ', '.join(f'({a}, {b})' for a, b in L) + ']'
@@ -286,6 +287,7 @@ T = [  # (name, binders, conclusion, proof)
  ('goldberg8XXVI_fillsSpace', ' {f H h : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 / 2) (hH : 0 < H) (hh : 0 < h) (hhH : h ≤ H)', 'FillsSpace (goldberg8XXVI f H h)', 'exact _root_.GoldbergRevisited.goldberg8XXVI_fillsSpace hf0 hf1 hH hh hhH'),
  ('goldberg8XXVII_fillsSpace', '', 'FillsSpace goldberg8XXVII', 'exact _root_.GoldbergRevisited.goldberg8XXVII_fillsSpace'),
  ('goldberg8XXVII0_fillsSpace', ' {f H h : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 / 2) (hH : 0 < H) (hh : 0 < h) (hhH : h ≤ H)', 'FillsSpace (goldberg8XXVII0 f H h)', "have h' := _root_.GoldbergRevisited.goldberg8XXVII0_fillsSpace hf0 hf1 hH hh hhH\n  rw [_root_.GoldbergRevisited.goldberg8XXVII0, hexT_eq] at h'\n  exact h'"),
+ ('goldberg8XXVIIhex_fillsSpace', ' {f H : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1 / 2) (hH : 0 < H)', 'FillsSpace (goldberg8XXVIIhex f H)', "have h' := _root_.GoldbergRevisited.goldberg8XXVII0_fillsSpace hf0 hf1 hH hH le_rfl\n  rw [_root_.GoldbergRevisited.goldberg8XXVII0, hexT_eq] at h'\n  exact h'"),
  ('goldberg8XXVIII_fillsSpace', ' {H : ℝ} (hH : 0 < H) (k : ℝ)', 'FillsSpace (goldberg8XXVIII H k)', 'exact _root_.GoldbergRevisited.goldberg8XXVIII_fillsSpace hH k'),
  ('goldberg8XXXI_fillsSpace', '', 'FillsSpace goldberg8XXXI', 'exact _root_.GoldbergRevisited.goldberg8XXXI_fillsSpace'),
  ('goldberg8XXXII_fillsSpace', '', 'FillsSpace goldberg8XXXII', 'exact _root_.GoldbergRevisited.goldberg8XXXII_fillsSpace'),

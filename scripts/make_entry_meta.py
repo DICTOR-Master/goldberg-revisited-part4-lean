@@ -18,7 +18,7 @@ NOTE = {
  'goldberg8XXI1fam_image': '8-XXI-1 for every f, H1, H2 and inserted prism height d > 0, every image under diag(a, a, k), a, k != 0.',
  'goldberg8I_fillsSpace': "8-I: the right prism over a hexagon of the first family (Reinhardt type 1), not centrally symmetric; one member (every member: `goldberg8Ifam_image`).",
  'goldberg8II_fillsSpace': "8-II: the right prism over a hexagon of the second family only; one member (every member: `goldberg8IIfam_fillsSpace`).",
- 'goldberg8XXVIIhex_fillsSpace': "8-XXVII as Goldberg's figure draws it, the sixth of the hexagonal prism in the caption's first clause: Part III's 7-XXIX of height H in its triangular prism, cut by the regular hexagonal prism of inradius 1/2 and the same height, for every 0 <= f <= 1/2 and H > 0. It is the member h = H of 8-XXVII-0, so the proof is that of `goldberg8XXVII0_fillsSpace`: six copies fill the hexagonal prism, and the hexagonal prisms tile space. Its faces, edges and formula (341-1(10), 17 edges, checked exactly at f = 1/4) are not Lean statements.",
+ 'goldberg8XXVIIhex_fillsSpace': "8-XXVII as Goldberg's figure draws it, the sixth of the hexagonal prism in the caption's first clause: Part III's 7-XXIX with height parameter H (it lies in |z| <= H) in its triangular prism, cut by the regular hexagonal prism of inradius 1/2 with |z| <= H, for every 0 <= f <= 1/2 and H > 0. It is the member h = H of 8-XXVII-0, so the proof is that of `goldberg8XXVII0_fillsSpace`: six copies fill the hexagonal prism, and the hexagonal prisms tile space. The figure's edge graph is that of the members with 0 < f < 1/3, which have 17 edges and the formula 341-1(10) (checked exactly at f = 1/5, 1/4 and 3/10; not Lean statements); at f = 0 and for 1/3 <= f <= 1/2 the cut is another convex solid, which the theorem also covers.",
  'goldberg8III_fillsSpace': "8-III: the right prism over a hexagon of the third family (angles 120 degrees at B, D, F), in the triangular frame; one member (every member: `goldberg8IIIfam_image`).",
  'goldberg8I1_fillsSpace': "8-I-1 (Goldberg's Fig. 1): the segment of the column over the regular hexagon between the cutting planes P_0 and P_1; one member (t = 1, rise 2).",
  'goldberg8I2_fillsSpace': "8-I-2: the segment between P_0 and P_2; one member (t = 1, rise 4).",
@@ -87,7 +87,7 @@ def note(n):
     s = n.replace('_fillsSpace', '').replace('goldberg', '')
     m = re.match(r'(\d)([IVX]+)(\d?)', s)
     name = f'{m.group(1)}-{m.group(2)}' + (f'-{m.group(3)}' if m.group(3) else '')
-    if name == '8-XXVII': return '8-XXVII, read as one sixth of 14-I (the truncated octahedron), as the second clause of the caption gives it (one member: no free parameter). His figure shows a solid with the same face counts that is not congruent to it, the sixth of the hexagonal prism in the caption\'s first clause; that solid is `goldberg8XXVIIhex_fillsSpace`.'
+    if name == '8-XXVII': return '8-XXVII, read as one sixth of 14-I (the truncated octahedron), as the second clause of the caption gives it (one member: no free parameter). Goldberg\'s figure shows the other reading, the sixth of the hexagonal prism in the caption\'s first clause: for 0 < f < 1/3 a solid with the same face counts, not congruent to this one; it is `goldberg8XXVIIhex_fillsSpace`.'
     return f'{name}, as rebuilt (one member: the construction has no free parameter in the paper).'
 def srcof(n):
     lab = note(n).split(':')[0].split(',')[0]
